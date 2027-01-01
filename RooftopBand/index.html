@@ -86,6 +86,7 @@ svg{display:block}[hidden]{display:none!important}
 @media(orientation:landscape) and (max-height:559px){.jue{--lado:min(100dvh,50vw);position:relative;min-height:0;max-width:none;gap:4px;padding:0 4px 0 calc(var(--lado) + 4px)}.marco{position:absolute;left:0;top:0;min-width:0}.mano{height:64px}.ini .cielo{min-height:200px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 #dice{position:fixed;left:50%;bottom:max(70px,calc(env(safe-area-inset-bottom) + 60px));transform:translateX(-50%);z-index:60;background:#fff;color:var(--ink);font-weight:800;padding:12px 18px;border-radius:16px;box-shadow:0 6px 20px #0008;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.conraya #app{padding-top:40px}.conraya .mesa,.conraya .ini{min-height:calc(100dvh - 40px)}.conraya .entra,.conraya .llena{height:auto}.conraya .jue{--lado:min(100vw,calc(100dvh - 304px));height:calc(100dvh - 40px)}@media(min-width:900px) and (min-height:560px){.conraya .jue{--lado:min(calc(100dvh - 64px),calc(100vw - 440px))}}@media(orientation:landscape) and (max-height:559px){.conraya .jue{--lado:min(calc(100dvh - 40px),50vw)}}
 #raya{position:fixed;left:0;right:0;top:0;z-index:55;background:var(--sol);color:var(--ink);font-weight:800;text-align:center;padding:8px 12px}
 .dosl small{display:block;font-size:16px;font-weight:700;opacity:.8}.conatras{position:relative}.conatras #aport{position:absolute;right:16px;top:12px}
 .entra,.llena{display:flex;flex-direction:column;gap:18px;padding-bottom:0;width:100%}.llena>*{flex:none}.entra>*{flex:none}.entra .b{min-height:58px;font-size:20px}.entra input{width:100%;min-height:56px;border:0;border-radius:14px;padding:6px 16px;background:#fff;color:var(--ink);font-size:20px;font-weight:800;user-select:text;-webkit-user-select:text}
@@ -1069,7 +1070,7 @@ const Sala = (() => {
     clearInterval(conecta.i); conecta.i = setInterval(() => { if (sala !== s) return clearInterval(conecta.i); if (yo.mem) yo.mem.late(); cambio(); }, 2000); cambio();
   }
   function salir() { const s = sala; sala = null; clearInterval(conecta.i); if (par) { par.cierra(); par = null; } enc.innerHTML = ''; if (s) s.sal(); raya(''); sinHash(); portada(); }
-  function raya(t) { let d = $('#raya'); if (!t) { if (d) d.remove(); return; } if (!d) { d = document.createElement('div'); d.id = 'raya'; document.body.append(d); } if (d.textContent !== t) d.textContent = t; }
+  function raya(t) { let d = $('#raya'); document.body.classList.toggle('conraya', !!t); if (!t) { if (d) d.remove(); return; } if (!d) { d = document.createElement('div'); d.id = 'raya'; document.body.append(d); } if (d.textContent !== t) d.textContent = t; }
   function cambio() {
     const s = sala; if (!s) return; const L = s.lobby, ya = Date.now();
     if (!L) return esperando();
