@@ -468,7 +468,7 @@ const Bot = (() => {
   const OFF = [1, 5, 22, 110, 3000], DEF = [0, 2, 14, 80, 1500];
   const off = (L, a) => OFF[Math.min(4, a + 5 - L)], def = (L, b, n, punto) => !b ? 0 : L === 5 || n.d || punto ? DEF[Math.min(4, b + 5 - L)] : DEF[b];
   const CUIDA = 110;
-  const NIVEL = [{ s: 1.1, m: .22, d: 0 }, { s: .45, m: .05, d: 0 }, { s: .08, m: 0, d: 1 }];
+  const NIVEL = [{ s: 1.5, m: .4, d: 0, k: 0, z: { todos: .7, parejas: .3 } }, { s: .45, m: .05, d: 0, k: 1, z: {} }, { s: .08, m: 0, d: 1, k: 1, z: {} }];
   const gauss = r => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(6.283185 * r());
   function valorPon(v, x, t, can, n) {
     let val = 0; const g = geo[v.L];
@@ -500,8 +500,9 @@ const Bot = (() => {
   const alcance = v => { const can = {}; for (const c of v.mano) if (c < DIBUJOS) for (const x of libres(v, c)) can[x] = 1; return can; };
   const ruido = (val, n, r) => val > 0 ? val * Math.exp(n.s * gauss(r)) * (r() < n.m ? .05 : 1) : val + 5 * n.s * gauss(r);
   function decide(v, nivel = 1, ahorra = false, r = Math.random, pista = 0) {
-    const p = v.yo, t = v.modo === 'parejas' ? p & 1 : p, n = { ...NIVEL[nivel], kO: [1, .6, 1, 3][pista], kD: [1, 1.6, 5, 1][pista] }, can = alcance(v);
+    const p = v.yo, t = v.modo === 'parejas' ? p & 1 : p, n = { ...NIVEL[nivel], kO: [1, .6, 1, 3][pista], kD: [1, 1.6, 5, 1][pista] * NIVEL[nivel].k }, can = alcance(v);
     const mala = v.mano.find(c => muerta(v, c)); if (mala !== undefined) return { t: 'cambia', c: mala };
+    if (r() < (n.z[v.modo] || 0)) { const o = []; for (const c of new Set(v.mano)) if (c < DIBUJOS) for (const x of libres(v, c)) o.push({ t: 'carta', c, x }); if (o.length) return o[Math.floor(r() * o.length)]; }
     let mejor = null, mv = -Infinity; const prueba = (a, val) => { val = ruido(val, n, r); if (val > mv) { mv = val; mejor = a; } };
     const vistas = new Set();
     for (const c of v.mano) { if (vistas.has(c) || c >= DIBUJOS) continue; vistas.add(c); for (const x of libres(v, c)) prueba({ t: 'carta', c, x }, valorPon(v, x, t, can, n)); }
@@ -532,7 +533,7 @@ const Bot = (() => {
     if (suya.length && !com && !v.mano.includes(PODER) && !suya.some(x => can[x])) return r() < .7 ? 2 : 0;
     return 0;
   }
-  return { decide, sena, amenazas };
+  return { decide, sena, amenazas, NIVEL };
 })();
 const Son = (() => {
   let cx = null, mudo = false; try { mudo = localStorage.getItem('azotea-mudo') === '1'; } catch (e) {}
@@ -601,8 +602,9 @@ const Mesa = (() => {
       if (this.s.quien !== p || this.s.fin) return;
       const v = Motor.vista(this.s, p);
       if (!ahorra && !this.cfg.asientos[p].ausente) { const n = Bot.sena(v, this.r); if (n) this.anota(Motor.juega(this.s, p, { t: 'sena', n }).ev); }
-      this.aplica(p, Bot.decide(v, this.cfg.nivel, ahorra, this.r, this.pista(p)));
+      this.aplica(p, Bot.decide(v, this.nivelDe(p, ahorra), ahorra, this.r, this.pista(p)));
     }
+    nivelDe(p, cubre) { const n = this.cfg.nivel, A = this.cfg.asientos; return cubre || A[p].ausente || this.s.modo === 'parejas' && !A[(p + 2) % 4].bot ? Math.max(1, n) : n; }
     pista(p) {
       if (this.s.modo !== 'parejas') return 0; const q = (p + 2) % 4; let n = 0;
       for (const e of this.evs) { if (e.t === 'sena' && e.p === q) n = e.n; else if (e.t === 'turno' && e.p === p && e.s !== this.turnoDe(p)) n = 0; } return n;
@@ -895,6 +897,11 @@ const Sala = (() => {
   const y = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + (/^h?i/i.test(v[v.length - 1]) ? ' e ' : ' y ') + v[v.length - 1];
   const focos = ps => { let o = ''; for (let i = 1; i < ps.length; i++) { const x = (ps[i][0] + ps[i - 1][0]) / 2, yy = (ps[i][1] + ps[i - 1][1]) / 2; o += `<circle cx="${x}" cy="${yy}" r="7" fill="#ffd23f" opacity=".4"/><circle cx="${x}" cy="${yy}" r="3.6" fill="#fff3b8" stroke="#e39a12" stroke-width="1.4"/>`; } return o; };
   const mini = (n, b, extra = '') => { const k = 40, w = 7; let o = ''; for (let j = 0; j < 3; j++) for (let i = 0; i < w; i++) { const on = j === 1 && i >= 1 && i < 1 + n; o += `<g transform="translate(${i * k + 20} ${j * k + 20})">${losa(i + j * 3)}${on ? musico(b, b, true) : `<g transform="scale(.9)">${cosa((i * 7 + j * 13 + 4) % 48)}</g>`}</g>`; } return `<svg class="ej" viewBox="0 0 280 120" aria-hidden="true">${o}${focos([...Array(n)].map((_, i) => [(i + 1) * k + 20, 60]))}${extra}</svg>`; };
+  let donde = () => 'mesa'; const fichas4 = v => `<svg class="ej" viewBox="0 0 ${v.length * 46} 46" aria-hidden="true">${v.map(([a, c], i) => `<g transform="translate(${i * 46 + 23} 23)">${musico(a, c)}</g>`).join('')}</svg>`;
+  const PERSONAJE = () => { const d = donde(); return `<h3>Tu personaje y tu color</h3>${fichas4([[0, 0], [0, 4], [1, 6], [1, 1], [2, 2], [3, 5]])}
+    <ul><li><b>Personaje:</b> ${d === 'sala' ? 'lo escoges al entrar y lo puedes cambiar en la sala.' : d === 'mesa' ? 'toca la ficha junto a tu nombre en «Armen la mesa».' : 'con cada quien en su teléfono, lo escoges al entrar a la sala. En un solo teléfono, toca la ficha junto a tu nombre.'} Se puede repetir: caben dos gatos en la misma azotea.</li>
+    <li><b>Color:</b> el juego te da uno libre, que nadie más trae. Si quieres otro, cámbialo ahí mismo antes de empezar. Cada color tiene su propia forma de ficha.</li>
+    <li><b>En 2 contra 2:</b> el color es de la pareja y cada quien trae su personaje.</li></ul>`; };
   const REGLAS = modo => `
     <h3>Cómo se gana</h3>
     ${modo !== 'todos' ? `<p><b>2 contra 2:</b> gana la pareja que arme 2 serenatas. Cada serenata son 5 músicos seguidos.</p>${mini(5, 0)}` : ''}
@@ -908,12 +915,14 @@ const Sala = (() => {
     <h3>Las bocinas</h3><div class="pods"><div>${svg(Arte.bocina())}<p>Las cuatro esquinas suenan para todos. Cuentan como un músico tuyo y también de los demás.</p></div></div>
     <h3>Los poderes</h3><p>Es la misma carta para todos, pero cada animal lo hace a su modo.</p>
     <div class="pods">${[['Gatos', 'le tiran la maceta.'], ['Perros', 'lo corretean hasta que brinca.'], ['Palomas', 'lo bombardean con lo que ya te imaginas.'], ['Mapaches', 'se lo llevan en una bolsa de basura.']].map((p, i) => `<div>${svg(cara(i))}<p><b>${p[0]}:</b> ${p[1]}</p></div>`).join('')}</div>
+    ${PERSONAJE()}
     <h3>Lo que hay que saber</h3>
     <ul><li>A los músicos que ya están en una serenata nadie los quita.</li><li>Una serenata nueva puede usar un solo músico de las que ya tenías.</li><li>Si una carta ya no tiene lugar, sale tachada y la cambias gratis.</li>
     <li>La tercera vez que se acaba el mazo, amanece: gana quien tenga más serenatas y, si empatan, más músicos.</li></ul>`;
+  const BOTS_AYUDA = 'los tranquilos se distraen seguido y no tapan a propósito, los normales ya te tapan y los mañosos casi no se equivocan. En 2 contra 2, el bot que va contigo sí se aplica, aunque los rivales sean tranquilos.';
   const AYUDA = {
     inicio: () => `<h2>¿De qué va?</h2><p>Es de noche y cuatro bandas de animales se pelean la azotea. Pon a tus músicos en línea para armar serenatas y quítale músicos a los demás.</p><p>Siempre juegan cuatro. Di cuántas personas son y los bots ocupan los demás lugares. Todos juegan en este mismo teléfono.</p>${REGLAS()}`,
-    mesa: () => `<h2>Armen la mesa</h2><ul><li><b>Modo:</b> en 2 contra 2 cada pareja comparte color. En todos contra todos, cada quien trae el suyo.</li><li><b>Personaje:</b> tócalo para escoger animal y color. Se puede repetir animal, el color no.</li><li><b>Nombres:</b> tócalos para escribir el suyo.</li><li><b>Bots:</b> los tranquilos se distraen, los mañosos casi no se equivocan.</li><li><b>Reloj:</b> con 20 segundos, si se acaba el tiempo un bot juega una carta por ti. No gasta tus comodines ni tus poderes.</li></ul>${prep.h > 1 ? '<p>Como comparten el teléfono, antes de cada turno sale una pantalla que tapa las cartas.</p>' : ''}`,
+    mesa: () => `<h2>Armen la mesa</h2><ul><li><b>Modo:</b> en 2 contra 2 cada pareja comparte color. En todos contra todos, cada quien trae el suyo.</li><li><b>Personaje:</b> toca tu ficha para escoger animal. Se puede repetir.</li><li><b>Color:</b> cada quien ya trae uno libre. Se cambia en el mismo lugar, y si escoges uno ocupado, se intercambian.</li><li><b>Nombres:</b> tócalos para escribir el suyo.</li><li><b>Bots:</b> ${BOTS_AYUDA}</li><li><b>Reloj:</b> con 20 segundos, si se acaba el tiempo un bot juega una carta por ti. No gasta tus comodines ni tus poderes.</li></ul>${prep.h > 1 ? '<p>Como comparten el teléfono, antes de cada turno sale una pantalla que tapa las cartas.</p>' : ''}`,
     juego: () => `<h2>Cómo se juega</h2><h3>Qué es cada cosa</h3><ul><li><b>Arriba:</b> los cuatro jugadores. El que está prendido tiene el turno. Las notas son sus serenatas.</li><li><b>Azotea:</b> los lugares con orilla morada son los de tus cartas. El punto blanco marca lo que jugaron desde tu turno, la orilla blanca es lo último y las rayitas son un lugar que quedó vacío. Las bocinas de las esquinas ya cuentan para todos.</li><li><b>Letrero:</b> trae el color de quien juega y dice qué hizo. En amarillo te toca a ti.</li><li><b>Abajo:</b> tus cartas, apagadas mientras no te toca. También cuántas quedan en el mazo y la meta. Toca una y se prenden sus dos lugares. Toca uno y confirma. La de orilla blanca es la que te acaba de llegar.</li><li><b>Comodín y poder:</b> brillan cuando te salen. Al usarlos, la azotea se acerca para que le atines. Arrastra para moverte.</li></ul>${par && par.v.modo === 'parejas' && par.humanos.length < 4 ? `<h3>Las señas</h3><p>Una por ronda, para tu pareja. Si es un bot, sí te hace caso.</p><ul>${[1, 2, 3].map(i => `<li><b>${SONES[i]}:</b> ${SENAS[i]}</li>`).join('')}</ul>` : ''}${REGLAS(par && par.v.modo)}`,
     tapa: () => `<h2>Pasen el teléfono</h2><p>Esta pantalla tapa las cartas. Dale el teléfono a quien dice el nombre y que esa persona toque el botón.</p><p>«Mientras tanto» cuenta lo que pasó desde su último turno.</p>`,
     fin: () => `<h2>Se acabó la partida</h2><ul><li><b>Revancha:</b> otra con la misma mesa. Abre el siguiente jugador y la azotea se revuelve.</li><li><b>Cambiar la mesa:</b> otro modo, otros personajes u otras personas.</li><li><b>Ver la azotea:</b> para revisar cómo quedó.</li></ul>`,
@@ -951,7 +960,7 @@ const Sala = (() => {
     <div class="cols" role="group" aria-label="Color">${COLORES.map((k, i) => { const d = duenos[i]; return `<button data-col="${i}" aria-pressed="${i === c}" class="${d ? 'de' : ''}" aria-label="${k.n}${d ? `, lo trae ${esc(d.n)}` : ''}">${svg(d && i !== c ? Arte.ficha(d.a, i) : Arte.im('s' + i, 48) + `<circle r="9.5" fill="${k.t}"/>`, '', '-21 -21 42 42')}</button>`; }).join('')}</div></div>`;
   function mesa() {
     const L = lugares(), P = prep.modo === 'parejas', A = anisDe(), color = p => prep.cols[eqDe(p)];
-    const quien = p => L[p] < 0 ? nombreBot(A[p]) : prep.nombres[L[p]] || nomDef(L[p]);
+    const quien = p => L[p] < 0 ? nombreBot(anisDe()[p]) : prep.nombres[L[p]] || nomDef(L[p]);
     const lug = p => L[p] < 0 ? `<span class="an">${svg(Arte.ficha(A[p], color(p)))}</span><div><span>${nombreBot(A[p])}</span><span>bot</span></div>` : `<button class="an mia" data-b="${p}" aria-label="Cambiar personaje o color: ${BD[A[p]].uno}, ${COLORES[color(p)].n.toLowerCase()}">${svg(Arte.ficha(A[p], color(p)))}</button><input id="n${L[p]}" maxlength="9" autocomplete="off" aria-label="Nombre" placeholder="${nomDef(L[p])}" value="${esc(prep.nombres[L[p]])}">`;
     const caja = ps => `<div class="pareja" style="background-color:${COLORES[color(ps[0])].c}">${ps.map(p => `<div class="lug">${lug(p)}</div>`).join('')}</div>`;
     const seg = (id, ops, val) => `<div class="seg" id="${id}">${ops.map(([v, t]) => `<button data-v="${v}" aria-pressed="${v === val}">${t}</button>`).join('')}</div>`;
@@ -1257,7 +1266,8 @@ const Sala = (() => {
   function limpiaSalas() { try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k.startsWith('azotea-sala-')) { const g = JSON.parse(localStorage.getItem(k)); if (Date.now() - (g.lat || 0) > DIA) localStorage.removeItem(k); } } } catch (e) {} }
   AYUDA.portada = () => `<h2>¿Cómo van a jugar?</h2><ul><li><b>En este teléfono:</b> de 1 a 4 personas se lo van pasando.</li><li><b>Cada quien en el suyo:</b> uno crea la sala y manda la liga. Los demás entran desde donde estén, sin cuenta ni instalar nada.</li></ul><p>En los dos casos, los bots ocupan los lugares que falten.</p>${REGLAS()}`;
   AYUDA.entrar = () => `<h2>Para jugar con otros</h2><ul><li><b>Crear sala:</b> te da un código y una liga para mandar.</li><li><b>Entrar:</b> si te dieron el código, escríbelo. Si te mandaron la liga, con abrirla basta.</li><li><b>Personaje:</b> escoge el que quieras, aunque alguien más lo traiga. El juego le da a cada quien su color.</li></ul><p>El nombre es para que los demás sepan quién eres. No se guarda en ningún servidor nuestro.</p>`;
-  AYUDA.sala = () => `<h2>La sala</h2><ul><li><b>Invitar:</b> manda la liga o dicta el código.</li><li><b>Lugares:</b> toca uno libre para sentarte ahí. En 2 contra 2, los del mismo color van juntos.</li><li><b>Personaje:</b> cada quien escoge el suyo y se puede repetir.</li><li><b>Color:</b> el juego te da uno libre y lo puedes cambiar. Los que traen una cara ya tienen dueño. En 2 contra 2 es de la pareja.</li><li><b>Empezar:</b> lo toca quien lleva la sala. Los lugares vacíos los juega un bot.</li></ul><h3>Si alguien se sale</h3><p>Un bot cuida su lugar y puede volver con la misma liga. Si se va quien creó la sala, otro teléfono sigue la partida.</p><h3>Tus cartas</h3><p>Solo se ven en tu teléfono. El de quien lleva la sala y otro de respaldo también las guardan, para que la partida no se pierda, pero no las enseñan.</p>`;
+  AYUDA.sala = () => `<h2>La sala</h2><ul><li><b>Invitar:</b> manda la liga o dicta el código.</li><li><b>Lugares:</b> toca uno libre para sentarte ahí. En 2 contra 2, los del mismo color van juntos.</li><li><b>Personaje:</b> cada quien escoge el suyo y se puede repetir.</li><li><b>Color:</b> el juego te da uno libre y lo puedes cambiar. Los que traen una cara ya tienen dueño. En 2 contra 2 es de la pareja y cualquiera de los dos lo cambia.</li><li><b>Empezar:</b> lo toca quien lleva la sala. Los lugares vacíos los juega un bot.</li><li><b>Bots:</b> ${BOTS_AYUDA}</li></ul><h3>Si alguien se sale</h3><p>Un bot cuida su lugar y puede volver con la misma liga. Si se va quien creó la sala, otro teléfono sigue la partida.</p><h3>Tus cartas</h3><p>Solo se ven en tu teléfono. El de quien lleva la sala y otro de respaldo también las guardan, para que la partida no se pierda, pero no las enseñan.</p>`;
+  donde = () => sala ? 'sala' : par ? 'mesa' : 'las dos';
   const ayudaJuego = AYUDA.juego, ayudaFin = AYUDA.fin;
   AYUDA.juego = () => !sala ? ayudaJuego() : ayudaJuego().replace('<h3>Los poderes</h3>', `<h3>En línea</h3><ul><li><b>Apartar:</b> mientras juegan los demás puedes dejar lista tu jugada.</li><li><b>Reloj:</b> si se te acaba, un bot juega una carta por ti, sin gastar tus comodines ni tus poderes. Si te pasa dos veces seguidas, cuida tu lugar hasta que vuelvas.</li></ul>${par && par.v.modo === 'parejas' ? `<h3>Las señas</h3><p>Una por ronda, para tu pareja. Los rivales también la oyen.</p><ul>${[1, 2, 3].map(i => `<li><b>${SONES[i]}:</b> ${SENAS[i]}</li>`).join('')}</ul>` : ''}<h3>Los poderes</h3>`);
   AYUDA.fin = () => !sala ? ayudaFin() : `<h2>Se acabó la partida</h2><ul><li><b>Revancha:</b> empieza cuando todos la pidan. Quien lleva la sala puede empezarla sin esperar.</li><li><b>Cambiar la mesa:</b> regresa a la sala para cambiar lugares, personajes o modo.</li><li><b>Ver la azotea:</b> para revisar cómo quedó.</li></ul>`;
