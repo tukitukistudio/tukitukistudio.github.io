@@ -99,6 +99,14 @@ svg{display:block}[hidden]{display:none!important}
 .hoja a.b{display:flex;align-items:center;justify-content:center;text-decoration:none}.hoja input.liga{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:12px;padding:4px 12px;background:#fff;font-size:16px;user-select:text;-webkit-user-select:text}
 .chip.au{border-style:dashed;border-color:#ffffff80}.chip.au .ca{opacity:.45}.mira{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 6px;min-height:64px}.mira .b{display:flex;align-items:center;gap:6px;min-height:56px;padding:4px 10px;font-size:16px;color:#1d0f29;line-height:1.1;text-align:left}.mira svg{width:34px;height:34px;flex:none}
 .acc span.pod{box-shadow:none;font-weight:800}.quien{min-height:26px}
+#raya{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.enlin{display:flex;align-items:center;gap:10px;margin:0;min-height:24px}small.enlin{display:block}.foco{width:12px;height:12px;border-radius:50%;background:#ffffff55;flex:none}.foco.on{background:#7be07b;box-shadow:0 0 8px 2px #7be07b99}
+.apodo{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}.entra .apodo{font-size:17px;font-weight:700}.publi h3{font-size:22px;margin:4px 0 -8px}.publi .b:disabled{opacity:.7}.publi{padding-bottom:24px}
+#salas{display:grid;gap:10px}.salap{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:8px 12px;border-radius:16px;background:var(--crema);color:var(--ink);text-align:left;box-shadow:0 4px 0 #0005;line-height:1.25}.salap:active{transform:translateY(3px)}.salap:disabled{opacity:.6}.salap b,.salap u{display:block}.salap u{font-weight:800}
+.cuatro{display:grid;grid-template-columns:34px 34px;gap:2px;flex:none;width:70px}.cuatro svg,.cuatro i{width:34px;height:34px}.cuatro i{border:2px dashed #2a183866;border-radius:50%;transform:scale(.8)}
+.apodos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.apodos button{min-height:48px;border-radius:12px;background:#2a18381a;font-weight:800}.apodos [aria-pressed=true]{background:var(--sol)}
+.quienes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}.quienes svg{width:58px;height:58px;margin:auto}.quienes b{display:block;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}.quienes .bt svg{opacity:.45}.quienes .bt b{font-weight:600}.preg .chi{font-size:16px;margin-top:0}
+.esbot{position:absolute;left:2px;top:1px;z-index:1;font:800 12px/15px Nunito,sans-serif;background:#2a1838cc;color:#fff;border-radius:6px;padding:0 4px}
 :root{--crema:#fdf0d8;--teja:#fbeacb;--corte:5px 8px 6px 9px/8px 5px 9px 6px;--hoja:0 1px 0 #fff6 inset,0 2px 0 #0003,0 4px 7px #0005;--carton:repeating-linear-gradient(90deg,#0000 0 5px,#0000001c 5px 7px)}
 html{background:#341a47}
 body{background:var(--h_fibra),linear-gradient(#2f1749,#4c2566 60%,#6b2f6c) fixed}
@@ -701,7 +709,9 @@ const Red = (() => {
         const t = await S().decrypt({ name: 'AES-GCM', iv: d.subarray(0, 12) }, this.k, d.subarray(12)); this.llega(JSON.parse(dec.decode(t)));
       } catch (e) { /* basura o de otra sala */ }
     }
-    async manda(o) { const iv = azar(12), t = new Uint8Array(await S().encrypt({ name: 'AES-GCM', iv }, this.k, enc.encode(JSON.stringify(o)))); const u = new Uint8Array(12 + t.length); u.set(iv); u.set(t, 12); this.vistos.add(b64(iv)); this.ms.forEach(m => m.manda(u)); }
+    async cifra(o) { const iv = azar(12), t = new Uint8Array(await S().encrypt({ name: 'AES-GCM', iv }, this.k, enc.encode(JSON.stringify(o)))); const u = new Uint8Array(12 + t.length); u.set(iv); u.set(t, 12); this.vistos.add(b64(iv)); return u; }
+    lanza(u) { this.ms.forEach(m => m.manda(u)); }
+    async manda(o) { this.lanza(await this.cifra(o)); }
     async par_(pub) { return this.pares[pub] ||= S().importKey('raw', de64(pub), { name: 'ECDH', namedCurve: 'P-256' }, false, []).then(p => S().deriveKey({ name: 'ECDH', public: p }, this.par.privateKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])); }
     async sella(pub, o) { const iv = azar(12), t = new Uint8Array(await S().encrypt({ name: 'AES-GCM', iv }, await this.par_(pub), enc.encode(JSON.stringify(o)))); return b64(iv) + '.' + b64(t); }
     async destapa(pub, x) { const [iv, t] = x.split('.'); return JSON.parse(dec.decode(await S().decrypt({ name: 'AES-GCM', iv: de64(iv) }, await this.par_(pub), de64(t)))); }
@@ -709,19 +719,79 @@ const Red = (() => {
   }
   return { Canal, codigo, limpia, nid, MENSAJEROS };
 })();
+const Plaza = (() => {
+  const VER = 1, COD = 'plaza publica 1', TOPE = 600;
+  const T = { pulso: 5000, junta: 1800 };
+  const ent = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+  function sala(m) {
+    if (!m || !/^plaza-[0-9a-f]{12}$/.test(m.id) || !['parejas', 'todos'].includes(m.o) || !['espera', 'juego'].includes(m.f) || !Array.isArray(m.g) || m.g.length !== 4) return null;
+    const g = m.g.map(x => Array.isArray(x) && ent(x[0], 0, 3) && ent(x[1], 0, 6) ? [x[0], x[1]] : 0), n = g.filter(Boolean).length; if (!n || !ent(m.l, 0, 4 - n) || !ent(m.t, 0, 1e9)) return null;
+    return { id: m.id, o: m.o, f: m.f, g, n, l: m.l, q: m.q ? 1 : 0, t: m.t };
+  }
+  class Plaza {
+    constructor({ id, cambio, urls, tiempos }) {
+      Object.assign(this, { id, cambio, T: { ...T, ...tiempos }, gente: new Map(), e: 0, m: null, fin: false, desde: 0, ult: 0, antes: 0, tic: 0 });
+      Red.Canal.abre(COD, m => this.llega(m), () => this.enlace(), urls).then(c => { if (this.fin) return c.cierra(); this.c = c; this.alista(); this.reloj = setInterval(() => this.late(), Math.min(1000, this.T.pulso / 4)); });
+    }
+    get vivos() { return this.c ? this.c.vivos : 0; }
+    get lista() { return !!this.vivos && !!this.desde && Date.now() - this.desde >= this.T.junta; }
+    get cada() { return Math.max(this.T.pulso, this.gente.size * this.T.pulso / 40); }
+    get personas() { const g = [...this.gente.values()]; return { total: g.length + 1, esperan: g.filter(x => x.e === 1).length + (this.e === 1), juegan: g.filter(x => x.e === 2).length + (this.e === 2) }; }
+    get mesas() { const M = new Map(); for (const g of this.gente.values()) if (g.m && !(M.get(g.m.id)?.t >= g.m.t)) M.set(g.m.id, g.m); return [...M.values()]; }
+    alista() { this.c.cifra({ k: 'adios', i: this.id, v: VER }).then(u => { this.adios = u; }); }
+    enlace() {
+      const v = this.vivos; if (v > this.antes) { if (!this.antes) this.desde = Date.now(); this.pulsa(); this.c.manda({ k: 'quien', i: this.id, v: VER }); }
+      if (!v) this.desde = 0; this.antes = v; this.cambio();
+    }
+    pulsa() { clearTimeout(this.pron); this.pron = 0; if (this.fin || !this.vivos) return; this.ult = Date.now(); this.c.manda({ k: 'aqui', v: VER, i: this.id, e: this.e, s: Math.round(this.cada), ...(this.m ? { m: this.m } : {}) }); }
+    pronto(ms) { if (!this.pron) this.pron = setTimeout(() => this.pulsa(), ms); }
+    pon(e, m = null) { const k = JSON.stringify([e, m]); if (k === this.k) return; this.k = k; this.e = e; this.m = m; this.pronto(Math.max(0, this.T.pulso / 12 - (Date.now() - this.ult))); this.cambio(); }
+    late() {
+      const ya = Date.now(), dormi = this.tic && ya - this.tic > this.T.pulso * 2; this.tic = ya; if (!this.vivos) return;
+      if (dormi) { this.gente.clear(); this.desde = ya; this.pulsa(); this.c.manda({ k: 'quien', i: this.id, v: VER }); return this.cambio(); }
+      let mov = false; for (const [i, g] of this.gente) if (ya - g.visto > g.s * 3 + this.T.pulso / 5) { this.gente.delete(i); mov = true; }
+      if (ya - this.ult >= this.cada) this.pulsa(); if (mov) this.cambio();
+    }
+    llega(m) {
+      if (this.fin || !m || typeof m.i !== 'string' || !/^[0-9a-f]{12}$/.test(m.i) || m.i === this.id) return;
+      if (m.k === 'aqui') {
+        if (!this.gente.has(m.i) && this.gente.size >= TOPE) return; const a = this.gente.get(m.i), g = { e: ent(m.e, 0, 2) ? m.e : 0, s: ent(m.s, 100, 60000) ? m.s : this.T.pulso, m: m.v === VER ? sala(m.m) : null, visto: Date.now() };
+        this.gente.set(m.i, g); if (!a || a.e !== g.e || JSON.stringify(a.m) !== JSON.stringify(g.m)) this.cambio();
+      } else if (m.k === 'quien') this.pronto(Math.random() * this.T.pulso / 5 * Math.max(1, this.gente.size / 40));
+      else if (m.k === 'adios' && this.gente.delete(m.i)) this.cambio();
+    }
+    despide() { if (this.c && this.adios) { this.c.lanza(this.adios); this.adios = null; this.alista(); } }
+    cierra() { this.fin = true; clearInterval(this.reloj); clearTimeout(this.pron); if (!this.c) return; const c = this.c; if (this.adios) c.lanza(this.adios); setTimeout(() => c.cierra(), 300); }
+  }
+  Plaza.nueva = () => 'plaza-' + Red.nid();
+  return Plaza;
+})();
+const APODOS = ['Acordeón', 'Bongó', 'Cencerro', 'Charango', 'Clarín', 'Flautín', 'Güiro', 'Jarana', 'Maraca', 'Marimba', 'Pandero', 'Platillo', 'Redoba', 'Requinto', 'Silbato', 'Tambora', 'Tarola', 'Timbal', 'Trombón', 'Ukelele'];
 const Sala = (() => {
   const VER = 2;
-  const T = { latido: 3000, sigo: 4000, ausente: 14000, releva: 11000, duda: 3000, sueno: 5000, reintenta: 1300 };
+  const T = { latido: 3000, sigo: 4000, ausente: 14000, releva: 11000, duda: 3000, sueno: 5000, reintenta: 1300, voto: 20000, aguanta: 45000, llena: 5000, otra: 20000 };
   const nombre = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 10) || 'Alguien';
   const ORDEN = { parejas: [0, 2, 1, 3], todos: [0, 1, 2, 3] };
-  const cfgNueva = () => ({ modo: 'parejas', reloj: 20000, nivel: 1, cols: [0, 1, 2, 3], asientos: [null, null, null, null], abre: -1, n: 0, fase: 'espera', quieren: [] });
+  const cfgNueva = ab => ({ modo: ab ? ab.modo : 'parejas', reloj: 20000, nivel: 1, cols: [0, 1, 2, 3], asientos: [null, null, null, null], abre: -1, n: 0, fase: 'espera', quieren: [], ...(ab ? { auto: ab.auto ? 1 : 0, voto: null, pausa: 0, vuelta: 0, folio: 0, piden: [] } : {}) });
+  const base = s => String(s).replace(/ [2-4]$/, ''), deBot = s => BOTS.some(b => b.includes(s)), apodo = s => APODOS.includes(base(s)) ? s : 'Alguien', ent = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+  const sano = (o, n = 0) => typeof o === 'string' ? o.length < 200 && !/[<>&"'`]/.test(o) : !o || typeof o !== 'object' ? true : n < 7 && Object.entries(o).every(([k, v]) => sano(k) && sano(v, n + 1));
+  const ERRORES = ['Un momento', 'Ese lugar no existe', 'Ese lugar ya está ocupado', 'Espera a que termine la partida', 'Falta terminar esta partida', 'No estás sentado', 'Ya empezó la partida'];
+  const error = e => !e ? '' : ERRORES.includes(e) ? e : /^Ese color/.test(e) ? 'Ese color ya tiene dueño' : 'No se pudo. Intenta otra vez';
+  function revisa(m) {
+    const ids = a => Array.isArray(a) && a.length < 9 && a.every(x => x === null || typeof x === 'string');
+    if (!sano(m) || !Motor.MODOS[m.modo] || !['espera', 'juego'].includes(m.fase) || !ids(m.asientos) || m.asientos.length !== 4 || !ids(m.quieren) || !Array.isArray(m.anis) || m.anis.length !== 4 || !m.anis.every(a => ent(a, 0, 3)) || !Array.isArray(m.cols) || m.cols.length !== 4 || !m.cols.every(c => ent(c, 0, 6)) || !m.gente || typeof m.gente !== 'object' || !Array.isArray(m.bots)) return null;
+    const gente = {}; for (const [id, g] of Object.entries(m.gente).slice(0, 14)) gente[id] = { n: apodo(g && g.n), a: ent(g && g.a, 0, 3) ? g.a : 0, f: !!(g && g.f) };
+    const v = m.voto, voto = v && ent(v.k, 1, 1e9) && ids(v.si) && ids(v.no) && v.falta >= 0 && v.falta < 1e6 ? { k: v.k, si: v.si, no: v.no, falta: +v.falta, llena: !!v.llena, vuelta: v.vuelta ? 1 : 0 } : null;
+    return { ...m, viejos: [], bots: [0, 1, 2, 3].map(p => m.asientos[p] ? '' : deBot(m.bots[p]) ? m.bots[p] : 'Bot'), asientos: m.asientos.map(id => id && gente[id] ? id : null), gente, voto, piden: ids(m.piden) ? m.piden : [], n: m.n | 0, nivel: 1, reloj: 20000 };
+  }
   const animal = a => Number.isInteger(a) && a >= 0 && a < 4 ? a : -1;
   class Sala {
-    constructor({ cod, yo, crea, cambio, mem, urls, tiempos, opMesa = {} }) {
-      Object.assign(this, { cod, yo, cambio, mem, opMesa, T: { ...T, ...tiempos }, term: 0, jefe: null, sup: null, r: null, copia: null, lobby: null, paq: null, gente: {}, hechos: new Map(), espera: new Map(), ult: 0, tic: 0, duda: 0, fin: false, rev: 0, viejos: {}, vieja: '', desde: Date.now() });
+    constructor({ cod, yo, crea, cambio, mem, urls, tiempos, abierta = null, opMesa = {} }) {
+      if (abierta) yo = { ...yo, nombre: apodo(yo.nombre) };
+      Object.assign(this, { abierta: !!abierta, cod, yo, cambio, mem, opMesa, T: { ...T, ...tiempos }, term: 0, jefe: null, sup: null, r: null, copia: null, lobby: null, paq: null, gente: {}, hechos: new Map(), espera: new Map(), ult: 0, tic: 0, duda: 0, fin: false, rev: 0, viejos: {}, vieja: '', desde: Date.now() });
       const g = mem && mem.lee(cod); if (g && g.r) this.alDia(g);
       if (g && g.r && (!g.r.mesa || g.r.mesa.s.reglas === Motor.REGLAS)) { this.r = g.r; this.term = g.term; this.jefe = yo.id; this.gente = g.gente || {}; this.revive(); this.duda = Infinity; }
-      else if (crea) { this.r = cfgNueva(); this.r.asientos[0] = yo.id; this.term = 1; this.gente[yo.id] = { n: yo.nombre, a: animal(yo.a) }; this.estrena(0); this.jefe = yo.id; }
+      else if (crea) { this.r = cfgNueva(abierta); this.r.asientos[0] = yo.id; this.term = 1; this.gente[yo.id] = { n: yo.nombre, a: animal(yo.a) }; this.estrena(0); this.jefe = yo.id; }
       if (!this.r && mem) mem.guarda(cod, { id: yo.id });
       Red.Canal.abre(cod, m => this.llega(m), () => this.enlace(), urls).then(c => {
         if (this.fin) return c.cierra(); this.c = c; this.gente[yo.id] = { n: yo.nombre, a: this.suyo(yo.id, yo.a), pub: c.pub, visto: Infinity }; this.reloj = setInterval(() => this.late(), 1000);
@@ -757,7 +827,9 @@ const Sala = (() => {
         if (this.duda) { if (ya < this.duda) return; this.duda = 0; if (this.mesa) this.mesa.arranca(); this.publica(); return; }
         let mov = false; for (const [id, g] of Object.entries(this.viejos)) if (ya - g.visto > this.T.ausente) { delete this.viejos[id]; mov = true; }
         this.r.asientos.forEach((id, p) => { const g = id && this.gente[id], fuera = !g || ya - g.visto > this.T.ausente; if (id && g && !!g.fuera !== fuera) { g.fuera = fuera; mov = true; if (this.mesa) this.mesa.ausenta(p, fuera); } });
+        if (this.abierta && this.r.fase === 'espera') for (const [id, g] of Object.entries(this.gente)) if (g.fuera) { const p = this.r.asientos.indexOf(id); if (p >= 0) this.r.asientos[p] = null; delete this.gente[id]; mov = true; }
         for (const [id, g] of Object.entries(this.gente)) { const f = ya - g.visto > this.T.ausente; if (!!g.fuera !== f) { g.fuera = f; mov = true; } }
+        if (this.vota()) mov = true;
         if (mov || ya - (this.ultLate || 0) >= this.T.latido) this.publica();
       } else {
         if (ya - this.ultSigo >= this.T.sigo) this.saluda();
@@ -766,7 +838,7 @@ const Sala = (() => {
       }
     }
     releva() {
-      const c = this.copia, viejo = this.jefe; this.alDia(c); this.term = Math.max(this.term, c.term) + 1; this.jefe = this.yo.id; this.r = c.r; this.copia = null; this.silencio = false;
+      const c = this.copia, viejo = this.jefe; this.alDia(c); this.term = Math.max(this.term, c.term) + 1; this.jefe = this.yo.id; this.r = c.r; if (this.abierta) Object.assign(this.r, { voto: null, pausa: 0, quienes: '' }); this.copia = null; this.silencio = false;
       const ya = Date.now(); this.gente = c.gente; for (const g of Object.values(this.gente)) { g.visto = ya; } this.gente[this.yo.id] = { n: this.yo.nombre, a: this.suyo(this.yo.id, this.yo.a), pub: this.c.pub, visto: Infinity };
       if (this.gente[viejo]) { this.gente[viejo].visto = 0; this.gente[viejo].fuera = true; }
       this.revive(); const p = this.r.asientos.indexOf(viejo); if (this.mesa) { if (p >= 0) this.mesa.ausenta(p, true); this.mesa.arranca(); } this.publica();
@@ -776,20 +848,21 @@ const Sala = (() => {
     llega(m) {
       if (this.fin || !m || m.de === this.yo.id) return; const ya = Date.now();
       if (m.ver > VER) { if (this.vieja !== 'yo') { this.vieja = 'yo'; this.cambio(); } return; }
+      if (this.abierta) { if (!m.ver || !/^[\w-]{2,20}$/.test(m.de) || m.pub && String(m.pub).length > 120) return; if (m.k === 'cuarto' && !(m = revisa(m))) return; }
       if (!m.ver) return this.anterior(m, ya); if (m.k === 'sala') return;
       if (m.k === 'cuarto') {
         const gana = m.term > this.term || (m.term === this.term && (!this.jefe || m.jefe >= this.jefe));
         if (!gana) { if (this.manda && !this.duda) this.publica(); return; }
         if (this.manda) this.cede(); this.vieja = '';
-        const nuevo = this.jefe !== m.jefe || this.term !== m.term; this.term = m.term; this.jefe = m.jefe; this.sup = m.sup; this.pubJefe = m.pub; this.ult = ya; this.silencio = false; this.lobby = m;
+        const nuevo = this.jefe !== m.jefe || this.term !== m.term; this.term = m.term; this.jefe = m.jefe; this.sup = m.sup; this.pubJefe = m.pub; this.ult = ya; this.silencio = false; this.lobby = m; m.t0 = ya;
         if (nuevo) { this.rev = 0; this.copia = null; this.saluda(); }
         else if (m.rev > this.rev && m.fase === 'juego' && ya - this.ultSigo > 1000) this.saluda();
         if (m.fase === 'espera') this.paq = null;
         this.cambio();
       } else if ((m.k === 'v' || m.k === 'copia' || m.k === 'resp') && m.para === this.yo.id && m.de === this.jefe) {
         this.ult = ya;
-        if (m.k === 'resp') { const e = this.espera.get(m.u); if (e) { this.espera.delete(m.u); clearInterval(e.i); e.ok(m.err || ''); } return; }
-        this.c.destapa(this.pubJefe, m.x).then(d => { if (m.term !== this.term) return; if (m.k === 'copia') this.copia = d; else if (m.rev >= this.rev) { this.rev = m.rev; this.paq = d; this.paqT = Date.now(); this.cambio(); } }).catch(() => {});
+        if (m.k === 'resp') { const e = this.espera.get(m.u); if (e) { this.espera.delete(m.u); clearInterval(e.i); e.ok(this.abierta ? error(m.err) : m.err || ''); } return; }
+        this.c.destapa(this.pubJefe, m.x).then(d => { if (m.term !== this.term) return; if (this.abierta) { if (!sano(d)) return; if (d.gente && Array.isArray(d.gente)) d.gente.forEach(g => { g.n = g.b ? deBot(g.n) ? g.n : 'Bot' : apodo(g.n); }); } if (m.k === 'copia') this.copia = d; else if (m.rev >= this.rev) { this.rev = m.rev; this.paq = d; this.paqT = Date.now(); this.cambio(); } }).catch(() => {});
       } else if (m.k === 'releva') { if (m.para === this.yo.id && m.de === this.jefe && this.copia) this.releva();
       } else if (m.k === 'quien') { if (!this.manda) { if (m.de === this.jefe) this.ult = ya; } else if (!this.duda) this.publica(); }
       else if (this.manda && !this.duda) this.atiende(m, ya);
@@ -804,18 +877,19 @@ const Sala = (() => {
     }
     atiende(m, ya) {
       if (m.k === 'hola') {
-        const g = this.gente[m.de], nuevo = !g || g.pub !== m.pub, volvio = g && g.fuera;
-        this.gente[m.de] = { n: nombre(m.n), a: this.suyo(m.de, m.a), pub: m.pub, visto: ya, fuera: false }; delete this.viejos[m.de];
+        const g = this.gente[m.de], nuevo = !g || g.pub !== m.pub, volvio = g && g.fuera; if (this.abierta && !g && Object.keys(this.gente).length > 11) return;
+        this.gente[m.de] = { n: this.abierta ? this.apodado(m.de, m.n) : nombre(m.n), a: this.suyo(m.de, m.a), pub: m.pub, visto: ya, fuera: false }; delete this.viejos[m.de];
         if (nuevo && this.r.fase === 'espera' && !this.r.asientos.includes(m.de)) { const i = ORDEN[this.r.modo].find(i => !this.r.asientos[i]); if (i !== undefined) { this.r.asientos[i] = m.de; this.estrena(i); } }
         const p = this.r.asientos.indexOf(m.de); if (volvio && p >= 0 && this.mesa) this.mesa.ausenta(p, false);
-        if (nuevo || volvio) this.publica(); if (this.mesa && (nuevo || volvio || m.rev < this.revn || m.term !== this.term)) this.envia(m.de);
+        if (nuevo) this.vota(); if (nuevo || volvio) this.publica(); if (this.mesa && (nuevo || volvio || m.rev < this.revn || m.term !== this.term)) this.envia(m.de);
       } else if (m.k === 'pide') {
         let err = this.hechos.get(m.u); if (err === undefined) { err = this.hace(m.de, m.q || {}); this.hechos.set(m.u, err); if (this.hechos.size > 200) this.hechos.delete(this.hechos.keys().next().value); }
         if (this.gente[m.de]) this.gente[m.de].visto = ya; this.di({ k: 'resp', para: m.de, u: m.u, err });
       } else if (m.k === 'adios') {
-        const p = this.r.asientos.indexOf(m.de); delete this.gente[m.de]; if (p >= 0) this.suelta(p); this.publica();
+        const p = this.r.asientos.indexOf(m.de); delete this.gente[m.de]; if (p >= 0) this.suelta(p); this.vota(); this.publica();
       }
     }
+    apodado(id, n) { const a = this.gente[id], b = APODOS.includes(base(n)) ? base(n) : APODOS[0], usa = Object.entries(this.gente).filter(([i]) => i !== id).map(([, g]) => g.n); if (a && base(a.n) === b && !usa.includes(a.n)) return a.n; return ['', ' 2', ' 3', ' 4'].map(x => b + x).find(x => !usa.includes(x)) || b; }
     suelta(p) { this.r.asientos[p] = null; if (this.mesa && !this.mesa.s.fin) { const a = this.mesa.cfg.asientos[p]; a.bot = true; a.ausente = false; a.nombre = this.nomBot(p); this.mesa.agenda(); this.mesa.anota([{ t: 'bot', p }]); this.reparte(); } }
     nomBot(p) { const A = this.anis, otros = this.r.asientos.map((id, q) => q === p ? '' : id && this.gente[id] ? this.gente[id].n : this.mesa ? this.mesa.cfg.asientos[q].nombre : q < p ? nombreBot(A[q]) : ''); return nombreBot(A[p], otros); }
     hace(id, q) {
@@ -833,11 +907,15 @@ const Sala = (() => {
       } else if (q.q === 'revancha') {
         if (!juega || !this.mesa.s.fin) return 'Falta terminar esta partida'; if (yo < 0) return 'No estás sentado';
         if (!r.quieren.includes(id)) r.quieren.push(id);
-        const faltan = r.asientos.filter(a => a && this.gente[a] && !this.gente[a].fuera && !r.quieren.includes(a)); if (!faltan.length || q.ya && jefe) return this.empieza();
+        const faltan = r.asientos.filter(a => a && this.gente[a] && !this.gente[a].fuera && !r.quieren.includes(a));
+        if (this.abierta) { if (this.reales.length < 2) return this.aEspera(); if (faltan.length) r.otra ||= Date.now() + this.T.otra; else { r.otra = 0; return this.empieza(); } }
+        else if (!faltan.length || q.ya && jefe) return this.empieza();
       } else if (juega && q.q !== 'alobby') return 'Espera a que termine la partida';
       else if (q.q === 'ani') { if (animal(q.a) < 0 || !this.gente[id]) return 'No'; this.gente[id].a = q.a; }
       else if (q.q === 'color') { const c = q.c; if (yo < 0) return 'No estás sentado'; if (!Number.isInteger(c) || c < 0 || c > 6) return 'No'; const e = this.pinta(this.eq(yo), c); if (e) return e; }
-      else if (!jefe) return 'Eso lo cambia quien lleva la sala';
+      else if (q.q === 'voto') { if (yo < 0) return 'No estás sentado'; if (!r.voto || r.voto.llena || r.voto.k !== q.k) return ''; r.voto.v[id] = q.si ? 1 : 0; this.vota(); }
+      else if (q.q === 'pregunta') { if (yo < 0) return 'No estás sentado'; if (this.abierta && !r.voto) { r.pausa = 0; this.vota(); } }
+      else if (!jefe || this.abierta) return 'Eso lo cambia quien lleva la sala';
       else if (q.q === 'modo') { if (!Motor.MODOS[q.m]) return 'No'; r.modo = q.m; }
       else if (q.q === 'reloj') r.reloj = [20000, 40000, 0].includes(q.v) ? q.v : 20000;
       else if (q.q === 'nivel') r.nivel = Math.min(2, Math.max(0, q.v | 0));
@@ -845,10 +923,30 @@ const Sala = (() => {
       else if (q.q === 'alobby') { if (this.mesa) this.mesa.para(); this.mesa = null; r.mesa = null; r.fase = 'espera'; this.paq = null; }
       this.publica(); return '';
     }
+    get reales() { return this.r.asientos.filter(id => id && this.gente[id] && !this.gente[id].fuera); }
+    vota() {
+      const r = this.r, ya = Date.now(); if (!this.abierta || !r || this.duda) return false;
+      if (r.fase !== 'espera') { if (this.mesa && this.mesa.s.fin && r.otra && ya >= r.otra) { this.aEspera(); return true; } return false; }
+      const R = this.reales, k = R.slice().sort().join(); let v = r.voto;
+      if (k !== r.quienes) { const antes = (r.quienes || '').split(','), llego = R.some(id => !antes.includes(id)); r.quienes = k; if (v) v = r.voto = null; if (llego) { r.pausa = 0; r.vuelta = 0; r.piden = []; } }
+      if (R.length < 2) { const c = !!(v || r.pausa || r.hubo); r.hubo = 0; r.pausa = 0; r.vuelta = 0; r.piden = []; return c; }
+      if (!v) { if (ya < r.pausa) return false; const llena = R.length === 4; r.hubo = 1; r.voto = { k: ++r.folio, v: {}, fin: ya + (llena ? this.T.llena : this.T.voto), llena }; for (const id of r.previos || []) if (R.includes(id)) r.voto.v[id] = 1; r.previos = null; r.piden = []; this.vota(); return true; }
+      const si = R.filter(id => v.v[id] === 1), no = R.filter(id => v.v[id] === 0), faltan = R.length - si.length - no.length, tarde = ya >= v.fin;
+      const va = quienes => { r.voto = null; r.pausa = 0; r.vuelta = 0; r.piden = []; this.empieza(); r.asientos.forEach((id, p) => { if (id && !quienes.includes(id)) this.mesa.ausenta(p, true); }); return true; };
+      if (v.llena) return tarde && va(R);
+      if (no.length) { if (r.vuelta && faltan && !tarde) return false; if (r.vuelta && si.length > no.length) return va(si.concat(no)); r.voto = null; r.vuelta++; r.pausa = ya + this.T.aguanta; r.piden = no; return true; }
+      if (!faltan || tarde && si.length) return va(si);
+      if (tarde) { r.voto = null; r.pausa = ya + this.T.aguanta; return true; } return false;
+    }
+    aEspera() { const r = this.r; if (this.mesa) this.mesa.para(); this.mesa = null; Object.assign(r, { mesa: null, fase: 'espera', previos: r.quieren, quieren: [], otra: 0, voto: null, pausa: 0, vuelta: 0 }); this.paq = null; this.vota(); this.publica(); return ''; }
+    get anuncio() {
+      const r = this.r; if (!this.abierta || !this.manda || this.duda || this.fin || this.mesa && this.mesa.s.fin) return null; const A = this.anis;
+      const g = r.asientos.map((id, p) => id && this.gente[id] && !this.gente[id].fuera ? [A[p], r.cols[this.eq(p)]] : 0); return g.some(Boolean) ? { id: this.cod, o: r.modo, f: r.fase, g, l: r.asientos.filter(id => !id).length, q: r.auto, t: this.term } : null;
+    }
     empieza() {
       const r = this.r; if (this.mesa) this.mesa.para(); r.asientos.forEach((id, i) => { if (id && (!this.gente[id] || this.gente[id].fuera)) r.asientos[i] = null; });
       if (!r.asientos.some(Boolean)) return 'Falta que alguien se siente';
-      r.abre = r.abre < 0 ? Math.floor(Math.random() * 4) : (r.abre + 1) % 4; r.n++; r.fase = 'juego'; r.quieren = [];
+      r.abre = r.abre < 0 ? Math.floor(Math.random() * 4) : (r.abre + 1) % 4; r.n++; r.fase = 'juego'; r.quieren = []; r.otra = 0;
       this.mesa = null; const anis = this.anis, cfg = { modo: r.modo, anis, cols: r.cols.slice(), nivel: r.nivel, reloj: r.reloj, abre: r.abre, asientos: r.asientos.map((id, p) => ({ nombre: id ? this.gente[id].n : this.nomBot(p), bot: !id })) };
       this.mesa = new Mesa(cfg, { ...this.opMesa, avisa: () => this.reparte() }); this.mesa.arranca(); this.publica(); return '';
     }
@@ -856,6 +954,7 @@ const Sala = (() => {
       const r = this.r; this.ultLate = Date.now(); if (!r) return;
       const con = Object.entries(this.gente).filter(([id, g]) => id !== this.yo.id && !g.fuera); if (!con.some(([id]) => id === this.sup)) this.sup = (con.find(([id]) => r.asientos.includes(id)) || con[0] || [null])[0];
       const A = this.anis; this.lobby = { k: 'cuarto', term: this.term, jefe: this.yo.id, pub: this.c && this.c.pub, sup: this.sup, rev: this.revn, fase: r.fase, modo: r.modo, reloj: r.reloj, nivel: r.nivel, anis: A.slice(), cols: r.cols.slice(), bots: r.asientos.map((id, p) => id ? '' : this.nomBot(p)), viejos: Object.values(this.viejos).map(g => g.n), asientos: r.asientos.slice(), n: r.n, quieren: r.quieren.slice(), gente: Object.fromEntries(Object.entries(this.gente).map(([id, g]) => [id, { n: g.n, a: g.a, f: !!g.fuera }])) };
+      if (this.abierta) { const v = r.voto, ya = Date.now(), de = x => Object.keys(v.v).filter(id => v.v[id] === x); Object.assign(this.lobby, { voto: v ? { k: v.k, si: de(1), no: de(0), falta: Math.max(0, v.fin - ya), llena: v.llena, vuelta: r.vuelta ? 1 : 0 } : null, piden: r.piden || [] }); } this.lobby.t0 = Date.now();
       if (!this.duda) { this.di(this.lobby); this.respalda(); } this.cambio();
     }
     respalda() {
@@ -1254,7 +1353,9 @@ const Sala = (() => {
   window.addEventListener('resize', () => { if (par && !par.ocupada) { par.aleja(); par.bitacora(); } });
   window.__azotea = { get par() { return par; }, prep, inicio, mesa, set ritmo(r) { ritmo = r; } };
   const TAM = 6, DIA = 864e5; let sala = null, pintado = '', tocado = null, espero = 0;
-  const liga = cod => location.origin + location.pathname.replace(/index\.html$/, '') + '#sala-' + cod, codDe = h => { const m = /^#sala-([a-z0-9]{6})$/i.exec(h || ''); return m ? Red.limpia(m[1]) : ''; };
+  const liga = cod => location.origin + location.pathname.replace(/index\.html$/, '') + '#sala-' + cod, codDe = h => { const m = /^#sala-([a-z0-9]{6})$/i.exec(h || ''); if (m) return Red.limpia(m[1]); const p = /^#publica-([0-9a-f]{12})$/.exec(h || ''); return p ? 'plaza-' + p[1] : ''; };
+  const primera = () => sala.antes === undefined && Date.now() - espero < 9000;
+  const titulo = () => sala.abierta ? 'Sala pública' : 'Sala ' + sala.cod;
   const sinHash = () => { try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {} };
   function dice(t) { let d = $('#dice'); if (!d) { d = document.createElement('div'); d.id = 'dice'; document.body.append(d); } d.textContent = t; d.hidden = false; clearTimeout(dice.t); dice.t = setTimeout(() => { d.hidden = true; }, 3800); }
   const pide = q => sala.pide(q).then(e => { if (e) dice(/[.…!]$/.test(e) ? e : e + '.'); return e; });
@@ -1265,26 +1366,127 @@ const Sala = (() => {
     id = id || Red.nid(); ses.pon(cod + id); let ult = g || {};
     return { id, mem: guarda ? { lee: () => mem.lee('sala-' + cod), guarda: (c, d) => { ult = { ...d, lat: Date.now() }; mem.pon('sala-' + cod, ult); }, borra: () => mem.pon('sala-' + cod, null), late: () => { const a = mem.lee('sala-' + cod); if (a) { a.lat = Date.now(); mem.pon('sala-' + cod, a); } } } : null };
   }
+  let plaza = null, busca = 0, contesto = 0, preg = null; const evita = new Map(), TP = { nadie: 6000, evita: 30000, sinred: 14000, tic: 500, ...((window.__red || {}).tiempos || {}) };
+  function abrePlaza() {
+    if (plaza) return; let id = null; try { id = sessionStorage.getItem('azotea-plaza'); if (!/^[0-9a-f]{12}$/.test(id)) sessionStorage.setItem('azotea-plaza', id = Red.nid()); } catch (e) { id = Red.nid(); }
+    const p = plaza = new Plaza({ id, ...(window.__red || {}), cambio: () => { if (plaza !== p) return; pintaGente(); if (sala && sala.abierta) brinca(sala, sala.lobby); } });
+  }
+  function cierraPlaza() { if (plaza) { const p = plaza; plaza = null; p.cierra(); } }
+  function avisaPlaza() { if (!plaza) return; const s = sala, L = s && s.lobby, yo = L && L.asientos.includes(s.yo.id); plaza.pon(!yo ? 0 : L.fase === 'juego' ? 2 : s.abierta ? 1 : 0, s ? s.anuncio : null); }
+  window.addEventListener('pagehide', () => { if (plaza) plaza.despide(); });
+  const personas = n => `${n} ${n === 1 ? 'persona' : 'personas'}`;
+  function pintaGente() {
+    const p = plaza; if (!p) return; const n = p.personas, sin = !p.vivos && Date.now() - (abrePlaza.t ||= Date.now()) > TP.sinred; if (p.vivos) abrePlaza.t = 0;
+    const corto = p.lista ? n.total > 1 ? `${n.total} personas en línea` : 'Solo tú en línea por ahora' : sin ? 'Sin conexión por ahora' : 'Con quien esté en línea';
+    const mas = [n.esperan && `${n.esperan} esperando`, n.juegan && `${n.juegan} jugando`].filter(Boolean).join(' y '), largo = p.lista ? n.total > 1 ? `<b>${n.total} personas en línea</b>, contándote a ti${mas ? `: ${mas}` : ''}` : 'Por ahora solo estás tú en línea' : sin ? 'Sin conexión: no se ve quién está en línea' : 'Viendo quién está en línea…';
+    $$('[data-gente]').forEach(e => { const t = e.dataset.gente === 'corto' ? corto : `<i class="foco${p.lista ? ' on' : ''}"></i><span>${largo}</span>`; if (e.ya !== t) { e.ya = t; e.innerHTML = t; } });
+    const c = $('#salas'); if (!c) return; const M = p.mesas.sort((a, b) => (a.f === 'juego') - (b.f === 'juego') || orden(a, b)).slice(0, 12);
+    const h = M.map(m => { const bots = 4 - m.n; return `<button class="salap" data-s="${m.id}"${m.l ? '' : ' disabled'}><span class="cuatro">${m.g.map(g => g ? svg(Arte.ficha(g[0], g[1])) : '<i></i>').join('')}</span><span><b>${m.o === 'parejas' ? '2 contra 2' : 'Todos contra todos'}</b>${m.f === 'espera' ? `${personas(m.n)} esperando` : `Jugando: ${personas(m.n)}${bots ? ` y ${bots} ${bots > 1 ? 'bots' : 'bot'}` : ''}`}<u>${!m.l ? 'Sala llena' : m.f === 'espera' ? 'Sentarme aquí' : 'Entrar por un bot'}</u></span></button>`; }).join('') || `<p class="ojo">${p.lista ? 'Todavía no hay nadie esperando. Siéntate y te aviso cuando llegue alguien. Mientras, juegas contra bots.' : 'Buscando salas…'}</p>`;
+    if (c.ya === h) return; c.ya = h; c.innerHTML = h; $$('[data-s]', c).forEach(b => b.onclick = () => conPersonaje(() => { busca++; conecta(b.dataset.s, miApodo(), false, {}); }));
+  }
+  const miApodo = () => { let a = mem.lee('apodo'); if (!APODOS.includes(a)) mem.pon('apodo', a = APODOS[Math.floor(Math.random() * APODOS.length)]); return a; };
+  const conPersonaje = f => { if (!(mem.lee('animal') >= 0)) { const e = $('.elige'); e.classList.remove('falta'); void e.offsetWidth; e.classList.add('falta'); window.scrollTo(0, 0); return dice('Primero escoge tu personaje.'); } Son.despierta(); Son.toca(); f(); };
+  const sueltaPar = () => { if (par) { par.cierra(); par = null; } enc.innerHTML = ''; preg = null; pintado = ''; };
+  function publicas(aviso = '') {
+    sueltaPar(); raya(''); busca++; abrePlaza(); avisaPlaza(); const ani = mem.lee('animal') ?? -1;
+    app.innerHTML = `<section class="mesa entra publi"><div class="cab"><button class="red" id="atras" aria-label="Regresar">‹</button><h2>Salas públicas</h2>${btnInfo('publicas')}</div>
+      <p class="enlin" data-gente></p>${aviso ? `<p class="ojo">${aviso}</p>` : ''}
+      <div class="campo elige"><span>Escoge tu personaje</span><div class="bandita" role="group" aria-label="Personaje">${[0, 1, 2, 3].map(i => `<button data-ani="${i}" aria-pressed="${i === ani}"><i>${svg(cuerpo(i), '', '-52 -58 104 114')}</i>${mayus(BD[i].uno)}</button>`).join('')}</div></div>
+      <button class="b hueco apodo" id="apodo"><span>Te van a ver como <b>${miApodo()}</b></span><u>Cambiar</u></button>
+      <button class="b sol" id="sienta">Sentarme a jugar</button>${mem.lee('casual') ? '<button class="b hueco" id="casual">Seguir mi partida casual</button>' : ''}
+      <h3>Salas abiertas</h3><div id="salas"></div>
+      <h3>Abrir otra sala</h3><div class="inv"><button class="b" data-abre="parejas">2 contra 2</button><button class="b" data-abre="todos">Todos contra todos</button></div></section>`;
+    $$('[data-ani]').forEach(b => b.onclick = () => { mem.pon('animal', +b.dataset.ani); $$('[data-ani]').forEach(x => x.setAttribute('aria-pressed', x === b)); Son.despierta(); Son.voz(+b.dataset.ani); });
+    $('#apodo').onclick = () => { Son.toca(); const h = hoja(`<h2>Tu apodo</h2><p>En las salas públicas nadie escribe su nombre.</p><div class="apodos">${APODOS.map(a => `<button data-a="${a}" aria-pressed="${a === miApodo()}">${a}</button>`).join('')}</div>`, '<button class="b cla" data-x>Cerrar</button>'); $$('[data-a]', h.d).forEach(b => b.onclick = () => { Son.toca(); mem.pon('apodo', b.dataset.a); $('#apodo b').textContent = b.dataset.a; h.quita(); }); };
+    $('#atras').onclick = () => { Son.toca(); portada(); }; $('#sienta').onclick = () => conPersonaje(sientame); if ($('#casual')) $('#casual').onclick = casual;
+    $$('[data-abre]').forEach(b => b.onclick = () => conPersonaje(() => { busca++; conecta(Plaza.nueva(), miApodo(), true, { modo: b.dataset.abre }); })); pintaGente(); window.scrollTo(0, 0);
+  }
+  const orden = (a, b) => b.n - a.n || a.q - b.q || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  const conGente = (modo = '', menos = '') => plaza ? plaza.mesas.filter(m => m.f === 'espera' && m.l && m.id !== menos && !(evita.get(m.id) > Date.now()) && (!modo || m.o === modo)).sort(orden) : [];
+  function sientame() {
+    const yo = ++busca, t0 = Date.now(), b = $('#sienta'); if (b) { b.disabled = true; b.textContent = 'Buscando sala…'; } else if (enCasual()) raya('Buscando sala…');
+    const va = () => {
+      if (yo !== busca || sala) return;
+      if (!plaza || !plaza.lista) { if (Date.now() - t0 > TP.sinred && !(plaza && plaza.vivos)) { dice('No hay conexión. Revisa tu internet.'); if ($('#sienta')) { $('#sienta').disabled = false; $('#sienta').textContent = 'Sentarme a jugar'; } return; } return setTimeout(va, 100); }
+      const m = conGente()[0]; conecta(m ? m.id : Plaza.nueva(), miApodo(), !m, { modo: 'todos', auto: 1 }).rapida = true;
+    }; va();
+  }
+  function muda(cod, rapida) { const s = sala; sala = null; s.sal(); if (!enCasual()) { enc.innerHTML = ''; pintado = ''; } preg && preg.d.remove(); preg = null; conecta(cod, miApodo(), false, {}).rapida = rapida; }
+  function brinca(s, L) {
+    if (s !== sala || s.fin) return true; const ya = Date.now(), yo = s.yo.id; if (L && L.asientos.includes(yo)) s.estuvo = true;
+    const otra = t => { evita.set(s.cod, ya + TP.evita); sala = null; s.sal(); preg && preg.d.remove(); preg = null; sinHash(); if (s.rapida || s.estuvo || enCasual()) { if (par && !enCasual()) sueltaPar(); if (!par) { publicas(); } avisaPlaza(); dice(t + ' Te busco otra.'); sientame(); } else { avisaPlaza(); publicas(t); } return true; };
+    if (!s.manda) {
+      if (!s.vivos || s.vieja) return false; if (!L) return !!s.ult && ya - s.ult > TP.nadie && otra('Esa sala ya se cerró.');
+      if (ya - s.ult > s.T.releva + TP.nadie) return otra('Esa sala se cerró.');
+      if (L.gente[yo] && !L.asientos.includes(yo) && !(s.paq && s.paq.v.fin)) { const i = L.asientos.findIndex(a => !a); if (i < 0) return otra('Esa sala se llenó.'); if (ya - (s.pidio || 0) > 1200) { s.pidio = ya; s.pide({ q: 'sienta', i }); } }
+    } else if (L && L.fase === 'espera' && !s.duda && plaza && plaza.lista && Object.keys(L.gente).length === 1) { const c = conGente(s.r.auto ? '' : L.modo, s.cod)[0]; if (c && orden(c, { id: s.cod, n: 1, q: s.r.auto }) < 0) { muda(c.id, true); return true; } }
+    return false;
+  }
+  const masGente = (s, L) => L.asientos.filter(Boolean).length > 1 ? null : conGente('', s.cod)[0] || null;
+  function regresa(c) { const g = mem.lee('sala-' + c); if (g && g.id && Date.now() - (g.lat || 0) < 60000 && mem.lee('animal') >= 0) return conecta(c, miApodo(), false, {}); if (g) mem.pon('sala-' + c, null); sinHash(); publicas(); }
+  const quedan = (L, ms) => Math.max(0, Math.ceil((ms - (Date.now() - L.t0)) / 1000));
+  function estado() {
+    const s = sala, L = s && s.lobby; if (!s || !s.abierta) return ''; if (!s.vivos) return primera() ? 'Conectando…' : 'Sin conexión. Reconectando…'; if (!L) return 'Buscando sala…';
+    const R = L.asientos.filter(Boolean), n = R.length, v = L.voto, noms = a => y(a.map(i => L.gente[i] && L.gente[i].n).filter(Boolean)), fal = v ? R.filter(i => i !== s.yo.id && !v.si.includes(i) && !v.no.includes(i)) : [];
+    if (v && v.llena) return `¡Sala llena! Empieza en ${quedan(L, v.falta)} s`; if (v && (v.si.includes(s.yo.id) || contesto === v.k) && fal.length) return `${fal.length > 1 ? 'Faltan' : 'Falta que conteste'} ${noms(fal)} · ${quedan(L, v.falta)} s`; if (v) return `Ya son ${n} en la sala`;
+    if (n > 1) { const q = L.piden.filter(i => R.includes(i)); return q.length ? `Son ${n}. ${q.includes(s.yo.id) ? q.length > 1 ? 'Quieren' : 'Quisiste' : `${noms(q)} ${q.length > 1 ? 'quieren' : 'quiere'}`} esperar` : `Son ${n} en la sala. Esperando a más gente`; }
+    const k = plaza && plaza.lista && enCasual() ? plaza.personas.total : 0; return 'Esperando a que llegue alguien' + (k ? ` · ${k} en línea` : '');
+  }
+  setInterval(() => { pintaGente(); const s = sala; if (!s || !s.abierta) return; if (enCasual()) raya(estado()); else if ($('#est')) { const t = estado(); if ($('#est').textContent !== t) $('#est').textContent = t; } if (preg && s.lobby && s.lobby.voto) $('#quedan', preg.d).textContent = quedan(s.lobby, s.lobby.voto.falta); }, TP.tic);
+  function pregunta(L) {
+    const s = sala, v = L && s && s.abierta && L.fase === 'espera' ? L.voto : null, yo = s && s.yo.id, k = v && !v.llena && contesto !== v.k && !v.si.includes(yo) && !v.no.includes(yo) && L.asientos.includes(yo) ? v.k : 0;
+    if (preg && (preg.k !== k || !preg.d.isConnected)) { preg.d.remove(); preg = null; } if (v && v.llena && pregunta.ll !== v.k) { pregunta.ll = v.k; Son.turno(); dice('¡Ya son 4! La partida empieza en un momento.'); } if (!k || preg) return;
+    const n = L.asientos.filter(Boolean).length, b = 4 - n, d = document.createElement('div'), eq = p => L.modo === 'parejas' ? p & 1 : p; d.className = 'velo preg'; $$('.velo', enc).forEach(x => x.remove());
+    d.innerHTML = `<div class="hoja" role="dialog" aria-modal="true"><h2>Ya son ${n} en la sala</h2><div class="quienes">${L.asientos.map((id, p) => `<div class="${id ? '' : 'bt'}">${svg(Arte.ficha(L.anis[p], L.cols[eq(p)]))}<b>${id ? id === yo ? 'Tú' : esc(L.gente[id].n) : 'bot'}</b></div>`).join('')}</div>
+      <p>¿Empiezan así, con <b>${n} personas y ${b} ${b > 1 ? 'bots' : 'bot'}</b>, o esperan a que llegue alguien más?</p><p class="chi">${v.vuelta ? 'Esta vez decide la mayoría. ' : ''}${enCasual() ? 'Tu partida casual se guarda. ' : ''}Si no contestas en <b id="quedan">${quedan(L, v.falta)}</b> s, un bot te cuida el lugar.</p><button class="b sol" id="psi">Empezar así</button><button class="b cla" id="pno">Esperar a más gente</button></div>`;
+    enc.append(d); preg = { k, d }; Son.turno(); try { navigator.vibrate && navigator.vibrate([40, 60, 40]); } catch (e) {}
+    const di = si => { Son.toca(); contesto = k; d.remove(); preg = null; s.pide({ q: 'voto', k, si }).then(e => { if (e && sala === s) { if (contesto === k) contesto = 0; dice(e.replace(/\.$/, '') + '.'); cambio(); } }); cambio(); }; $('#psi', d).onclick = () => di(true); $('#pno', d).onclick = () => di(false);
+  }
+  const enCasual = () => !!par && par.casual === true;
+  let Casual = null;
+  function casual() {
+    Son.despierta(); Son.toca(); Casual ||= class extends Partida {
+      get casual() { return true; }
+      monta(g) {
+        if (g) return super.monta(g); const a = mem.lee('animal'), anis = llenaAnis([a >= 0 ? a : 0, -1, -1, -1]), L = sala && sala.lobby; this.humanos = [0]; this.prepara({});
+        this.nace({ modo: L ? L.modo : 'todos', nivel: prep.nivel, reloj: 0, local: true, anis, cols: [0, 1, 2, 3], asientos: anis.map((x, p) => p ? { nombre: nombreBot(x), bot: true } : { nombre: 'Tú' }), abre: Math.floor(Math.random() * 4) }, m => this.recibe(m));
+      }
+      guarda() { mem.pon('casual', this.mesa.s.fin ? null : { humanos: this.humanos, desde: this.desde, mesa: this.mesa.guarda() }); }
+      deja() { return super.deja(); }
+      sale() { this.guarda(); sueltaPar(); if (sala) cambio(); else publicas(); }
+      menu() {
+        const h = hoja('<h2>Partida casual</h2><p>Es contra bots y se guarda sola. Si empieza la de la sala, esta se queda donde la dejaste.</p>', `<button class="b" id="son">Sonido: ${Son.mudo ? 'apagado' : 'prendido'}</button><button class="b" id="dej">${sala ? 'Ver la sala' : 'Salir y guardarla'}</button><button class="b" id="otr">Empezar otra casual</button><button class="b cla" data-x>Seguir jugando</button>`);
+        $('#son', h.d).onclick = e => { e.target.textContent = `Sonido: ${Son.cambia() ? 'apagado' : 'prendido'}`; }; $('#dej', h.d).onclick = () => { h.quita(); this.sale(); }; $('#otr', h.d).onclick = () => { mem.pon('casual', null); sueltaPar(); casual(); };
+      }
+      final() { super.final(); const c = $('.tapa.fin #cam'); c.textContent = 'Dejar la casual'; c.onclick = () => this.sale(); }
+    };
+    let g = mem.lee('casual'); if (g) try { if (!Motor.actualiza(g.mesa.s)) g = null; } catch (e) { g = null; }
+    sueltaPar(); try { par = new Casual(g); } catch (e) { mem.pon('casual', null); par = new Casual(null); } if (sala) cambio();
+  }
   function limpiaSalas() { try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k.startsWith('azotea-sala-')) { const g = JSON.parse(localStorage.getItem(k)); if (Date.now() - (g.lat || 0) > DIA) localStorage.removeItem(k); } } } catch (e) {} }
-  AYUDA.portada = () => `<h2>¿Cómo van a jugar?</h2><ul><li><b>En este teléfono:</b> de 1 a 4 personas se lo van pasando.</li><li><b>Cada quien en el suyo:</b> uno crea la sala y manda la liga. Los demás entran desde donde estén, sin cuenta ni instalar nada.</li></ul><p>En los dos casos, los bots ocupan los lugares que falten.</p>${REGLAS()}`;
+  AYUDA.portada = () => `<h2>¿Cómo van a jugar?</h2><ul><li><b>En este teléfono:</b> de 1 a 4 personas se lo van pasando.</li><li><b>Salas públicas:</b> te sientas a jugar con quien esté en línea, sin conocerse. Nadie escribe nada: cada quien usa un apodo de la lista.</li><li><b>Sala privada:</b> uno crea la sala y manda la liga. Los demás entran desde donde estén, sin cuenta ni instalar nada.</li></ul><h3>Cuántos hay en línea</h3><p>Son las personas que tienen el juego abierto y con internet en ese momento, contándote a ti. Los bots no cuentan.</p><p>En todos los casos, los bots ocupan los lugares que falten.</p>${REGLAS()}`;
   AYUDA.entrar = () => `<h2>Para jugar con otros</h2><ul><li><b>Crear sala:</b> te da un código y una liga para mandar.</li><li><b>Entrar:</b> si te dieron el código, escríbelo. Si te mandaron la liga, con abrirla basta.</li><li><b>Personaje:</b> escoge el que quieras, aunque alguien más lo traiga. El juego le da a cada quien su color.</li></ul><p>El nombre es para que los demás sepan quién eres. No se guarda en ningún servidor nuestro.</p>`;
+  AYUDA.publicas = () => `<h2>Salas públicas</h2><ul><li><b>Sentarme a jugar:</b> te lleva a una sala donde haya gente esperando. Si no hay, abre una y esperas ahí.</li><li><b>Mientras esperas:</b> puedes jugar una partida casual contra bots. Se guarda sola y la sigues cuando quieras.</li><li><b>Cuando llega alguien:</b> el juego les dice cuántos son y les pregunta si empiezan así, con bots en los demás lugares, o esperan a más gente.</li><li><b>Salas que ya están jugando:</b> puedes entrar en el lugar de un bot.</li></ul><h3>Entre desconocidos</h3><p>Nadie puede escribir mensajes ni su nombre: solo un apodo de la lista y las señas del juego.</p><h3>Cuántos hay en línea</h3><p>Son las personas que tienen el juego abierto y con internet en ese momento. Los bots no cuentan y siempre dicen «bot». El número puede tardar unos segundos en ponerse al día.</p>`;
+  AYUDA.publica = () => `<h2>La sala pública</h2><ul><li><b>Lugares:</b> las personas traen su apodo y los bots dicen «bot». Toca un lugar de bot para cambiarte ahí.</li><li><b>¿Empezamos?</b> En cuanto hay dos personas, el juego les pregunta a todas. Si todas dicen que sí, empieza. Si alguien quiere esperar, esperan un rato y vuelve a preguntar; esa segunda vez decide la mayoría.</li><li><b>Si alguien no contesta:</b> la partida empieza de todos modos y un bot le cuida el lugar hasta que vuelva.</li><li><b>Con cuatro personas:</b> empieza sola.</li><li><b>Partida casual:</b> juega contra bots mientras esperas. Si empieza la de la sala, la tuya queda guardada.</li><li><b>Personaje y color:</b> escoge el personaje que quieras. El color te toca uno libre y lo puedes cambiar.</li></ul><h3>Tus cartas</h3><p>El juego no se las enseña a nadie. Como todavía es una prueba sin servidor propio, el teléfono de alguien de la sala reparte y guarda las cartas de todos.</p>`;
   AYUDA.sala = () => `<h2>La sala</h2><ul><li><b>Invitar:</b> manda la liga o dicta el código.</li><li><b>Lugares:</b> toca uno libre para sentarte ahí. En 2 contra 2, los del mismo color van juntos.</li><li><b>Personaje:</b> cada quien escoge el suyo y se puede repetir.</li><li><b>Color:</b> el juego te da uno libre y lo puedes cambiar. Los que traen una cara ya tienen dueño. En 2 contra 2 es de la pareja y cualquiera de los dos lo cambia.</li><li><b>Empezar:</b> lo toca quien lleva la sala. Los lugares vacíos los juega un bot.</li><li><b>Bots:</b> ${BOTS_AYUDA}</li></ul><h3>Si alguien se sale</h3><p>Un bot cuida su lugar y puede volver con la misma liga. Si se va quien creó la sala, otro teléfono sigue la partida.</p><h3>Tus cartas</h3><p>Solo se ven en tu teléfono. El de quien lleva la sala y otro de respaldo también las guardan, para que la partida no se pierda, pero no las enseñan.</p>`;
   donde = () => sala ? 'sala' : par ? 'mesa' : 'las dos';
   const ayudaJuego = AYUDA.juego, ayudaFin = AYUDA.fin;
-  AYUDA.juego = () => !sala ? ayudaJuego() : ayudaJuego().replace('<h3>Los poderes</h3>', `<h3>En línea</h3><ul><li><b>Apartar:</b> mientras juegan los demás puedes dejar lista tu jugada.</li><li><b>Reloj:</b> si se te acaba, un bot juega una carta por ti, sin gastar tus comodines ni tus poderes. Si te pasa dos veces seguidas, cuida tu lugar hasta que vuelvas.</li></ul>${par && par.v.modo === 'parejas' ? `<h3>Las señas</h3><p>Una por ronda, para tu pareja. Los rivales también la oyen.</p><ul>${[1, 2, 3].map(i => `<li><b>${SONES[i]}:</b> ${SENAS[i]}</li>`).join('')}</ul>` : ''}<h3>Los poderes</h3>`);
-  AYUDA.fin = () => !sala ? ayudaFin() : `<h2>Se acabó la partida</h2><ul><li><b>Revancha:</b> empieza cuando todos la pidan. Quien lleva la sala puede empezarla sin esperar.</li><li><b>Cambiar la mesa:</b> regresa a la sala para cambiar lugares, personajes o modo.</li><li><b>Ver la azotea:</b> para revisar cómo quedó.</li></ul>`;
+  AYUDA.juego = () => !sala || enCasual() ? ayudaJuego() : ayudaJuego().replace('<h3>Los poderes</h3>', `<h3>En línea</h3><ul><li><b>Apartar:</b> mientras juegan los demás puedes dejar lista tu jugada.</li><li><b>Reloj:</b> si se te acaba, un bot juega una carta por ti, sin gastar tus comodines ni tus poderes. Si te pasa dos veces seguidas, cuida tu lugar hasta que vuelvas.</li></ul>${par && par.v.modo === 'parejas' ? `<h3>Las señas</h3><p>Una por ronda, para tu pareja. Los rivales también la oyen.</p><ul>${[1, 2, 3].map(i => `<li><b>${SONES[i]}:</b> ${SENAS[i]}</li>`).join('')}</ul>` : ''}<h3>Los poderes</h3>`);
+  AYUDA.fin = () => enCasual() ? '<h2>Se acabó la casual</h2><ul><li><b>Revancha:</b> otra contra los mismos bots.</li><li><b>Dejar la casual:</b> regresa a donde estabas.</li><li><b>Ver la azotea:</b> para revisar cómo quedó.</li></ul>' : !sala ? ayudaFin() : sala.abierta ? `<h2>Se acabó la partida</h2><ul><li><b>Jugar otra:</b> empieza cuando todos quieran. Si alguien no contesta, regresan a la sala para completar la mesa.</li><li><b>Salir:</b> dejas la sala.</li><li><b>Ver la azotea:</b> para revisar cómo quedó.</li></ul>` : `<h2>Se acabó la partida</h2><ul><li><b>Revancha:</b> empieza cuando todos la pidan. Quien lleva la sala puede empezarla sin esperar.</li><li><b>Cambiar la mesa:</b> regresa a la sala para cambiar lugares, personajes o modo.</li><li><b>Ver la azotea:</b> para revisar cómo quedó.</li></ul>`;
   const cuantos = inicio;
   const conAtras = f => { f(); const b = document.createElement('button'); b.className = 'red'; b.id = 'aport'; b.setAttribute('aria-label', 'Regresar'); b.textContent = '‹'; const t = $('.ini .abajo h2'), d = document.createElement('div'); d.className = 'conatras'; t.before(d); d.append(b, t); b.onclick = () => { Son.toca(); portada(); }; };
   inicio = () => conAtras(cuantos);
   function portada() {
     cuantos(); const g = mem.lee('partida'), ab = $('.ini .abajo'); $('.ini .red').dataset.info = 'portada';
-    ab.innerHTML = `${g ? '<button class="b hueco" id="sigue">Seguir la partida de este teléfono</button>' : ''}<h2>¿Cómo van a jugar?</h2><button class="b sol dosl" id="lejos">Cada quien en su teléfono<small>Con una liga, desde donde estén</small></button><button class="b dosl" id="aqui">En este teléfono<small>De 1 a 4 personas, se lo van pasando</small></button>`;
-    if (g) $('#sigue').onclick = () => { Son.toca(); try { par = new Partida(g); } catch (e) { mem.pon('partida', null); portada(); } };
-    $('#aqui').onclick = () => { Son.toca(); inicio(); }; $('#lejos').onclick = () => { Son.toca(); entrar(''); };
+    busca++; abrePlaza(); avisaPlaza();
+    ab.innerHTML = `${g ? '<button class="b hueco" id="sigue">Seguir la partida de este teléfono</button>' : ''}<h2>¿Cómo van a jugar?</h2><button class="b sol dosl" id="publi">Salas públicas<small class="enlin" data-gente="corto"></small></button><button class="b dosl" id="lejos">Sala privada<small>Con una liga, para tu gente</small></button><button class="b dosl" id="aqui">En este teléfono<small>De 1 a 4 personas, se lo van pasando</small></button>`;
+    if (g) $('#sigue').onclick = () => { Son.toca(); cierraPlaza(); try { par = new Partida(g); } catch (e) { mem.pon('partida', null); portada(); } };
+    $('#aqui').onclick = () => { Son.toca(); cierraPlaza(); inicio(); }; $('#publi').onclick = () => { Son.toca(); publicas(); }; pintaGente(); $('#lejos').onclick = () => { Son.toca(); entrar(''); };
   }
   function entrar(cod, aviso = '') {
+    busca++; abrePlaza(); avisaPlaza();
     if (par) { par.cierra(); par = null; } enc.innerHTML = ''; pintado = ''; const nom = mem.lee('nombre') || ''; let ani = mem.lee('animal') ?? -1;
-    app.innerHTML = `<section class="mesa entra"><div class="cab"><button class="red" id="atras" aria-label="Regresar">‹</button><h2>${cod ? 'Te invitaron a tocar' : 'Cada quien en el suyo'}</h2>${btnInfo('entrar')}</div>
+    app.innerHTML = `<section class="mesa entra"><div class="cab"><button class="red" id="atras" aria-label="Regresar">‹</button><h2>${cod ? 'Te invitaron a tocar' : 'Sala privada'}</h2>${btnInfo('entrar')}</div>
       ${aviso ? `<p class="ojo">${aviso}</p>` : ''}
       <div class="campo elige"><span>Escoge tu personaje</span><div class="bandita" role="group" aria-label="Personaje">${[0, 1, 2, 3].map(i => `<button data-ani="${i}" aria-pressed="${i === ani}"><i>${svg(cuerpo(i), '', '-52 -58 104 114')}</i>${mayus(BD[i].uno)}</button>`).join('')}</div></div>
       <label class="campo"><span>¿Cómo te llamas?</span><input id="nom" maxlength="9" autocomplete="off" placeholder="Tu nombre" value="${esc(nom)}"></label>
@@ -1295,54 +1497,60 @@ const Sala = (() => {
     if ($('#crea')) $('#crea').onclick = () => con(n => conecta(Red.codigo(), n, true));
     $('#va').onclick = () => con(n => { const c = cod || Red.limpia($('#cod').value); if (c.length < TAM) { $('#cod').focus(); return dice('El código lleva 6 letras o números.'); } conecta(c, n, false); }); window.scrollTo(0, 0);
   }
-  function conecta(cod, nombre, crea) {
-    const yo = identidad(cod); try { history.replaceState(null, '', '#sala-' + cod); } catch (e) { }
-    let s = null; pintado = ''; espero = Date.now(); s = sala = new Sala({ cod, yo: { id: yo.id, nombre, a: mem.lee('animal') }, crea, mem: yo.mem, cambio: () => s && sala === s && cambio(), ...(window.__red || {}), opMesa: { rapido: ritmo } });
-    clearInterval(conecta.i); conecta.i = setInterval(() => { if (sala !== s) return clearInterval(conecta.i); if (yo.mem) yo.mem.late(); cambio(); }, 2000); cambio();
+  function conecta(cod, nombre, crea, abierta = null) {
+    const yo = identidad(cod); try { history.replaceState(null, '', abierta ? '#publica-' + cod.slice(6) : '#sala-' + cod); } catch (e) { } abrePlaza(); contesto = 0;
+    let s = null; pintado = ''; espero = Date.now(); s = sala = new Sala({ cod, yo: { id: yo.id, nombre, a: mem.lee('animal') }, crea, abierta, mem: yo.mem, cambio: () => s && sala === s && cambio(), ...(window.__red || {}), opMesa: { rapido: ritmo } });
+    clearInterval(conecta.i); conecta.i = setInterval(() => { if (sala !== s) return clearInterval(conecta.i); if (yo.mem) yo.mem.late(); cambio(); }, 2000); cambio(); if (abierta) despierto(); return s;
   }
-  function salir() { const s = sala; sala = null; clearInterval(conecta.i); if (par) { par.cierra(); par = null; } enc.innerHTML = ''; if (s) s.sal(); raya(''); sinHash(); portada(); }
+  function salir() { const s = sala, ab = s && s.abierta; sala = null; clearInterval(conecta.i); if (par) { par.cierra(); par = null; } enc.innerHTML = ''; if (s) s.sal(); raya(''); sinHash(); if (luz) { luz.release().catch(() => {}); luz = null; } avisaPlaza(); ab ? publicas() : portada(); }
   function raya(t) { let d = $('#raya'); document.body.classList.toggle('conraya', !!t); if (!t) { if (d) d.remove(); return; } if (!d) { d = document.createElement('div'); d.id = 'raya'; document.body.append(d); } if (d.textContent !== t) d.textContent = t; }
   function cambio() {
-    const s = sala; if (!s) return; const L = s.lobby; if (s.vieja) return version(s.vieja);
+    const s = sala; if (!s) return; avisaPlaza(); const L = s.lobby; if (s.vieja) return version(s.vieja);
+    if (s.abierta && brinca(s, L)) return; if (!L && enCasual()) { pregunta(null); return raya(estado()); }
     if (!L) return esperando();
-    raya(!s.vivos ? 'Sin conexión. Reconectando…' : s.silencio ? (s.sup === s.yo.id ? 'Se fue quien llevaba la partida. Sigo yo…' : 'Se cortó con quien lleva la partida. Esperando…') : '');
-    if (L.fase === 'juego') {
+    if (enCasual() && L.fase === 'espera') { raya(estado()); return pregunta(L); }
+    raya(!s.vivos ? primera() ? '' : 'Sin conexión. Reconectando…' : s.silencio ? (s.sup === s.yo.id ? 'Se fue quien llevaba la partida. Sigo yo…' : 'Se cortó con quien lleva la partida. Esperando…') : '');
+    if (L.fase === 'juego') { pregunta(null);
+      if (s.abierta && !L.asientos.includes(s.yo.id) && !(par && par.sala === s)) { if (!enCasual()) esperando('Tomando un lugar…'); return; }
       if (!s.paq || s.paq.n !== L.n) { if (!par) esperando('Entrando a la partida…'); return; }
-      if (!par || par.sala !== s || par.n !== s.paq.n || par.ve !== s.paq.v.yo) { const antes = par; if (antes) antes.cierra(); enc.innerHTML = ''; pintado = ''; par = new EnLinea(s); despierto(); } else par.llega();
+      if (!par || par.sala !== s || par.n !== s.paq.n || par.ve !== s.paq.v.yo) { const antes = par, cas = enCasual(); if (antes) antes.cierra(); if (cas) { Son.turno(); dice('¡Empezó la partida! Tu casual quedó guardada.'); } enc.innerHTML = ''; pintado = ''; par = new EnLinea(s); despierto(); } else par.llega();
       return;
     }
-    if (par) { par.cierra(); par = null; enc.innerHTML = ''; pintado = ''; } lasala();
+    if (par) { par.cierra(); par = null; enc.innerHTML = ''; pintado = ''; } lasala(); pregunta(L);
   }
   function version(q) {
     if (par) { par.cierra(); par = null; } enc.innerHTML = ''; raya(''); if (pintado === 'ver' + q) return; pintado = 'ver' + q; const yo = q === 'yo';
-    app.innerHTML = `<section class="mesa entra"><div class="cab"><h2>Sala ${sala.cod}</h2></div><p class="gran">${yo ? 'Hay una versión nueva del juego.' : 'Quien lleva la sala trae la versión anterior.'}</p><p>${yo ? 'Recarga la página para seguir en esta sala.' : 'Pídele que recargue la página. En cuanto lo haga, entras sin hacer nada.'}</p>${yo ? '<button class="b sol" id="rec">Recargar la página</button>' : ''}<button class="b hueco" id="sal">Salir de la sala</button></section>`;
+    app.innerHTML = `<section class="mesa entra"><div class="cab"><h2>${titulo()}</h2></div><p class="gran">${yo ? 'Hay una versión nueva del juego.' : 'Quien lleva la sala trae la versión anterior.'}</p><p>${yo ? 'Recarga la página para seguir en esta sala.' : 'Pídele que recargue la página. En cuanto lo haga, entras sin hacer nada.'}</p>${yo ? '<button class="b sol" id="rec">Recargar la página</button>' : ''}<button class="b hueco" id="sal">Salir de la sala</button></section>`;
     $('#sal').onclick = salir; if (yo) $('#rec').onclick = () => location.reload();
   }
   function esperando(t) {
-    const s = sala, lleva = Date.now() - espero, mal = !s.vivos && lleva > 14000, solo = s.vivos && lleva > 14000;
+    const s = sala, lleva = Date.now() - espero, mal = !s.vivos && lleva > 14000, solo = s.vivos && lleva > 14000 && !s.abierta;
     const k = 'esp' + (t || '') + !!s.vivos + mal + solo; if (pintado === k) return; pintado = k;
-    app.innerHTML = `<section class="mesa entra"><div class="cab"><h2>Sala ${s.cod}</h2></div>
+    app.innerHTML = `<section class="mesa entra"><div class="cab"><h2>${titulo()}</h2></div>
       <p class="gran">${mal ? 'No pude conectarme.' : solo && !t ? 'Nadie contesta en esta sala.' : t || (s.vivos ? 'Tocando la puerta…' : 'Conectando…')}</p>${mal ? '<p>Algunas redes de oficina o escuela lo bloquean. Prueba con tus datos, o jueguen en un solo teléfono.</p>' : solo && !t ? '<p>Revisa el código, o pídele a quien la creó que abra la página.</p>' : ''}<button class="b hueco" id="sal">${mal || solo ? 'Regresar' : 'Cancelar'}</button><div class="bandita">${[0, 1, 2, 3].map(i => `<div class="baila" style="animation-delay:${i * .2}s;animation-iteration-count:infinite;animation-duration:1.4s">${svg(cuerpo(i), '', '-52 -58 104 114')}</div>`).join('')}</div></section>`;
     $('#sal').onclick = salir;
   }
   function lasala() {
-    const s = sala, L = s.lobby, yo = L.asientos.indexOf(s.yo.id), jefe = s.manda, P = L.modo === 'parejas', k = JSON.stringify([L.modo, L.reloj, L.nivel, L.anis, L.cols, L.bots, L.viejos, L.asientos, L.gente, L.jefe, jefe, yo]); if (pintado === k) return; pintado = k;
+    const s = sala, L = s.lobby, yo = L.asientos.indexOf(s.yo.id), ab = s.abierta, jefe = s.manda && !ab, P = L.modo === 'parejas', cas = ab && mem.lee('casual'), otra_ = ab && masGente(s, L), pre = ab && !L.voto && L.asientos.filter(Boolean).length > 1, k = JSON.stringify([!!cas, otra_ && otra_.id, pre, L.modo, L.reloj, L.nivel, L.anis, L.cols, L.bots, L.viejos, L.asientos, L.gente, L.jefe, jefe, yo]); if (pintado === k) return; pintado = k;
     const nom = id => id && L.gente[id] ? L.gente[id].n : '', bots = L.asientos.filter(a => !a).length, eq = p => P ? p & 1 : p, color = p => L.cols[eq(p)];
-    const lug = p => { const id = L.asientos[p], g = id && L.gente[id], f = svg(Arte.ficha(L.anis[p], color(p)), 'fi'); return g ? `<div class="lug${id === s.yo.id ? ' yo' : ''}${g.f ? ' au' : ''}">${f}<p><b>${esc(g.n)}</b>${id === s.yo.id ? 'tú' : g.f ? 'sin señal' : id === L.jefe ? 'lleva la sala' : 'listo'}</p></div>` : `<button class="lug" data-l="${p}">${f}<p><b>${L.bots[p]}</b>bot<u>${yo < 0 ? 'Sentarme' : 'Cambiarme'}</u></p></button>`; };
+    const lug = p => { const id = L.asientos[p], g = id && L.gente[id], f = svg(Arte.ficha(L.anis[p], color(p)), 'fi'); return g ? `<div class="lug${id === s.yo.id ? ' yo' : ''}${g.f ? ' au' : ''}">${f}<p><b>${esc(g.n)}</b>${id === s.yo.id ? 'tú' : g.f ? 'sin señal' : ab ? 'persona' : id === L.jefe ? 'lleva la sala' : 'listo'}</p></div>` : `<button class="lug" data-l="${p}">${f}<p><b>${L.bots[p]}</b>bot<u>${yo < 0 ? 'Sentarme' : 'Cambiarme'}</u></p></button>`; };
     const caja = ps => `<div class="pareja" style="background-color:${COLORES[color(ps[0])].c}">${ps.map(lug).join('')}</div>`;
     const du = {}; if (yo >= 0) L.asientos.forEach((id, p) => { if (id && eq(p) !== eq(yo) && !du[color(p)]) du[color(p)] = { a: L.anis[p], n: nom(id) }; });
     const seg = (id, ops, val) => `<div class="seg" id="${id}">${ops.map(([v, t]) => `<button data-v="${v}" aria-pressed="${v === val}">${t}</button>`).join('')}</div>`, niv = ['tranquilos', 'normales', 'mañosos'][L.nivel], rel = L.reloj ? L.reloj / 1000 + ' segundos por turno' : 'Sin reloj', y0 = window.scrollY;
-    app.innerHTML = `<section class="mesa${jefe ? '' : ' llena'}"><div class="cab"><button class="red" id="atras" aria-label="Salir de la sala">‹</button><h2>Sala <b class="cod1">${s.cod}</b></h2>${btnInfo('sala')}</div>
-      <div class="inv"><button class="b sol" id="manda">Invitar</button><button class="b hueco" id="copia">Copiar liga</button></div>
+    app.innerHTML = `<section class="mesa${jefe ? '' : ' llena'}"><div class="cab"><button class="red" id="atras" aria-label="Salir de la sala">‹</button><h2>${ab ? 'Sala pública' : `Sala <b class="cod1">${s.cod}</b>`}</h2>${btnInfo(ab ? 'publica' : 'sala')}</div>
+      ${ab ? '<p class="enlin" data-gente></p>' : '<div class="inv"><button class="b sol" id="manda">Invitar</button><button class="b hueco" id="copia">Copiar liga</button></div>'}
       ${jefe ? seg('modo', [['parejas', '2 contra 2'], ['todos', 'Todos contra todos']], L.modo) : ''}<p class="meta">${jefe ? '' : `<b>${P ? '2 contra 2' : 'Todos contra todos'}.</b> `}${P ? 'Gana la pareja que arme 2 serenatas de 5 músicos en línea.' : 'Gana quien arme 3 serenatas de 3 músicos en línea.'}</p>
       <div class="eq dos${P ? '' : ' sueltos'}">${P ? caja([0, 2]) + caja([1, 3]) : [0, 1, 2, 3].map(p => caja([p])).join('')}</div>${L.viejos.length ? `<p class="ojo">${esc(y(L.viejos))} ${L.viejos.length > 1 ? 'traen' : 'trae'} la versión anterior. ${L.viejos.length > 1 ? 'Pídeles que recarguen' : 'Pídele que recargue'} la página para que ${L.viejos.length > 1 ? 'entren' : 'entre'}.</p>` : ''}
+      ${ab ? `<p class="gran" id="est">${esc(estado())}</p><button class="b sol" id="casual">${cas ? 'Seguir mi partida casual' : 'Jugar una casual mientras espero'}</button>${pre ? '<button class="b hueco" id="preg">Preguntar si ya empezamos</button>' : ''}${otra_ ? `<button class="b hueco" id="pasar">Pasarme a otra sala con ${otra_.n} ${otra_.n > 1 ? 'personas' : 'persona'}</button>` : ''}` : ''}
       ${yo >= 0 ? `<div class="tuyo"><h3>${P ? 'Tu personaje y el color de tu pareja' : 'Tu personaje y tu color'}</h3>${escoge(L.anis[yo], color(yo), du)}</div>` : ''}
-      ${jefe ? `<div class="campo"><span>¿Cómo juegan los bots?</span>${seg('nivel', [[0, 'Tranquilos'], [1, 'Normales'], [2, 'Mañosos']], L.nivel)}</div><div class="campo"><span>Reloj por turno</span>${seg('reloj', [[20000, '20 s'], [40000, '40 s'], [0, 'Sin reloj']], L.reloj)}</div><button class="b sol" id="va">${bots ? `Empezar con ${bots} ${bots > 1 ? 'bots' : 'bot'}` : '¡A tocar!'}</button>` : `<p class="meta">Bots ${niv}. ${rel}.</p><p class="gran">${yo < 0 ? 'Toca un lugar libre para sentarte.' : `Esperando a que ${esc(nom(L.jefe)) || 'quien lleva la sala'} empiece…`}</p><div class="bandita">${[0, 1, 2, 3].map(p => svg(cuerpo(L.anis[p], color(p)), '', '-52 -58 104 114')).join('')}</div>`}</section>`;
+      ${jefe ? `<div class="campo"><span>¿Cómo juegan los bots?</span>${seg('nivel', [[0, 'Tranquilos'], [1, 'Normales'], [2, 'Mañosos']], L.nivel)}</div><div class="campo"><span>Reloj por turno</span>${seg('reloj', [[20000, '20 s'], [40000, '40 s'], [0, 'Sin reloj']], L.reloj)}</div><button class="b sol" id="va">${bots ? `Empezar con ${bots} ${bots > 1 ? 'bots' : 'bot'}` : '¡A tocar!'}</button>` : ab ? '' : `<p class="meta">Bots ${niv}. ${rel}.</p><p class="gran">${yo < 0 ? 'Toca un lugar libre para sentarte.' : `Esperando a que ${esc(nom(L.jefe)) || 'quien lleva la sala'} empiece…`}</p><div class="bandita">${[0, 1, 2, 3].map(p => svg(cuerpo(L.anis[p], color(p)), '', '-52 -58 104 114')).join('')}</div>`}</section>`;
     for (const [id, q, num] of [['modo', 'modo'], ['nivel', 'nivel', 1], ['reloj', 'reloj', 1]]) if ($('#' + id)) $('#' + id).onclick = e => { const b = e.target.closest('button'); if (b) { Son.toca(); pide(num ? { q, v: +b.dataset.v } : { q, m: b.dataset.v }); } };
     $$('[data-l]').forEach(b => b.onclick = () => { Son.toca(); pide({ q: 'sienta', i: +b.dataset.l }); });
     $$('[data-ani]').forEach(b => b.onclick = () => { const a = +b.dataset.ani; mem.pon('animal', a); s.yo.a = a; Son.voz(a); pide({ q: 'ani', a }); });
     $$('[data-col]').forEach(b => b.onclick = () => { const c = +b.dataset.col; Son.toca(); if (du[c]) return dice(`El ${COLORES[c].n.toLowerCase()} ya lo trae ${du[c].n}.`); pide({ q: 'color', c }); });
-    if ($('#va')) $('#va').onclick = () => { Son.despierta(); pide({ q: 'empieza' }); }; $('#copia').onclick = copia; $('#manda').onclick = invita; $('#atras').onclick = preguntaSalir; window.scrollTo(0, y0);
+    if ($('#va')) $('#va').onclick = () => { Son.despierta(); pide({ q: 'empieza' }); }; if (!ab) { $('#copia').onclick = copia; $('#manda').onclick = invita; }
+    if (ab) { pintaGente(); $('#casual').onclick = casual; if (pre) $('#preg').onclick = () => { Son.toca(); pide({ q: 'pregunta' }); }; if (otra_) $('#pasar').onclick = () => { Son.toca(); muda(otra_.id, 0); }; }
+    $('#atras').onclick = preguntaSalir; window.scrollTo(0, y0);
   }
   const texto = () => `Vente a jugar Bandas de azotea. Sala ${sala.cod}:`;
   async function copia() { Son.toca(); const u = liga(sala.cod); try { await navigator.clipboard.writeText(u); dice('Liga copiada.'); } catch (e) { const h = hoja(`<h2>Copia la liga</h2><input class="liga" readonly value="${esc(u)}">`); const i = $('.liga', h.d); i.focus(); i.select(); } }
@@ -1350,12 +1558,12 @@ const Sala = (() => {
     Son.toca(); const url = liga(sala.cod); if (navigator.share) { try { await navigator.share({ text: texto(), url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     hoja(`<h2>Invita a la banda</h2><p>Código de la sala: <b class="cod1">${sala.cod}</b></p>`, `<a class="b" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(texto() + ' ' + url)}">Mandar por WhatsApp</a><button class="b cla" data-x>Cerrar</button>`);
   }
-  function preguntaSalir() { const h = hoja('<h2>¿Salir de la sala?</h2><p>Si hay partida, un bot toma tu lugar. Puedes volver con la misma liga.</p>', '<button class="b" id="si">Sí, salir</button><button class="b cla" data-x>No, me quedo</button>'); $('#si', h.d).onclick = salir; }
-  let luz = null; async function despierto() { try { if (navigator.wakeLock && sala && !document.hidden) luz = await navigator.wakeLock.request('screen'); } catch (e) {} }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && sala) { sala.late(); if (par) despierto(); } });
+  function preguntaSalir() { const h = hoja(`<h2>¿Salir de la sala?</h2><p>${sala.abierta ? 'Si hay partida, un bot toma tu lugar.' : 'Si hay partida, un bot toma tu lugar. Puedes volver con la misma liga.'}</p>`, '<button class="b" id="si">Sí, salir</button><button class="b cla" data-x>No, me quedo</button>'); $('#si', h.d).onclick = salir; }
+  let luz = null; async function despierto() { try { if (navigator.wakeLock && !luz && sala && !document.hidden) { luz = await navigator.wakeLock.request('screen'); luz.addEventListener('release', () => { luz = null; }); } } catch (e) {} }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && plaza && plaza.c) plaza.late(); if (!document.hidden && sala) { sala.late(); if (par || sala.abierta) despierto(); } });
   class MesaLejos {
     constructor(s) { this.sa = s; }
-    get p() { return this.sa.paq; } get seq() { return this.p.seq; } get evs() { return this.p.evs; } get s() { return this.p.v; }
+    get p() { return this.ult = this.sa.paq || this.ult; } get seq() { return this.p.seq; } get evs() { return this.p.evs; } get s() { return this.p.v; }
     get cfg() { const p = this.p; return { modo: p.v.modo, anis: p.anis, cols: p.cols, reloj: p.reloj, asientos: p.gente.map(g => ({ nombre: g.n, bot: g.b, ausente: g.a })) }; }
     get vence() { return this.p.falta ? this.sa.paqT + this.p.falta : 0; }
     paquete() { return this.p; } para() {} arranca() {}
@@ -1399,30 +1607,31 @@ const Sala = (() => {
       else if (this.sel && this.prop >= 0) { this.mensaje('¿La dejas lista para tu turno?', '<button class="b sol" id="ap">Apartarla</button>'); $('#ap').onclick = () => this.confirma(); }
       else if (this.sel && !(this.sel.t === 'carta' && Motor.muerta(v, this.sel.c))) this.mensaje(`<b class="t">Juega ${esc(this.nom(v.quien))}</b>Toca un lugar y apartas tu jugada.`);
     }
-    chips() { if (this.muerta) return; super.chips(); this.cfg.asientos.forEach((a, p) => $('#c' + p).classList.toggle('au', !!a.ausente)); }
+    chips() { if (this.muerta) return; super.chips(); this.cfg.asientos.forEach((a, p) => { $('#c' + p).classList.toggle('au', !!a.ausente); if (a.bot) $('#c' + p).insertAdjacentHTML('beforeend', '<i class="esbot">bot</i>'); }); }
     texto(e) {
       const n = e.p >= 0 ? `<b>${esc(this.nom(e.p))}</b>` : ''; if (e.t === 'sefue') return this.soy(e.p) ? 'Un bot cuida tu lugar' : `Un bot cubre a ${n}`; if (e.t === 'volvio') return this.soy(e.p) ? 'Ya volviste' : `Volvió ${n}`; if (e.t === 'entra') return this.soy(e.p) ? 'Entraste' : `Entró ${n}`; if (e.t === 'bot') return `Ahora juega el bot ${n}`;
       if (e.t === 'sena' && this.v.modo !== 'parejas') return `${n}: ${RUIDO[this.ani(e.p)]}`; return super.texto(e);
     }
     cuidado() {
       const a = this.ve >= 0 && this.mesa.p.gente[this.ve].a && !this.mesa.s.fin; if (!a) { if (this.cui) { this.cui.quita(); this.cui = null; } return; } if (this.cui) return;
-      this.aparta = null; this.sel = null; this.cui = hoja('<h2>Un bot cuida tu lugar</h2><p>Se te fue el tiempo dos veces. Tus cartas siguen siendo tuyas.</p>', '<button class="b" id="vol">Ya volví</button>'); $('#vol', this.cui.d).onclick = () => { Son.toca(); pide({ q: 'vuelve' }); };
+      this.aparta = null; this.sel = null; this.cui = hoja(`<h2>Un bot cuida tu lugar</h2><p>${this.sala.abierta && this.v.turno < 8 ? 'La partida ya empezó.' : 'Se te fue el tiempo dos veces.'} Tus cartas siguen siendo tuyas.</p>`, '<button class="b" id="vol">Ya volví</button>'); $('#vol', this.cui.d).onclick = () => { Son.toca(); pide({ q: 'vuelve' }); };
     }
     menu() {
-      const v = this.q.v, h = hoja(`<h2>Sala ${this.sala.cod}</h2><p>Mazo: ${v.mazo} cartas. ${['No se ha acabado ninguna vez.', 'Ya se acabó una vez.', 'Ya se acabó dos veces. A la tercera, amanece.'][v.vueltas]}</p>`, `<button class="b" id="son">Sonido: ${Son.mudo ? 'apagado' : 'prendido'}</button><button class="b" id="inv">Invitar</button><button class="b" id="sal">Salir de la sala</button><button class="b cla" data-x>Seguir jugando</button>`);
-      $('#son', h.d).onclick = e => { e.target.textContent = `Sonido: ${Son.cambia() ? 'apagado' : 'prendido'}`; }; $('#inv', h.d).onclick = () => { h.quita(); invita(); }; $('#sal', h.d).onclick = () => { h.quita(); preguntaSalir(); };
+      const v = this.q.v, h = hoja(`<h2>${titulo()}</h2><p>Mazo: ${v.mazo} cartas. ${['No se ha acabado ninguna vez.', 'Ya se acabó una vez.', 'Ya se acabó dos veces. A la tercera, amanece.'][v.vueltas]}</p>`, `<button class="b" id="son">Sonido: ${Son.mudo ? 'apagado' : 'prendido'}</button>${this.sala.abierta ? '' : '<button class="b" id="inv">Invitar</button>'}<button class="b" id="sal">Salir de la sala</button><button class="b cla" data-x>Seguir jugando</button>`);
+      $('#son', h.d).onclick = e => { e.target.textContent = `Sonido: ${Son.cambia() ? 'apagado' : 'prendido'}`; }; if ($('#inv', h.d)) $('#inv', h.d).onclick = () => { h.quita(); invita(); }; $('#sal', h.d).onclick = () => { h.quita(); preguntaSalir(); };
     }
     final() { const a = $('.tapa.fin'); if (a) a.remove(); super.final(); this.botonesFin(); }
     botonesFin() {
       const d = $('.tapa.fin'), s = this.sala, L = s.lobby, o = $('#otra', d), c = $('#cam', d), ya = L.quieren.includes(s.yo.id), faltan = L.asientos.filter(i => i && L.gente[i] && !L.gente[i].f && !L.quieren.includes(i) && i !== s.yo.id).map(i => L.gente[i].n);
-      let q = $('.quien', d); if (!q) { q = document.createElement('p'); q.className = 'quien'; o.before(q); } q.textContent = ya && faltan.length ? `Falta que ${faltan.length > 1 ? 'quieran' : 'quiera'} ${y(faltan)}.` : L.quieren.length && !ya ? `${y(L.quieren.map(i => L.gente[i] ? L.gente[i].n : '').filter(Boolean))} ${L.quieren.length > 1 ? 'quieren' : 'quiere'} la revancha.` : '';
+      let q = $('.quien', d); if (!q) { q = document.createElement('p'); q.className = 'quien'; o.before(q); } q.textContent = ya && faltan.length ? `Falta que ${faltan.length > 1 ? 'quieran' : 'quiera'} ${y(faltan)}.` : L.quieren.length && !ya ? `${y(L.quieren.map(i => L.gente[i] ? L.gente[i].n : '').filter(Boolean))} ${L.quieren.length > 1 ? 'quieren' : 'quiere'} ${s.abierta ? 'jugar otra' : 'la revancha'}.` : '';
       o.hidden = this.ve < 0; o.disabled = ya && !s.manda; o.textContent = ya ? (s.manda ? 'Empezar sin esperar' : 'Revancha pedida') : 'Revancha'; o.onclick = () => { Son.toca(); pide({ q: 'revancha', ya: ya && s.manda }); };
+      if (s.abierta) { o.disabled = ya; o.textContent = ya ? 'Esperando a los demás…' : 'Jugar otra'; o.onclick = () => { Son.toca(); pide({ q: 'revancha' }); }; c.textContent = 'Salir'; c.onclick = () => { Son.toca(); preguntaSalir(); }; return; }
       c.textContent = s.manda ? 'Cambiar la mesa' : 'Salir'; c.onclick = () => { Son.toca(); s.manda ? pide({ q: 'alobby' }) : preguntaSalir(); };
     }
   }
-  window.__azotea = Object.defineProperties(window.__azotea, { sala: { get: () => sala } });
+  window.__azotea = Object.defineProperties(window.__azotea, { sala: { get: () => sala }, plaza: { get: () => plaza }, tiempos: { get: () => TP } });
   limpiaSalas();
-  const arranca = () => { const c = codDe(location.hash); if (sala && c === sala.cod) return; if (sala) { const s = sala; sala = null; s.sal(); raya(''); } if (!c) return portada(); const g = mem.lee('sala-' + c), n = mem.lee('nombre'); g && g.id && n ? conecta(c, n, false) : entrar(c); };
+  const arranca = () => { const c = codDe(location.hash); if (sala && c === sala.cod) return; if (sala) { const s = sala; sala = null; s.sal(); raya(''); avisaPlaza(); } if (!c) return portada(); if (c.startsWith('plaza-')) return regresa(c); const g = mem.lee('sala-' + c), n = mem.lee('nombre'); g && g.id && n ? conecta(c, n, false) : entrar(c); };
   window.addEventListener('hashchange', arranca); arranca();
 }
 </script>
