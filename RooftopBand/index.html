@@ -466,41 +466,43 @@ const Motor = (() => {
 const Bot = (() => {
   const { geo, COMODIN, PODER, LIBRE, DIBUJOS, libres, muerta, blancos } = Motor;
   const OFF = [1, 5, 22, 110, 3000], DEF = [0, 2, 14, 80, 1500];
-  const off = (L, a) => OFF[Math.min(4, a + 5 - L)], def = (L, b, n, punto) => !b ? 0 : L === 5 || n.d || punto ? DEF[Math.min(4, b + 5 - L)] : DEF[b];
+  const off = (L, a) => OFF[Math.min(4, a + 5 - L)], def = (L, b, punto) => !b ? 0 : L === 5 || punto ? DEF[Math.min(4, b + 5 - L)] : DEF[b];
   const CUIDA = 110;
-  const NIVEL = [{ s: 1.5, m: .4, d: 0, k: 0, z: { todos: .7, parejas: .3 } }, { s: .45, m: .05, d: 0, k: 1, z: {} }, { s: .08, m: 0, d: 1, k: 1, z: {} }];
+  const PESOS = { c: .62, o: OFF, t: null, com: 260, pod: CUIDA, gana: 8, abre: .35, qt: 1 };
+  const MANA = { todos: { ...PESOS, c: .3, o: [.8, 3, 35, 80, 7000], t: [.5, 0, .7, 3.5, 12], gana: 4.5 }, parejas: { ...PESOS, c: 1, o: [.8, 9, 50, 145, 7000], t: [.3, 2.2, 15, 97, 5000], com: 600, pod: 50, gana: 9, abre: .15, qt: .4 } };
+  const NIVEL = [{ s: 1.5, m: .4, k: 0, z: { todos: .7, parejas: .3 } }, { s: .45, m: .05, k: 1, z: {} }, { s: .08, m: 0, k: 1, z: {}, w: MANA }];
   const gauss = r => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(6.283185 * r());
   function valorPon(v, x, t, can, n) {
-    let val = 0; const g = geo[v.L];
+    let val = 0; const g = geo[v.L], w = n.w, k5 = 5 - v.L;
     for (const wi of g.por[x]) {
       let mia = 0, lib = 0, op = -1, on = 0, segM = 0, segO = 0, mixto = false, alc = 1;
       for (const c of g.lineas[wi]) {
         if (c === x) continue; const o = v.own[c];
-        if (o < 0) alc *= can[c] ? 1 : .62;
+        if (o < 0) alc *= can[c] ? 1 : w.c;
         else if (o === LIBRE) lib++;
         else if (o === t) { mia++; segM += v.seg[c]; }
         else if (op < 0 || op === o) { op = o; on++; segO += v.seg[c]; } else mixto = true;
       }
       if (mixto) continue;
-      if (op < 0) { if (segM <= 1) val += mia + lib === v.L - 1 ? (v.ser[t] + 1 >= v.meta ? 1e7 : 9000) : off(v.L, mia + lib) * alc * (mia + lib > 1 ? n.kO : 1); }
-      else if (!mia && segO <= 1) { const pt = on + lib === v.L - 1 && v.ser[op] + 1 >= v.meta; let k = def(v.L, on + lib, n, pt); if (pt) k *= 8; val += k * n.kD; }
+      if (op < 0) { if (segM <= 1) val += mia + lib === v.L - 1 ? (v.ser[t] + 1 >= v.meta ? 1e7 : 9000) : w.o[Math.min(4, mia + lib + k5)] * alc * (mia + lib > 1 ? n.kO : 1); }
+      else if (!mia && segO <= 1) { const pt = on + lib === v.L - 1 && v.ser[op] + 1 >= v.meta; let k = w.t && !pt ? w.t[Math.min(4, on + lib + k5)] : def(v.L, on + lib, pt); if (pt) k *= w.gana; val += k * n.kD; }
     }
     return val;
   }
   function valorQuita(v, x, t, n) {
-    const o = v.own[x], g = geo[v.L]; let val = 0;
+    const o = v.own[x], g = geo[v.L], w = n.w; let val = 0;
     for (const wi of g.por[x]) {
       let on = 0, otro = false, seg = 0, mn = 0, ajeno = false;
       for (const c of g.lineas[wi]) { const q = v.own[c]; if (q === LIBRE) { on++; mn++; continue; } if (q === o) { on++; seg += v.seg[c]; } else if (q >= 0) otro = true; if (c !== x) { if (q === t) mn++; else if (q >= 0) ajeno = true; } }
-      if (!otro && seg <= 1) { const pt = on === v.L - 1 && v.ser[o] + 1 >= v.meta; let k = def(v.L, on, n, pt); if (pt) k *= 8; val += k * .9 * n.kD; }
-      if (!ajeno) val += .35 * Math.min(off(v.L, mn), 400);
+      if (!otro && seg <= 1) { const pt = on === v.L - 1 && v.ser[o] + 1 >= v.meta; let k = w.t && !pt ? w.t[Math.min(4, on + 5 - v.L)] * w.qt : def(v.L, on, pt); if (pt) k *= w.gana; val += k * .9 * n.kD; }
+      if (!ajeno) val += w.abre * Math.min(off(v.L, mn), 400);
     }
     return val;
   }
   const alcance = v => { const can = {}; for (const c of v.mano) if (c < DIBUJOS) for (const x of libres(v, c)) can[x] = 1; return can; };
   const ruido = (val, n, r) => val > 0 ? val * Math.exp(n.s * gauss(r)) * (r() < n.m ? .05 : 1) : val + 5 * n.s * gauss(r);
   function decide(v, nivel = 1, ahorra = false, r = Math.random, pista = 0) {
-    const p = v.yo, t = v.modo === 'parejas' ? p & 1 : p, n = { ...NIVEL[nivel], kO: [1, .6, 1, 3][pista], kD: [1, 1.6, 5, 1][pista] * NIVEL[nivel].k }, can = alcance(v);
+    const p = v.yo, t = v.modo === 'parejas' ? p & 1 : p, n = { ...NIVEL[nivel], w: (NIVEL[nivel].w || {})[v.modo] || PESOS, kO: [1, .6, 1, 3][pista], kD: [1, 1.6, 5, 1][pista] * NIVEL[nivel].k }, can = alcance(v);
     const mala = v.mano.find(c => muerta(v, c)); if (mala !== undefined) return { t: 'cambia', c: mala };
     if (r() < (n.z[v.modo] || 0)) { const o = []; for (const c of new Set(v.mano)) if (c < DIBUJOS) for (const x of libres(v, c)) o.push({ t: 'carta', c, x }); if (o.length) return o[Math.floor(r() * o.length)]; }
     let mejor = null, mv = -Infinity; const prueba = (a, val) => { val = ruido(val, n, r); if (val > mv) { mv = val; mejor = a; } };
@@ -508,11 +510,11 @@ const Bot = (() => {
     for (const c of v.mano) { if (vistas.has(c) || c >= DIBUJOS) continue; vistas.add(c); for (const x of libres(v, c)) prueba({ t: 'carta', c, x }, valorPon(v, x, t, can, n)); }
     const traeCom = v.mano.includes(COMODIN);
     if (traeCom && (!ahorra || !mejor)) {
-      let b = -1, bv = -Infinity; for (let x = 0; x < 100; x++) if (v.own[x] < 0) { const k = valorPon(v, x, t, can, n) - 260; if (k > bv) { bv = k; b = x; } }
+      let b = -1, bv = -Infinity; for (let x = 0; x < 100; x++) if (v.own[x] < 0) { const k = valorPon(v, x, t, can, n) - n.w.com; if (k > bv) { bv = k; b = x; } }
       if (b >= 0) prueba({ t: 'carta', c: COMODIN, x: b }, bv);
     }
     if (v.mano.includes(PODER) && (!ahorra || !mejor)) {
-      let b = -1, bv = -Infinity; for (const x of blancos(v, p)) { const k = valorQuita(v, x, t, n) - CUIDA; if (k > bv) { bv = k; b = x; } }
+      let b = -1, bv = -Infinity; for (const x of blancos(v, p)) { const k = valorQuita(v, x, t, n) - n.w.pod; if (k > bv) { bv = k; b = x; } }
       if (b >= 0) prueba({ t: 'carta', c: PODER, x: b }, bv);
     }
     return mejor || { t: 'pasa', c: v.mano.find(c => c < DIBUJOS) ?? v.mano[0] };
@@ -604,7 +606,7 @@ const Mesa = (() => {
       if (!ahorra && !this.cfg.asientos[p].ausente) { const n = Bot.sena(v, this.r); if (n) this.anota(Motor.juega(this.s, p, { t: 'sena', n }).ev); }
       this.aplica(p, Bot.decide(v, this.nivelDe(p, ahorra), ahorra, this.r, this.pista(p)));
     }
-    nivelDe(p, cubre) { const n = this.cfg.nivel, A = this.cfg.asientos; return cubre || A[p].ausente || this.s.modo === 'parejas' && !A[(p + 2) % 4].bot ? Math.max(1, n) : n; }
+    nivelDe(p, cubre) { const n = this.cfg.nivel, A = this.cfg.asientos; return cubre || A[p].ausente ? Math.max(1, n) : this.s.modo === 'parejas' && A[p].bot && !A[(p + 2) % 4].bot ? 1 : n; }
     pista(p) {
       if (this.s.modo !== 'parejas') return 0; const q = (p + 2) % 4; let n = 0;
       for (const e of this.evs) { if (e.t === 'sena' && e.p === q) n = e.n; else if (e.t === 'turno' && e.p === p && e.s !== this.turnoDe(p)) n = 0; } return n;
@@ -919,7 +921,7 @@ const Sala = (() => {
     <h3>Lo que hay que saber</h3>
     <ul><li>A los músicos que ya están en una serenata nadie los quita.</li><li>Una serenata nueva puede usar un solo músico de las que ya tenías.</li><li>Si una carta ya no tiene lugar, sale tachada y la cambias gratis.</li>
     <li>La tercera vez que se acaba el mazo, amanece: gana quien tenga más serenatas y, si empatan, más músicos.</li></ul>`;
-  const BOTS_AYUDA = 'los tranquilos se distraen seguido y no tapan a propósito, los normales ya te tapan y los mañosos casi no se equivocan. En 2 contra 2, el bot que va contigo sí se aplica, aunque los rivales sean tranquilos.';
+  const BOTS_AYUDA = 'los tranquilos se distraen seguido y no tapan a propósito, los normales ya te tapan y los mañosos casi no se equivocan y van directo a cerrar sus líneas. En 2 contra 2, el bot que va contigo siempre juega como los normales.';
   const AYUDA = {
     inicio: () => `<h2>¿De qué va?</h2><p>Es de noche y cuatro bandas de animales se pelean la azotea. Pon a tus músicos en línea para armar serenatas y quítale músicos a los demás.</p><p>Siempre juegan cuatro. Di cuántas personas son y los bots ocupan los demás lugares. Todos juegan en este mismo teléfono.</p>${REGLAS()}`,
     mesa: () => `<h2>Armen la mesa</h2><ul><li><b>Modo:</b> en 2 contra 2 cada pareja comparte color. En todos contra todos, cada quien trae el suyo.</li><li><b>Personaje:</b> toca tu ficha para escoger animal. Se puede repetir.</li><li><b>Color:</b> cada quien ya trae uno libre. Se cambia en el mismo lugar, y si escoges uno ocupado, se intercambian.</li><li><b>Nombres:</b> tócalos para escribir el suyo.</li><li><b>Bots:</b> ${BOTS_AYUDA}</li><li><b>Reloj:</b> con 20 segundos, si se acaba el tiempo un bot juega una carta por ti. No gasta tus comodines ni tus poderes.</li></ul>${prep.h > 1 ? '<p>Como comparten el teléfono, antes de cada turno sale una pantalla que tapa las cartas.</p>' : ''}`,
