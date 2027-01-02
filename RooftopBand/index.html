@@ -1174,8 +1174,8 @@ const Sala = (() => {
       if (val.length) {
         const ampl = this.sel && this.sel.c >= DIBUJOS;
         if (!ampl) o += '<rect width="400" height="400" fill="#2a1838" opacity=".55"/>' + val.map(i => this.en(i, losa(i) + `<g transform="scale(.9)">${cosa(v.cara[i])}</g><rect class="late" x="-17" y="-17" width="34" height="34" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/>`)).join('');
-        else if (this.sel.c === PODER) o += '<rect width="400" height="400" fill="#2a1838" opacity=".5"/>' + val.map(i => this.en(i, this.ficha(this.dueno(i)) + '<rect class="late" x="-19" y="-19" width="38" height="38" rx="6" fill="none" stroke="#fff" stroke-width="4"/>')).join('');
-        if (this.prop >= 0) o += this.sel.c === PODER ? this.en(this.prop, '<g fill="none" stroke="#2a1838" stroke-width="7"><circle r="17"/><path d="M0-24V-10M0 24V10M-24 0H-10M24 0H10"/></g><g fill="none" stroke="#ffc400" stroke-width="3.500"><circle r="17"/><path d="M0-23V-10M0 23V10M-23 0H-10M23 0H10"/></g>') : this.en(this.prop, `<g class="brinca">${this.ficha(this.ve)}<rect x="-20" y="-20" width="40" height="40" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/></g>`);
+        else if (this.sel.c === PODER) o += '<rect width="400" height="400" fill="#2a1838" opacity=".5"/>' + val.map(i => { const e = $('#m' + i), c = this.tono(this.dueno(i)).c; if (e) e.style.opacity = 0; return this.en(i, losa(i) + `<g class="calca" opacity=".4">${this.ficha(this.dueno(i), v.seg[i])}</g><g transform="scale(.86)">${cosa(v.cara[i])}</g><rect x="-18" y="-18" width="36" height="36" rx="6" fill="none" stroke="${c}" stroke-width="4"/><rect class="late" x="-20" y="-20" width="40" height="40" rx="7" fill="none" stroke="#fff" stroke-width="2.500"/><g transform="translate(12 -12) scale(.42)">${this.ficha(this.dueno(i))}</g>`); }).join('');
+        if (this.prop >= 0) o += this.sel.c === PODER ? this.en(this.prop, '<g fill="none" stroke="#2a1838" stroke-width="8"><rect x="-20" y="-20" width="40" height="40" rx="7"/><path d="M0-28V-16M0 28V16M-28 0H-16M28 0H16"/></g><g fill="none" stroke="#ffc400" stroke-width="4.500"><rect x="-20" y="-20" width="40" height="40" rx="7"/><path d="M0-28V-16M0 28V16M-28 0H-16M28 0H16"/></g>') : this.en(this.prop, `<g class="brinca">${this.ficha(this.ve)}<rect x="-20" y="-20" width="40" height="40" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/></g>`);
       }
       $('#sombra').innerHTML = o;
     }
@@ -1292,7 +1292,7 @@ const Sala = (() => {
       if (e.t === 'pon') {
         if (mio) this.juegue(); this.abajo(); if (!mio) await this.vuela(e); this.cambia(e); this.azotea(); const g = $('#m' + e.x); if (g) g.classList.add('brinca'); Son.pon(); this.bitacora(); await zz(mio ? 380 : 430);
       } else if (e.t === 'quita') {
-        if (mio) this.juegue(); this.abajo(); if (!mio) await this.vuela(e); Son.poder(b); await this.efecto(p, e.x, () => { this.cambia(e); this.azotea(); }); this.chips(); this.bitacora(); await zz(250);
+        if (mio) { this.juegue(); this.azotea(); } this.abajo(); if (!mio) await this.vuela(e); Son.poder(b); await this.efecto(p, e.x, () => { this.cambia(e); this.azotea(); }); this.chips(); this.bitacora(); await zz(250);
       } else if (e.t === 'serenata') {
         this.cambia(e); this.azotea(); this.chips(); this.bitacora(); this.levanta(e.w, p); this.notas(e.w);
         const gana = e.n >= this.v.meta; Son.serenata(b, gana); this.aviso(mio && this.v.modo === 'todos' ? '¡Tu serenata!' : `¡Serenata de ${this.dePareja(this.eq(p))}!`, gana ? this.v.modo === 'parejas' ? 'Con esta ganan' : mio && this.solo ? 'Con esta ganas' : 'Con esta gana' : `Ya ${e.n > 1 ? 'van' : 'va'} ${e.n} de ${this.v.meta}`, this.tono(p).c, e.w.reduce((a, c) => a + Math.floor(c / 10), 0) / e.w.length); await zz(2500); this.aviso();
