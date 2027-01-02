@@ -1118,7 +1118,7 @@ const Banda = (() => {
         if (z.c.width !== w || z.c.height !== h) { z.c.width = w; z.c.height = h; z.c.style.width = w / r + 'px'; z.c.style.height = h / r + 'px'; } const lx = x0 - q.left - z.caja.clientLeft + z.caja.scrollLeft, ly = y0 - q.top - z.caja.clientTop + z.caja.scrollTop; if (lx !== z.lx || ly !== z.ly) { z.c.style.transform = `translate(${z.lx = lx}px,${z.ly = ly}px)`; }
         if (gl.width < w || gl.height < h) { gl.width = Math.max(gl.width, w); gl.height = Math.max(gl.height, h); } L.limpia();
         for (const v of vivos) { if (v.z !== z) continue; const tex = textura(v.a, v.c); if (!tex) continue; const m = v.m, c = v.eje.getScreenCTM(); if (!c) continue; m.tema = Musicos.TEMAS[tema]; m.bpm = bpm; m.calla = !!(suenan && v.tipo !== 'escoge' && !suenan.includes(CAPA[v.a]));
-          if (descansa) m.termina(); else if (!m.toca) m.empieza(); m.avanza(dt, F); let k = 1; if (v.dur) { k = alto((t - v.nace - v.ret) / v.dur); if (k < .02) continue; }
+          if (descansa) m.termina(); else if (!m.toca) m.empieza(); m.avanza(dt, F); let k = 1; if (v.dur) { k = alto((t - v.nace - v.ret) / v.dur); (window.__ks=window.__ks||new Map()).set(v.i,k); if (k < .02) continue; }
           const X = +i_(v, 'x'), Y = +i_(v, 'y'), A = +i_(v, 'width'), H = +i_(v, 'height'), px = X + A * .4472, py = Y + H * .8686, e = H * c.d / 320 * r; L.pinta(m, tex, (c.a * px + c.e - x0) * r, (c.d * py + c.f - y0) * r, e, 1, false, k); if (!v.ya) { v.ya = true; v.i.style.opacity = 0; } }
         z.x.clearRect(0, 0, w, h); z.x.drawImage(gl, 0, 0, w, h, 0, 0, w, h); }
       if (alguno && !document.hidden) corre = requestAnimationFrame(cuadro);
@@ -2798,5 +2798,6 @@ if(/[?&]sala/.test(location.search)){
   })();
 })();
 
-}</script></body>
+}</script><script>(() => { let T=0, el=null, log=[], ant=''; const d=document.createElement('div'); d.id='linea'; d.style.cssText='position:fixed;left:0;bottom:26px;z-index:99999;background:#000d;color:#8f8;font:9px monospace;pointer-events:none;max-width:100%'; document.body.append(d); let hechas=0;
+const f=()=>{ const ps=[...document.querySelectorAll('#fx .para')]; if(ps.length){ if(!el||!el.isConnected){ el=ps[0]; T=performance.now(); log=[]; ant=''; hechas++; } const s=ps.map(p=>{ const i=p.querySelector('image'); if(!i) return '-'; const m=new DOMMatrix(getComputedStyle(p).transform), y=Math.hypot(m.c,m.d); return i.style.opacity==='0' ? 'v'+(window.__ks&&window.__ks.has(i)?window.__ks.get(i).toFixed(1):'?')+'/'+y.toFixed(1) : 'f'+y.toFixed(1); }).join(' '); if(s!==ant){ log.push(Math.round(performance.now()-T)+':'+s); ant=s; } } else if(el){ el=null; d.textContent='#'+hechas+' '+log.slice(0,70).join(' | '); } requestAnimationFrame(f); }; f(); })();</script></body>
 </html>
