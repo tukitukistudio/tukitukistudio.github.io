@@ -1397,7 +1397,8 @@ const Sala = (() => {
     soy(p) { return this.solo && p === this.ve; }
     di(p, tu, otro) { return this.soy(p) ? tu : `${esc(this.nom(p))} ${otro}`; }
     get AN() { return this.v.W || 10; } get AL() { return this.v.H || 10; } get NS() { return this.v.sillas || 4; } get CHICA() { return 52; }
-    aniEn(i) { return this.ani(this.dueno(i)); } fichaEn(i, seg) { return musico(this.aniEn(i), this.col(this.dueno(i)), seg); }
+    aniEn(i) { return this.ani(this.dueno(i)); } previa(i) { return this.ficha(this.ve); }
+    fichaEn(i, seg) { return musico(this.aniEn(i), this.col(this.dueno(i)), seg); }
     pantalla() {
       for (let p = 0; p < this.NS; p++) Arte.alista(this.ani(p), this.col(p));
       app.innerHTML = `<section class="jue"><div class="asi">${[0, 1, 2, 3].slice(0, this.NS).map(p => `<div class="chip" id="c${p}"></div>`).join('')}</div>
@@ -1442,7 +1443,7 @@ const Sala = (() => {
         const ampl = this.sel && this.sel.c >= DIBUJOS;
         if (!ampl) o += '<rect width="100%" height="100%" fill="#2a1838" opacity=".55"/>' + val.map(i => this.en(i, losa(i) + `<g transform="scale(.9)">${cosa(v.cara[i])}</g><rect class="late" x="-17" y="-17" width="34" height="34" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/>`)).join('');
         else if (this.sel.c === PODER) o += '<rect width="100%" height="100%" fill="#2a1838" opacity=".5"/>' + val.map(i => { const e = $('#m' + i), c = this.tono(this.dueno(i)).c; if (e) e.style.opacity = 0; return this.en(i, losa(i) + `<g class="calca" opacity=".4">${this.fichaEn(i, v.seg[i])}</g><g transform="scale(.86)">${cosa(v.cara[i])}</g><rect x="-18" y="-18" width="36" height="36" rx="6" fill="none" stroke="${c}" stroke-width="4"/><rect class="late" x="-20" y="-20" width="40" height="40" rx="7" fill="none" stroke="#fff" stroke-width="2.500"/><g transform="translate(12 -12) scale(.42)">${this.fichaEn(i)}</g>`); }).join('');
-        if (this.prop >= 0) o += this.sel.c === PODER ? this.en(this.prop, '<g fill="none" stroke="#2a1838" stroke-width="8"><rect x="-20" y="-20" width="40" height="40" rx="7"/><path d="M0-28V-16M0 28V16M-28 0H-16M28 0H16"/></g><g fill="none" stroke="#ffc400" stroke-width="4.500"><rect x="-20" y="-20" width="40" height="40" rx="7"/><path d="M0-28V-16M0 28V16M-28 0H-16M28 0H16"/></g>') : this.en(this.prop, `<g class="brinca">${this.ficha(this.ve)}<rect x="-20" y="-20" width="40" height="40" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/></g>`);
+        if (this.prop >= 0) o += this.sel.c === PODER ? this.en(this.prop, '<g fill="none" stroke="#2a1838" stroke-width="8"><rect x="-20" y="-20" width="40" height="40" rx="7"/><path d="M0-28V-16M0 28V16M-28 0H-16M28 0H16"/></g><g fill="none" stroke="#ffc400" stroke-width="4.500"><rect x="-20" y="-20" width="40" height="40" rx="7"/><path d="M0-28V-16M0 28V16M-28 0H-16M28 0H16"/></g>') : this.en(this.prop, `<g class="brinca">${this.previa(this.prop)}<rect x="-20" y="-20" width="40" height="40" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/></g>`);
       }
       $('#sombra').innerHTML = o;
     }
@@ -1832,8 +1833,9 @@ const Sala = (() => {
     get CHICA() { return 44; }
     aniEn(i) {
       const own = this.v.own[i], h = this.cfg.azotea.hechas; if (h && h.some(([, w]) => w.includes(i))) return 1; const p = this.dueno(i); if (own !== this.eq(this.ve) || p !== this.ve) return this.ani(p);
-      const t = this.lv.par ? [2, 0, 3] : [2, 0, 1, 3]; return t[(i % this.AN + 2 * Math.floor(i / this.AN)) % t.length];
+      return this.mio(i);
     }
+    mio(i) { const t = this.lv.par ? [2, 0, 3] : [2, 0, 1, 3]; return t[(i % this.AN + 2 * Math.floor(i / this.AN)) % t.length]; } previa(i) { return musico(this.mio(i), this.col(this.ve)); }
     animalDe(q, este) { return this.soy(q) ? este ? 'este tuyo' : 'uno de los tuyos' : super.animalDe(q, este); }
     pantalla() {
       for (let a = 0; a < 4; a++) Arte.alista(a, 0); super.pantalla(); const s = $('.jue'); s.classList.add('gira', 'n' + this.NS); s.dataset.b = BARRIOS[this.lv.b].id; s.style.setProperty('--W', this.AN); s.style.setProperty('--H', this.AL); s.style.setProperty('--ns', this.NS);
