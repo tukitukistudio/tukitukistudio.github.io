@@ -177,6 +177,7 @@ h1{letter-spacing:.005em}
 .guiafin .cu svg{transform-origin:50% 100%}
 .pasos{list-style:none;padding:0!important;gap:10px!important}.pasos li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;background:#2a18380f;border-radius:10px;padding:6px 12px 6px 6px}.pasos li>svg{width:132px;height:76px;background:#8a5a34;border-radius:6px}.pasos .ej{max-width:none}.pasos p{font-size:17px;line-height:1.25}.pasos b{display:block;font:400 20px/1.15 "Lilita One","Arial Black",sans-serif}
 .mas{border-top:2px solid #2a18381f}.mas summary{font-weight:800;font-size:18px;min-height:46px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}.mas summary::-webkit-details-marker{display:none}.mas summary::after{content:"+";font-size:26px}.mas[open] summary::after{content:"–"}.mas>div{display:grid;gap:12px;padding-bottom:10px}.hoja:has(.pasos){gap:10px}
+.guiafin{overflow-x:hidden}
 </style>
 </head>
 <body>
@@ -1014,7 +1015,7 @@ const Sala = (() => {
   const COMO = modo => `<h2>¿Cómo se juega?</h2><ol class="pasos">
     <li>${cuadro(132, 76, tres.map((c, i) => lug(26 + i * 40, i === 1 ? 34 : 42, `<rect x="-18" y="-26" width="36" height="52" rx="5" fill="${i === 1 ? '#fffaf0' : '#f5dcb2'}" stroke="${i === 1 ? '#ffb400' : '#b99a68'}" stroke-width="${i === 1 ? 4 : 1.5}"/><g transform="scale(.9)">${cosa(c)}</g>`)).join(''))}<p><b>Toca una carta</b></p></li>
     <li>${cuadro(132, 76, [31, 7, 35, 12, 35, 23].map((c, i) => lug(26 + i % 3 * 40, 18 + Math.floor(i / 3) * 40, `${losa(i)}<g transform="scale(.9)">${cosa(c)}</g>${c === 35 ? '<rect x="-17" y="-17" width="34" height="34" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/>' : '<rect x="-20" y="-20" width="40" height="40" fill="#2a1838" opacity=".5"/>'}`)).join(''))}<p><b>Ponla en uno de sus dos lugares</b></p></li>
-    <li>${modo === 'parejas' ? mini(5, 0) : mini(3, 0)}<p><b>${modo === 'parejas' ? 'Junten 5 en línea, dos veces, y ganan' : 'Junta 3 en línea, tres veces, y ganas'}</b>${modo ? '' : 'En 2 contra 2 son 5 en línea, dos veces.'}</p></li></ol>`;
+    <li>${modo === 'parejas' ? mini(5, 0) : mini(3, 0).replace('0 0 280 120', '20 14 160 92')}<p><b>${modo === 'parejas' ? 'Junten 5 en línea, dos veces, y ganan' : 'Junta 3 en línea, tres veces, y ganas'}</b>${modo ? '' : 'En 2 contra 2 son 5 en línea, dos veces.'}</p></li></ol>`;
   const mas = (t, h, k = '') => `<details class="mas${k}"><summary>${t}</summary><div>${h}</div></details>`, PRUEBA = '<button class="b cla" data-guia>Practicar un minuto</button>';
   const REGLAS = modo => `
     <h3>Cómo se gana</h3>
