@@ -107,10 +107,10 @@ svg{display:block}[hidden]{display:none!important}
 .apodos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.apodos button{min-height:48px;border-radius:12px;background:#2a18381a;font-weight:800}.apodos [aria-pressed=true]{background:var(--sol)}
 .quienes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}.quienes svg{width:58px;height:58px;margin:auto}.quienes b{display:block;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis}.quienes .bt svg{opacity:.45}.quienes .bt b{font-weight:600}.preg .chi{font-size:16px;margin-top:0}
 .esbot{position:absolute;left:2px;top:1px;z-index:1;font:800 12px/15px Nunito,sans-serif;background:#2a1838cc;color:#fff;border-radius:6px;padding:0 4px}
-#gestos{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}.gesto{position:absolute;width:124px;transform:translateX(-50%)}.gesto>div{display:grid;justify-items:center;background:var(--h_fibra),#fff8ea;color:var(--ink);border-radius:var(--corte);border:4px solid var(--bc);padding:4px 6px 7px;box-shadow:0 4px 0 #0003,0 10px 22px #0008;transform-origin:50% 0;animation:gesto 2.6s ease both}.gesto.ensala>div{transform-origin:50% 50%}.gesto svg{width:88px;height:88px}.gesto b{font:400 18px/1.05 "Lilita One","Arial Black",sans-serif;text-align:center}.gesto i{font-style:normal;font-weight:800;font-size:15px;opacity:.8}
+#gestos{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}.gesto{position:absolute;width:124px;transform:translateX(-50%)}.gesto>div{display:grid;justify-items:center;background:var(--h_fibra),#fff8ea;color:var(--ink);border-radius:var(--corte);border:4px solid var(--bc);padding:6px 6px 7px;box-shadow:0 4px 0 #0003,0 10px 22px #0008;transform-origin:50% 0;animation:gesto 2.6s ease both}.gesto.ensala>div{transform-origin:50% 50%}.gesto svg{width:104px;height:100px;background:var(--h_fibra),#57348f;border-radius:7px;margin-bottom:4px}.gesto b{font:400 18px/1.05 "Lilita One","Arial Black",sans-serif;text-align:center}.gesto i{font-style:normal;font-weight:800;font-size:15px;opacity:.8}
 @keyframes gesto{0%{transform:scale(.1) rotate(-14deg);opacity:0}9%{transform:scale(1.14) rotate(5deg);opacity:1}15%{transform:scale(1)}28%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}52%{transform:rotate(-3deg)}64%,90%{transform:none;opacity:1}100%{transform:scale(.7);opacity:0}}
 .rea svg{width:34px;height:34px}.red.rea{display:grid;place-items:center;padding:0}.red.rea svg{width:38px;height:38px}.rea:disabled{opacity:.4}.b.rea{display:flex;align-items:center;justify-content:center;gap:8px}.tapa .fila:has(.rea){justify-content:space-between}
-.gestos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gestos button{display:grid;justify-items:center;gap:2px;padding:6px 4px 9px;background:#2a18380f;border-radius:10px;font-weight:800;font-size:16px;line-height:1.1}.gestos svg{width:min(100%,86px);height:auto}.calla{display:grid;gap:8px}.calla .b{min-height:48px;font-size:17px}.calla [aria-pressed=true]{background-color:var(--sol)}
+.gestos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gestos button{display:grid;justify-items:center;gap:2px;padding:5px 5px 8px;background:#2a18380f;border-radius:10px;font-weight:800;font-size:16px;line-height:1.1}.gestos svg{width:100%;height:88px;background:var(--h_fibra),#57348f;border-radius:7px;margin-bottom:3px}.calla{display:grid;gap:8px}.calla .b{min-height:48px;font-size:17px}.calla [aria-pressed=true]{background-color:var(--sol)}
 .acc:has(.rea):has(.sen) .red{width:42px;height:44px;line-height:44px;align-self:center}.acc:has(.rea):has(.sen){gap:4px}.acc:has(.rea):has(.sen) .meta{font-size:14px;line-height:17px;padding:7px 0}.acc:has(.rea):has(.sen) .sen{font-size:16px;padding:0 7px}
 @media(prefers-reduced-motion:reduce){.gesto>div{animation:none}}
 :root{--crema:#fdf0d8;--teja:#fbeacb;--corte:5px 8px 6px 9px/8px 5px 9px 6px;--hoja:0 1px 0 #fff6 inset,0 2px 0 #0003,0 4px 7px #0005;--carton:repeating-linear-gradient(90deg,#0000 0 5px,#0000001c 5px 7px)}
@@ -184,6 +184,59 @@ h1{letter-spacing:.005em}
 .pasos{list-style:none;padding:0!important;gap:10px!important}.pasos li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;background:#2a18380f;border-radius:10px;padding:6px 12px 6px 6px}.pasos li>svg{width:132px;height:76px;background:#8a5a34;border-radius:6px}.pasos .ej{max-width:none}.pasos p{font-size:17px;line-height:1.25}.pasos b{display:block;font:400 20px/1.15 "Lilita One","Arial Black",sans-serif}
 .mas{border-top:2px solid #2a18381f}.mas summary{font-weight:800;font-size:18px;min-height:46px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}.mas summary::-webkit-details-marker{display:none}.mas summary::after{content:"+";font-size:26px}.mas[open] summary::after{content:"–"}.mas>div{display:grid;gap:12px;padding-bottom:10px}.hoja:has(.pasos){gap:10px}
 .guiafin{overflow-x:hidden}
+.ini.congira .cielo{min-height:210px}.ggir{display:flex;align-items:center;gap:10px;padding:4px 14px;background-color:#ffb36b}.ggir span{flex:1}.ggir svg{width:66px;height:66px;flex:none;margin:-8px 0}.dosl.ggir small{opacity:.9}
+.dosl small{display:block;font-size:16px;font-weight:700}
+.gmap{height:100dvh;display:flex;flex-direction:column;max-width:620px;margin:auto}.gmap .cab{padding:10px 12px;flex:none}.gmap .cab h2{font-size:26px}
+.gbar{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.gblo{position:relative;overflow:hidden}.gblo .gf{position:absolute;inset:0;width:100%;height:100%}.gblo+.gblo{border-top:6px solid #c8935a;box-shadow:0 -4px 10px #0008}
+.gblo.pronto{height:118px}.gblo.pronto .gf,.gblo.cerrado .gf{filter:saturate(.35) brightness(.5)}
+.gblo h3{position:absolute;left:12px;top:12px;z-index:2;font-size:22px;background:var(--h_fibra),var(--crema);color:var(--ink);padding:6px 14px 7px;border-radius:var(--corte);box-shadow:var(--hoja);rotate:-1.5deg}.gblo h3 small{display:block;font:800 15px/1.2 Nunito,sans-serif}
+.gcam{position:absolute;inset:0;width:100%;height:100%}.gcam path{fill:none;stroke:#fff3da;stroke-width:7;stroke-dasharray:3 15;stroke-linecap:round;opacity:.9}
+.gniv{position:absolute;width:64px;height:64px;transform:translate(-50%,50%);z-index:1}.gniv i{display:grid;place-items:center;width:64px;height:64px;border-radius:48% 52% 50% 50%/52% 49% 51% 48%;background:var(--h_fibra),#6f5a80;color:#ffffffb0;font:400 28px "Lilita One","Arial Black",sans-serif;box-shadow:var(--hoja);border:4px solid #0000}
+.gniv.ya i{background:var(--h_fibra),#ff9a3c;color:var(--ink);border-color:#fff3da}.gniv.aqui i{background:var(--h_fibra),var(--sol);color:var(--ink);border-color:#fff;box-shadow:0 0 0 5px #ffd23f66,0 0 22px 8px #ffe48a99}
+.gniv u{position:absolute;right:-12px;top:-12px}.gniv u svg{width:34px;height:34px}.gniv>svg{position:absolute;width:82px;height:91px;bottom:-4px;left:62px;transform-origin:50% 100%}.gniv.izq>svg{left:auto;right:60px}
+.gniv span{position:absolute;top:66px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:15px;color:#fff;background:#1d1038cc;border-radius:8px;padding:1px 9px}.gniv span:empty{display:none}
+.gabj{flex:none;padding:12px 12px max(12px,env(safe-area-inset-bottom));display:grid;gap:10px}.gabj .b{min-height:56px}.gabj>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gabj>div .b{min-height:48px;font-size:17px;padding:6px}
+.gban{display:grid;gap:10px}.gban>div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;background:#2a18380f;border-radius:10px;padding:8px 12px 8px 4px}.gban svg{width:86px;height:96px}.gban b{display:block;font:400 21px/1.1 "Lilita One","Arial Black",sans-serif}.gban i{display:block;font-style:normal;font-weight:800;opacity:.75}.gban p{font-size:16px}
+.ggan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ggan>div{display:grid;justify-items:center;align-content:center;gap:4px;min-height:120px;background:#2a18380f;border-radius:10px;padding:8px 6px;text-align:center;font-weight:800;line-height:1.15}.ggan svg{width:66px;height:66px}.ggan .no{opacity:.5;border:2px dashed #2a183866;background:none}.ggan em{font:400 40px/1 "Lilita One","Arial Black",sans-serif}
+.gesc,.gpre{position:relative;height:100dvh;min-height:480px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.gfon,.gcie{position:absolute;inset:0}.gfon svg{width:100%;height:100%}.gfon::after{content:"";position:absolute;inset:0;background:linear-gradient(#1a0c3899,#1a0c3800 30%,#1a0c3800 74%,#1a0c38cc)}
+.gesc>*{position:relative}.gesc>.gfon,.gesc>.gcie{position:absolute}.gcab{display:flex;align-items:center;gap:10px;padding:12px 14px;z-index:3;width:100%;max-width:620px;margin:0 auto;flex:none}.gcab h2{flex:1;font-size:25px;text-shadow:0 2px 0 var(--ink)}.gcab .b{min-height:48px;background-color:#1d103899}
+.gglo{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:0 12px 22px;overflow:hidden;width:100%;max-width:620px;margin:0 auto;-webkit-mask:linear-gradient(#0000,#000 34px);mask:linear-gradient(#0000,#000 34px)}
+.gdi{position:relative;left:var(--x);transform:translateX(calc(-1*var(--x)));align-self:flex-start;width:fit-content;max-width:90%;background:var(--h_fibra),#fffaf0;color:var(--ink);border-radius:16px 18px 15px 19px/18px 15px 19px 16px;padding:9px 16px 12px;box-shadow:0 3px 0 #0003,0 7px 16px #0007;animation:gllega .24s ease-out}
+.gdi b{display:block;font:400 18px/1.15 "Lilita One","Arial Black",sans-serif;color:var(--c)}.gdi span{font-size:21px;line-height:1.28;font-weight:700}
+.gdi:not(.ya)::after{content:"";position:absolute;top:calc(100% - 2px);left:clamp(18px,var(--x),calc(100% - 18px));margin-left:-12px;border:12px solid #0000;border-top:18px solid #fffaf0;border-bottom:0}
+.gna{align-self:center;max-width:96%;background:var(--h_fibra),#f3d9a4;color:var(--ink);padding:11px 16px;border-radius:var(--corte);box-shadow:var(--hoja);font-size:20px;line-height:1.32;font-weight:700;animation:gllega .24s ease-out}
+.gglo .ya{filter:brightness(.74) saturate(.8);animation:none}.gglo .ya span{font-size:17px}.gna.ya{padding:7px 14px}
+@keyframes gllega{from{opacity:0;margin-bottom:-18px}}
+.ggen{height:clamp(150px,29dvh,290px);flex:none;width:100%;max-width:620px;margin:0 auto}.gp{position:absolute;bottom:0;height:calc(100%*var(--t));aspect-ratio:.9;transform:translateX(-50%);transform-origin:50% 100%;transition:filter .2s,left .3s;z-index:1}.ggen[data-n="4"],.ggen[data-n="5"]{height:calc(min(clamp(150px,29dvh,290px)*.86,46vw) + 10px)}.ggen[data-n="4"] .gp,.ggen[data-n="5"] .gp{height:calc((100% - 10px)*var(--t))}.gp svg{width:100%;height:100%;transform-origin:50% 100%}.gp.di{z-index:2}.gp.di svg{animation:ghabla .42s ease-in-out 3}.gp.ca{filter:brightness(.66) saturate(.8)}
+@keyframes ghabla{0%,100%{transform:scale(1.06)}50%{transform:scale(1.1,1.03) rotate(-2deg)}}
+.gpie{display:flex;align-items:center;gap:12px;padding:8px 14px max(12px,env(safe-area-inset-bottom));flex:none;width:100%;max-width:620px;margin:0 auto;font-weight:800}.gpie span{flex:1;text-align:center}.gpie b{opacity:.8;min-width:48px;text-align:right;white-space:nowrap}.gpie .red:disabled{opacity:.3}
+.gesc[data-cielo=tormenta] .gfon svg{filter:brightness(.62) saturate(.7) hue-rotate(-14deg)}.gesc[data-cielo=tormenta] .gcie{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='440'%3E%3Cpath d='M12 20l-7 35M52 70l-8 40M80 130l-6 30M30 165l-8 40M66 225l-7 35M14 280l-6 30M46 325l-8 40M82 370l-7 35' stroke='%23cfe1ff' stroke-opacity='.5' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/88px 440px;animation:gllueve .75s linear infinite}@keyframes gllueve{to{background-position:-88px 440px}}
+.gesc[data-cielo=amanecer] .gcie{background:linear-gradient(#ffb36bd9,#ff9cb0a6 45%,#ffe0a840 75%)}.gesc[data-cielo=amanecer] .gcab h2{text-shadow:0 2px 0 var(--ink),0 0 10px #0008}
+.goye{position:absolute!important;left:0;right:0;top:17%;text-align:center;font:400 clamp(44px,15vw,92px)/1 "Lilita One","Arial Black",sans-serif;color:#fff3da;text-shadow:0 3px 0 var(--ink),0 0 18px #0009;opacity:0;pointer-events:none;z-index:2}
+.goye.barco,.goye.cerca,.goye.bocina{animation:goye 2.1s ease-in-out}.goye.bocina{color:#8fe8ff;font-size:clamp(34px,11vw,70px)}.goye.cerca{font-size:clamp(56px,19vw,120px)}@keyframes goye{0%{opacity:0;transform:scale(.7)}15%,70%{opacity:1}30%{transform:scale(1) rotate(-2deg)}45%{transform:scale(1.04) rotate(2deg)}60%{transform:scale(1.02) rotate(-2deg)}100%{opacity:0;transform:scale(1.14)}}
+.goye.rayo{color:#fff7c2;animation:grayo 1.3s ease-out}.gesc.rayo::after{content:"";position:absolute;inset:0;background:#fff;z-index:4;pointer-events:none;animation:gfla 1.1s ease-out both}@keyframes grayo{0%,60%{opacity:1;transform:scale(1.1) rotate(-6deg)}100%{opacity:0}}@keyframes gfla{0%{opacity:.9}100%{opacity:0}}
+.gfic{height:100dvh;min-height:560px;max-width:560px;margin:auto;padding:12px 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:11px}.gfic>*{flex:none}.gfic .cab h2{font-size:25px;line-height:1.05}.gfic small,.gpre h2 small{display:block;font:800 16px/1.2 Nunito,sans-serif;opacity:.85}#leer{font-size:40px;line-height:64px}
+.gfic .gazo{container-type:size;flex:1 1 0;min-height:150px;display:grid;place-items:center}.gazo svg{width:min(100%,100cqh*var(--r));height:auto;aspect-ratio:var(--r);border-radius:4px;box-shadow:0 0 0 6px #c8935a,0 0 0 8px #8a5a34,0 8px 18px 4px #0007;margin:0}.gfic .gazo{padding:8px}
+.gtru{background:var(--h_fibra),var(--crema);color:var(--ink);border-radius:var(--corte);box-shadow:var(--hoja);padding:10px 16px 12px}.gtru h3{font-size:25px}.gtru p{margin:3px 0 0;font-size:18px;font-weight:700}
+.gver{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:800}.gver>div{display:grid;justify-items:center}.gver span{display:flex}.gver svg{width:54px;height:54px}.gver svg+svg{margin-left:-8px}.gver i{font-style:normal;opacity:.85}
+.gmet{margin:0;text-align:center;font-weight:800;font-size:19px;color:var(--sol)}
+.gpre{align-items:center;gap:12px;padding:26px 16px max(18px,env(safe-area-inset-bottom));cursor:default}.gpre>*{position:relative;width:100%;max-width:460px;flex:none}.gpre>.gfon{position:absolute;max-width:none}.gpre .gfon svg{filter:brightness(.6) saturate(.9) blur(2px)}.gpre h2{text-align:center;font-size:clamp(30px,9vw,44px);text-shadow:0 3px 0 var(--ink)}.gque{flex:1 1 0!important;min-height:120px;display:grid;place-items:center}.gque>svg{position:relative;height:min(100%,300px);width:100%;animation:entra .5s ease-out}.gluz{position:absolute;width:min(92vw,420px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ffe48a66 0 12deg,#ffe48a00 12deg 24deg);-webkit-mask:radial-gradient(#000 20%,#0000 68%);mask:radial-gradient(#000 20%,#0000 68%);animation:ggira 30s linear infinite}@keyframes ggira{to{transform:rotate(1turn)}}
+.gpre .b{min-height:56px}.gpre .b.hueco{background-color:#1d103899}
+.gpie2 .cu{max-height:56dvh}
+.jue.gira{--lado:min(100vw,calc((100dvh - 190px - clamp(64px,11.5dvh,104px))*var(--W)/var(--H)))}.gira .marco{aspect-ratio:var(--W)/var(--H);min-width:0}.gira .asi{grid-template-columns:repeat(var(--ns),minmax(0,1fr))}.gira.n1 .asi{grid-template-columns:130px minmax(0,1fr);align-items:center;gap:22px}.gira.n1 .asi h2{font-size:27px}
+.gira .mano{grid-template-columns:repeat(var(--nm,6),minmax(0,100px));justify-content:center}.jue.gira.n1{--lado:min(100vw,calc((100dvh - 210px - clamp(84px,15dvh,128px))*var(--W)/var(--H)))}.gira.n1 .mano{height:clamp(84px,15dvh,128px)}.gira.n1 .carta svg{width:min(92%,92px)}.gira .carta.luego{filter:grayscale(.5) brightness(.5)!important;animation:none!important}
+.jue[data-b=teatro] .marco{background-color:#8c2436}.jue[data-b=mercado] .marco{background-color:#2c7a5c}
+.conraya .jue.gira{--lado:min(100vw,calc((100dvh - 230px - clamp(64px,11.5dvh,104px))*var(--W)/var(--H)))}.conraya .jue.gira.n1{--lado:min(100vw,calc((100dvh - 250px - clamp(84px,15dvh,128px))*var(--W)/var(--H)))}
+@media(min-width:900px) and (min-height:560px){.jue.gira,.jue.gira.n1,.conraya .jue.gira,.conraya .jue.gira.n1{--lado:min(calc((100dvh - 64px)*var(--W)/var(--H)),calc(100vw - 440px))}.gesc .gglo,.gesc .ggen{max-width:760px}}
+@media(orientation:landscape) and (max-height:559px){.jue.gira,.jue.gira.n1,.conraya .jue.gira,.conraya .jue.gira.n1{--lado:min(calc((100dvh - 4px)*var(--W)/var(--H)),50vw)}.gesc{min-height:0}.ggen{height:34dvh}.gcab{padding:4px 12px}.gglo{padding-bottom:16px}}
+@media(prefers-reduced-motion:reduce){.gesc.rayo::after{display:none}.gesc .gcie{animation:none!important}.goye.barco,.goye.cerca,.goye.bocina,.goye.rayo{animation:none;opacity:1}}
+.gcua{display:none}.concua .gcua{display:block;flex:none;width:min(100vw,56dvh,620px,var(--lcu,620px));aspect-ratio:1;margin:0 auto;overflow:hidden;border-radius:6px;box-shadow:0 0 0 5px #fff3da,0 0 0 7px #8a5a34,0 -6px 22px #0009;animation:entra .35s ease-out}.gcua img{display:block;width:100%;height:100%}.concua .ggen{display:none}.concua .gglo{padding-bottom:26px}.concua .gdi{left:0;transform:none;align-self:center}.concua .gdi:not(.ya)::after{left:50%}.concua .gfon svg{filter:blur(5px) brightness(.55)}.concua .gcie{display:none}
+@media(orientation:landscape) and (max-height:559px){.concua{display:grid;grid-template:auto minmax(0,1fr) auto/auto minmax(0,1fr)}.concua .gcab{grid-area:1/2}.concua .gglo{grid-area:2/2}.concua .gpie{grid-area:3/2}.concua .gcua{grid-area:1/1/4/2;width:calc(100dvh - 20px);margin:10px 4px 10px 14px}}
+.gmapa{position:relative}.gmapa>img{display:block;width:100%;height:auto;aspect-ratio:900/1700}.gmapa .gniv{transform:translate(-50%,-50%);width:clamp(50px,13.5cqw,76px);height:clamp(50px,13.5cqw,76px)}.gbar{container-type:inline-size;overflow-x:hidden}.gmapa .gniv[data-n="1"] span,.gmapa .gniv[data-n="6"] span,.gmapa .gniv[data-n="7"] span{left:-7cqw;transform:none}.gmapa .gniv.izq span{left:auto;right:-7cqw;transform:none}.gmapa .gniv>svg{width:clamp(58px,17cqw,82px);height:clamp(64px,18.9cqw,91px)}.gmapa .gniv i{width:100%;height:100%;font-size:clamp(23px,6.4cqw,34px)}.gmapa .gniv span{top:calc(100% + 3px)}.gmapa .gniv>svg{left:72%;bottom:28%}.gmapa .gniv.izq>svg{right:72%}
+.gmapa .pronto{position:absolute;left:50%;top:11.8%;transform:translateX(-50%);white-space:nowrap;margin:0;font-size:clamp(14px,4cqw,20px);background:var(--h_fibra),var(--crema);color:var(--ink);padding:5px 12px 6px;border-radius:var(--corte);box-shadow:var(--hoja)}
+.sinmapa .gmapa{aspect-ratio:900/1700;background:linear-gradient(#1d1446,#54308c 55%,#8c3a5e)}.sinmapa .gmapa>img{display:none}
 </style>
 </head>
 <body>
@@ -291,9 +344,10 @@ s4: 'UklGRkgSAABXRUJQVlA4WAoAAAAQAAAAvwAAvwAAQUxQSGUMAAARCYeNJMWRZtfPjFjnHzAwYN8
 s5: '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',
 s6: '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',
 };
+const SUELTAS = ["e0","e1","e2","e3","gc_bordon","gc_canela","gc_copal","gc_firu","gc_garra","gc_greta","gc_lola","gc_mapi","gc_michi","gc_nube","gc_rocko","gc_solovino","gc_tita","gf_lavanderia","gf_mercado","gf_teatro","gm_bordon","gm_canela","gm_copal","gm_firu","gm_garra","gm_greta","gm_lola","gm_mapi","gm_michi","gm_nube","gm_rocko","gm_solovino","gm_tita","j0","j1","j2","j3","k0","k1","k2","k3","q0","q1","q2","q3","t0","t1","t2","t3","u0","u1","u2","u3"];
 const Arte = (() => {
   const T = '#2a1838', listas = {};
-  const url = n => listas[n] || (listas[n] = (() => { try { const b = atob(PAPEL[n]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return URL.createObjectURL(new Blob([a], { type: 'image/webp' })); } catch (e) { return 'papel:' + n; } })());
+  const url = n => listas[n] || (listas[n] = (() => { if (!(n in PAPEL) && SUELTAS.includes(n)) return 'gira/' + n + '.webp'; try { const b = atob(PAPEL[n]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return URL.createObjectURL(new Blob([a], { type: 'image/webp' })); } catch (e) { return 'papel:' + n; } })());
   const COLORES = [
     { n: 'Naranja', c: '#ff8a1f', o: '#a84a00', cl: '#ffe0bd', t: '#ff8417' }, { n: 'Azul', c: '#4f93f0', o: '#123f8c', cl: '#cfe1ff', t: '#2f78e8' },
     { n: 'Rosa', c: '#ff7db8', o: '#8c1450', cl: '#ffd6e8', t: '#f04f97' }, { n: 'Verde', c: '#22b286', o: '#075a44', cl: '#c6f2e3', t: '#12a87f' },
@@ -327,7 +381,7 @@ const Arte = (() => {
     } catch (e) { listo(); } }; i.src = url(b);
   }
   const im = (n, w = 40, h = w, x = -w / 2, y = -h / 2) => `<image ${n.includes('@') ? `data-tinte="${n}" ` : ''}href="${suUrl(n)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
-  const alista = (a, c) => 'hcmab'.split('').forEach(k => suUrl(k + a + '@' + c));
+  const alista = (a, c, l = 'hcmab') => l.split('').forEach(k => suUrl(k + a + '@' + c));
   const COSAS = [
     ['tinaco', 'el'], ['antena', 'la'], ['playera', 'la'], ['cactus', 'el'], ['luna', 'la'], ['escoba', 'la'], ['cubeta', 'la'], ['foco', 'el'],
     ['ladrillos', 'los'], ['ventana', 'la'], ['parabólica', 'la'], ['tanque de gas', 'el'], ['paraguas', 'el'], ['radio', 'el'], ['tele', 'la'],
@@ -348,9 +402,9 @@ const Arte = (() => {
   ];
   const de = (k, a, c = a) => k + a + '@' + c, cara = (a, c) => im(de('c', a, c), 42), cuerpo = (a, c, h = 114) => im(de('m', a, c), h * .947, h, -h * .474, -h * .518);
   const ficha = (a, c = a, seg) => im((seg ? 'o' : 's') + c, 48) + im(de('h', a, c), seg ? 51 : 48), arrugado = (a, c) => im(de('a', a, c), 48), bola = (a, c) => im(de('b', a, c)), losa = k => im('l' + k % 4), poder = a => im('p' + a);
-  const parados = w => {
-    const v = w.slice().sort((a, b) => a - b), sube = Math.floor(v[0] / 10) !== Math.floor(v[v.length - 1] / 10), recta = sube && v[0] % 10 === v[1] % 10, h = 62; let q = v.map((c, i) => [c, c % 10 * 40 + 20 + (recta ? (i % 2 ? 19 : -19) : 0), Math.floor(c / 10) * 40 + 36]);
-    const xs = q.map(k => k[1]), m = h * .45, dx = Math.max(0, m - Math.min(...xs)) - Math.max(0, Math.max(...xs) + m - 400), dy = Math.max(0, h * .9 - q[0][2]); return { h, q: q.map(([c, x, y]) => [c, x + dx, y + dy]) };
+  const parados = (w, W = 10, H = 10) => {
+    const v = w.slice().sort((a, b) => a - b), sube = Math.floor(v[0] / W) !== Math.floor(v[v.length - 1] / W), recta = sube && v[0] % W === v[1] % W, h = 62; let q = v.map((c, i) => [c, c % W * 40 + 20 + (recta ? (i % 2 ? 19 : -19) : 0), Math.floor(c / W) * 40 + 36]);
+    const xs = q.map(k => k[1]), m = h * .45, dx = Math.max(0, m - Math.min(...xs)) - Math.max(0, Math.max(...xs) + m - W * 40), dy = Math.max(0, h * .9 - q[0][2]); return { h, q: q.map(([c, x, y]) => [c, x + dx, y + dy]) };
   };
   const svg = (d, cl = '', caja = '-20 -20 40 40') => `<svg class="${cl}" viewBox="${caja}" aria-hidden="true">${d}</svg>`;
   if (typeof document !== 'undefined') for (const n of ['h_fibra', 'h_canto']) document.documentElement.style.setProperty('--' + n, `url("${url(n)}")`);
@@ -372,9 +426,31 @@ const Motor = (() => {
     }
     geo[L] = { lineas, por };
   }
+  const lin = s => {
+    const W = s.W || N, H = s.H || N, k = s.L + 'x' + W + 'x' + H; if (W === N && H === N && geo[s.L]) return geo[s.L]; if (geo[k]) return geo[k];
+    const lineas = [], por = Array.from({ length: W * H }, () => []);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+      const ex = x + dx * (s.L - 1), ey = y + dy * (s.L - 1); if (ex < 0 || ex >= W || ey < 0 || ey >= H) continue;
+      const w = Array.from({ length: s.L }, (_, i) => (y + dy * i) * W + x + dx * i); w.forEach(c => por[c].push(lineas.length)); lineas.push(w);
+    } return geo[k] = { lineas, por };
+  };
+  function nuevaEn(modo, abre, r, g) {
+    const C = g.W * g.H, cara = Array(C).fill(-1), own = Array(C).fill(-1), D = (C - g.bocinas.length) / 2, mazo = [], K = g.sillas;
+    g.bocinas.forEach(c => { own[c] = LIBRE; }); const dib = mezcla((g.dibujos || [...Array(DIBUJOS).keys()]).slice(), r).slice(0, D);
+    mezcla([...Array(C).keys()].filter(c => own[c] < 0), r).forEach((c, i) => { cara[c] = dib[i >> 1]; });
+    for (const f of dib) mazo.push(f, f); for (let i = 0; i < g.com; i++) mazo.push(COMODIN); for (let i = 0; i < g.pod; i++) mazo.push(PODER); mezcla(mazo, r);
+    const s = { reglas: REGLAS, modo, W: g.W, H: g.H, sillas: K, L: g.L, meta: g.meta, cara, own, seg: Array(C).fill(0), mazo, tir: [], manos: Array.from({ length: K }, () => []),
+      ser: Array(modo === 'parejas' ? 2 : K).fill(0), lineas: [], turno: 0, quien: abre, abre, vueltas: 0, sena: [-1, -1, -1, -1], fin: null };
+    for (let i = 0; i < g.mano; i++) for (let p = 0; p < K; p++) s.manos[(abre + p) % K].push(mazo.pop());
+    for (const c of g.regalo || []) s.manos[0].push(c); for (const [t, x] of g.pre || []) own[x] = t;
+    for (const [t, w] of g.hechas || []) { w.forEach(c => { own[c] = t; s.seg[c] = 1; }); s.lineas.push({ t, w }); s.ser[t]++; }
+    if (g.tapa !== undefined) { const c = cara[g.tapa], m = s.manos[0]; if (!m.includes(c)) { const d = [mazo, ...s.manos.slice(1)].find(v => v.includes(c)), i = d.indexOf(c), k = m.findIndex(x => x < DIBUJOS); [d[i], m[k]] = [m[k], d[i]]; } }
+    return s;
+  }
   const equipo = (s, p) => s.modo === 'parejas' ? p & 1 : p;
-  const equipos = s => s.modo === 'parejas' ? 2 : 4;
-  function nueva(modo, abre = 0, r = Math.random) {
+  const equipos = s => s.modo === 'parejas' ? 2 : s.sillas || 4;
+  function nueva(modo, abre = 0, r = Math.random, g = null) {
+    if (g) return nuevaEn(modo, abre, r, g);
     const celdas = mezcla([...Array(CASILLAS).keys()].filter(c => !ESQUINAS.includes(c)), r), cara = Array(CASILLAS).fill(-1), own = Array(CASILLAS).fill(-1);
     ESQUINAS.forEach(c => { own[c] = LIBRE; });
     celdas.forEach((c, i) => { cara[c] = i >> 1; });
@@ -387,7 +463,7 @@ const Motor = (() => {
     for (let i = 0; i < MANO; i++) for (let p = 0; p < 4; p++) s.manos[(abre + p) % 4].push(mazo.pop());
     return s;
   }
-  const lugares = (s, c) => { const o = []; for (let i = 0; i < CASILLAS; i++) if (s.cara[i] === c) o.push(i); return o; };
+  const lugares = (s, c) => { const o = []; for (let i = 0; i < s.cara.length; i++) if (s.cara[i] === c) o.push(i); return o; };
   const libres = (s, c) => lugares(s, c).filter(i => s.own[i] < 0);
   const muerta = (s, c) => c < DIBUJOS && !libres(s, c).length;
   const blancos = (s, p) => s.own.map((o, i) => o >= 0 && o !== LIBRE && o !== equipo(s, p) && !s.seg[i] ? i : -1).filter(i => i >= 0);
@@ -408,7 +484,7 @@ const Motor = (() => {
     return s.mazo.pop();
   }
   function lineasDe(s, x, t) {
-    const g = geo[s.L], out = [], seg = s.seg;
+    const g = lin(s), out = [], seg = s.seg;
     const nuevas = new Set();
     for (const wi of g.por[x]) {
       const w = g.lineas[wi];
@@ -426,7 +502,7 @@ const Motor = (() => {
   }
   function pasaTurno(s, ev) {
     if (s.fin) return;
-    s.turno++; s.quien = (s.quien + 1) % 4;
+    s.turno++; s.quien = (s.quien + 1) % (s.sillas || 4);
     if (!s.own.includes(-1)) return amanece(s, ev);
     ev.push({ t: 'turno', p: s.quien });
   }
@@ -442,7 +518,7 @@ const Motor = (() => {
       s.sena[p] = ronda; return { ev: [{ t: 'sena', p, n }] };
     }
     if (p !== s.quien) return mal('No es tu turno');
-    const mano = s.manos[p], x = a.x, okx = Number.isInteger(x) && x >= 0 && x < CASILLAS;
+    const mano = s.manos[p], x = a.x, okx = Number.isInteger(x) && x >= 0 && x < s.own.length;
     if (a.t === 'carta') {
       if (!mano.includes(a.c)) return mal('No traes esa carta');
       if (a.c === PODER) {
@@ -475,7 +551,7 @@ const Motor = (() => {
     }
     return mal('Jugada rara');
   }
-  const vista = (s, p) => ({ modo: s.modo, L: s.L, meta: s.meta, cara: s.cara, own: s.own.slice(), seg: s.seg.slice(), lineas: s.lineas.slice(),
+  const vista = (s, p) => ({ ...(s.W && { W: s.W, H: s.H, sillas: s.sillas }), modo: s.modo, L: s.L, meta: s.meta, cara: s.cara, own: s.own.slice(), seg: s.seg.slice(), lineas: s.lineas.slice(),
     ser: s.ser.slice(), mano: p >= 0 ? s.manos[p].slice() : [], mazo: s.mazo.length, vueltas: s.vueltas,
     turno: s.turno, quien: s.quien, abre: s.abre, sena: s.sena.slice(), fin: s.fin, yo: p });
   function actualiza(s) {
@@ -483,19 +559,19 @@ const Motor = (() => {
     if (s.pend) { s.manos[s.quien].push(s.pend[0]); s.mazo.push(s.pend[1]); pasaTurno(s, []); }
     delete s.pend; s.reglas = REGLAS; return true;
   }
-  return { actualiza, N, CASILLAS, DIBUJOS, COMODIN, PODER, LIBRE, ESQUINAS, REGLAS, MANO, VUELTAS, MODOS, geo, equipo, equipos, nueva, juega, vista, lugares, libres, muerta, blancos, puede };
+  return { actualiza, N, CASILLAS, DIBUJOS, COMODIN, PODER, LIBRE, ESQUINAS, REGLAS, MANO, VUELTAS, MODOS, geo, lin, equipo, equipos, nueva, juega, vista, lugares, libres, muerta, blancos, puede };
 })();
 const Bot = (() => {
-  const { geo, COMODIN, PODER, LIBRE, DIBUJOS, libres, muerta, blancos } = Motor;
+  const { lin, COMODIN, PODER, LIBRE, DIBUJOS, libres, muerta, blancos } = Motor;
   const OFF = [1, 5, 22, 110, 3000], DEF = [0, 2, 14, 80, 1500];
-  const off = (L, a) => OFF[Math.min(4, a + 5 - L)], def = (L, b, punto) => !b ? 0 : L === 5 || punto ? DEF[Math.min(4, b + 5 - L)] : DEF[b];
+  const off = (L, a) => OFF[Math.min(4, a + 5 - L)], def = (L, b, punto) => !b ? 0 : L >= 4 || punto ? DEF[Math.min(4, b + 5 - L)] : DEF[b];
   const CUIDA = 110;
   const PESOS = { c: .62, o: OFF, t: null, com: 260, pod: CUIDA, gana: 8, abre: .35, qt: 1 };
   const MANA = { todos: { ...PESOS, c: .3, o: [.8, 3, 35, 80, 7000], t: [.5, 0, .7, 3.5, 12], gana: 4.5 }, parejas: { ...PESOS, c: 1, o: [.8, 9, 50, 145, 7000], t: [.3, 2.2, 15, 97, 5000], com: 600, pod: 50, gana: 9, abre: .15, qt: .4 } };
   const NIVEL = [{ s: 1.5, m: .4, k: 0, z: { todos: .7, parejas: .3 } }, { s: .45, m: .05, k: 1, z: {} }, { s: .08, m: 0, k: 1, z: {}, w: MANA }];
   const gauss = r => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(6.283185 * r());
   function valorPon(v, x, t, can, n) {
-    let val = 0; const g = geo[v.L], w = n.w, k5 = 5 - v.L;
+    let val = 0; const g = lin(v), w = n.w, k5 = 5 - v.L;
     for (const wi of g.por[x]) {
       let mia = 0, lib = 0, op = -1, on = 0, segM = 0, segO = 0, mixto = false, alc = 1;
       for (const c of g.lineas[wi]) {
@@ -512,7 +588,7 @@ const Bot = (() => {
     return val;
   }
   function valorQuita(v, x, t, n) {
-    const o = v.own[x], g = geo[v.L], w = n.w; let val = 0;
+    const o = v.own[x], g = lin(v), w = n.w; let val = 0;
     for (const wi of g.por[x]) {
       let on = 0, otro = false, seg = 0, mn = 0, ajeno = false;
       for (const c of g.lineas[wi]) { const q = v.own[c]; if (q === LIBRE) { on++; mn++; continue; } if (q === o) { on++; seg += v.seg[c]; } else if (q >= 0) otro = true; if (c !== x) { if (q === t) mn++; else if (q >= 0) ajeno = true; } }
@@ -524,7 +600,7 @@ const Bot = (() => {
   const alcance = v => { const can = {}; for (const c of v.mano) if (c < DIBUJOS) for (const x of libres(v, c)) can[x] = 1; return can; };
   const ruido = (val, n, r) => val > 0 ? val * Math.exp(n.s * gauss(r)) * (r() < n.m ? .05 : 1) : val + 5 * n.s * gauss(r);
   function decide(v, nivel = 1, ahorra = false, r = Math.random, pista = 0) {
-    const p = v.yo, t = v.modo === 'parejas' ? p & 1 : p, n = { ...NIVEL[nivel], w: (NIVEL[nivel].w || {})[v.modo] || PESOS, kO: [1, .6, 1, 3][pista], kD: [1, 1.6, 5, 1][pista] * NIVEL[nivel].k }, can = alcance(v);
+    const p = v.yo, t = v.modo === 'parejas' ? p & 1 : p, n0 = typeof nivel === 'object' ? nivel : NIVEL[nivel], n = { ...n0, w: (n0.w || {})[v.modo] || PESOS, kO: [1, .6, 1, 3][pista], kD: [1, 1.6, 5, 1][pista] * n0.k }, can = alcance(v);
     const mala = v.mano.find(c => muerta(v, c)); if (mala !== undefined) return { t: 'cambia', c: mala };
     if (r() < (n.z[v.modo] || 0)) { const o = []; for (const c of new Set(v.mano)) if (c < DIBUJOS) for (const x of libres(v, c)) o.push({ t: 'carta', c, x }); if (o.length) return o[Math.floor(r() * o.length)]; }
     let mejor = null, mv = -Infinity; const prueba = (a, val) => { val = ruido(val, n, r); if (val > mv) { mv = val; mejor = a; } };
@@ -532,7 +608,7 @@ const Bot = (() => {
     for (const c of v.mano) { if (vistas.has(c) || c >= DIBUJOS) continue; vistas.add(c); for (const x of libres(v, c)) prueba({ t: 'carta', c, x }, valorPon(v, x, t, can, n)); }
     const traeCom = v.mano.includes(COMODIN);
     if (traeCom && (!ahorra || !mejor)) {
-      let b = -1, bv = -Infinity; for (let x = 0; x < 100; x++) if (v.own[x] < 0) { const k = valorPon(v, x, t, can, n) - n.w.com; if (k > bv) { bv = k; b = x; } }
+      let b = -1, bv = -Infinity; for (let x = 0; x < v.own.length; x++) if (v.own[x] < 0) { const k = valorPon(v, x, t, can, n) - n.w.com; if (k > bv) { bv = k; b = x; } }
       if (b >= 0) prueba({ t: 'carta', c: COMODIN, x: b }, bv);
     }
     if (v.mano.includes(PODER) && (!ahorra || !mejor)) {
@@ -543,7 +619,7 @@ const Bot = (() => {
   }
   function amenazas(v, t) {
     let mia = [], suya = [];
-    for (const w of geo[v.L].lineas) {
+    for (const w of lin(v).lineas) {
       let hueco = -1, h = 0, e = -1, ok = true, seg = 0;
       for (const c of w) { const o = v.own[c]; if (o < 0) { h++; hueco = c; } else if (o !== LIBRE) { if (e >= 0 && e !== o) ok = false; e = o; seg += v.seg[c]; } }
       if (ok && e >= 0 && h === 1 && seg <= 1) (e === t ? mia : suya).push(hueco);
@@ -594,7 +670,7 @@ const Mesa = (() => {
   class Mesa {
     constructor(cfg, { avisa, r = Math.random, ahora = Date.now, espera = setTimeout, olvida = clearTimeout, rapido = 1 } = {}) {
       Object.assign(this, { cfg, avisa, r, ahora, espera, olvida, rapido });
-      this.s = Motor.nueva(cfg.modo, cfg.abre || 0, r); this.evs = []; this.seq = 0; this.puso = Array(100).fill(-1); this.tarde = [0, 0, 0, 0]; this.listo = 0; this.vence = 0; this.cron = null; this.pausa = false;
+      this.s = Motor.nueva(cfg.modo, cfg.abre || 0, r, cfg.azotea); this.evs = []; this.seq = 0; this.puso = this.s.own.map(o => o === Motor.LIBRE ? -1 : o); this.tarde = [0, 0, 0, 0]; this.listo = 0; this.vence = 0; this.cron = null; this.pausa = false;
       this.anota([{ t: 'empieza', p: this.s.abre }, { t: 'turno', p: this.s.abre }]);
     }
     static revive(d, op) { d = Mesa.alDia(d); const m = Object.create(Mesa.prototype); Object.assign(m, { r: Math.random, ahora: Date.now, espera: setTimeout, olvida: clearTimeout, rapido: 1 }, op, d); m.listo = 0; m.vence = 0; m.cron = null; m.pausa = false; return m; }
@@ -667,6 +743,202 @@ const Mesa = (() => {
 const BOTS = [['Michi', 'Lola', 'Garra', 'Copal'], ['Firu', 'Canela', 'Solovino', 'Greta'], ['Pichón', 'Curra', 'Pluma', 'Tita'], ['Mapi', 'Rocko', 'Antifaz', 'Nube']];
 const llenaAnis = anis => { const usa = new Set(anis.filter(a => a >= 0)); return anis.map(a => { if (a >= 0) return a; const k = [0, 1, 2, 3].find(x => !usa.has(x)); usa.add(k); return k; }); };
 const nombreBot = (a, otros = []) => BOTS[a].find(n => !otros.includes(n)) || BOTS[a][0];
+const GIRA = (() => {
+  const esq = (W, H) => [0, W - 1, W * (H - 1), W * H - 1];
+  const riv = (z, k = 0) => ({ s: 1.1, m: .3, k, z: { todos: z, parejas: z } });
+  const COM = 48, POD = 49;
+  const LAVA = [2, 22, 6, 5, 21, 23, 0, 1, 43, 44, 16, 15, 7, 9, 46, 3, 47, 11, 26, 8], TEA = [4, 7, 13, 14, 15, 16, 23, 24, 18, 39, 35, 38, 41, 40, 45, 46, 47, 36, 37, 12, 25, 26, 42, 17, 9, 2, 21, 1, 19, 44],
+    MER = [30, 32, 33, 31, 29, 27, 28, 34, 25, 26, 6, 5, 0, 11, 20, 19, 45, 35, 37, 36, 23, 2, 8, 43, 47, 3, 12, 38, 10, 13, 21, 7, 15, 44];
+  const GENTE = {
+    tita: { n: 'Tita', a: 2, c: 0, banda: 1, de: 'Paloma, trompeta', es: 'Es quien manda. Bordón la encontró de pichón, dormida en una bota, y esa noche cenaron duraznos en lata. Con la tapa, él parchó el hoyo de la tuba. Tita ha reprobado dos veces el examen de mensajera.' },
+    lola: { n: 'Lola', a: 0, c: 0, banda: 1, de: 'Gata, guitarra', es: 'Tres noches seguidas le tiró macetas a Bordón para que se callara. Él se las devolvió pegadas. A la cuarta, bajó con la guitarra.' },
+    solovino: { n: 'Solovino', a: 1, c: 0, banda: 1, de: 'Perro, tambor', es: 'Siguió a Bordón once cuadras. En la diez, Bordón se paró a rascarse para que lo alcanzara.' },
+    nube: { n: 'Nube', a: 3, c: 0, banda: 1, de: 'Mapache, acordeón', es: 'Se robó la tuba y no pudo con la escalera. Bordón le ayudó a subirla.' },
+    bordon: { n: 'Bordón', a: 1, c: 0, banda: 1, t: 1.04, de: 'Perro, tuba', es: 'Cada que salía decía «voy nomás a la esquina», y volvía con alguien. Él puso las bocinas en las esquinas de todas las azoteas, cuando las bandas todavía se hablaban. Decía que a toda banda le falta alguien alguna noche, y que la esquina cubre.' },
+    mapi: { n: 'Mapi', a: 3, c: 3, t: .8 }, rocko: { n: 'Rocko', a: 3, c: 3, t: .74 },
+    michi: { n: 'Michi', a: 0, c: 2 }, garra: { n: 'Garra', a: 0, c: 4 }, copal: { n: 'Copal', a: 0, c: 5 },
+    canela: { n: 'Canela', a: 1, c: 1 }, greta: { n: 'Greta', a: 1, c: 1 }, firu: { n: 'Firu', a: 1, c: 1, t: 1.06 },
+  };
+  const e = (con, t) => ({ con: con.split(' ').filter(Boolean), t: t.trim().split('\n').map(x => x.trim()) });
+  const INICIO = e('bordon tita lola', `
+    * Bordón tocaba la tuba en la azotea de una lavandería. Cada noche, a las tres, daba una sola nota, grave y larga, para que cualquier animal perdido supiera por dónde volver.
+    * La tocaba sobre todo por Tita, una paloma mensajera que se pierde.
+    * La noche de la tormenta, Tita va a presentar su examen por tercera vez.
+    = tormenta
+    tita: Hoy no me toques la nota.
+    bordon: Va a llover feo.
+    tita: Por eso es examen. Si me la tocas, no llego yo. Me traes tú.
+    bordon: Bueno. No toco.
+    - tita
+    * A las tres, Tita no ha vuelto. Bordón aguanta hasta las tres y diez.
+    ! rayo
+    * Al soltar la primera nota, un rayo le pega a la antena, a un metro de él. Se sacude, se echa la tuba al lomo y camina hacia la orilla.
+    lola: ¡Espérate a que escampe!
+    bordon: Sí, sí. Voy nomás a la esquina.
+    - bordon
+    = amanecer
+    + tita
+    * Tita llega al amanecer, caminando por la banqueta. En la mesa hay medio durazno en un plato, tapado para que no se moje.
+    = noche
+    ! barco
+    * Bordón no volvió. Desde entonces la banda no toca, y a las tres de la mañana se oye pitar un barco en el puerto.`);
+  const BARRIOS = [
+    { id: 'lavanderia', n: 'La Lavandería', t: ['Es la casa de la banda. Lo buscaron tres semanas en las calles y nunca preguntaron arriba, porque las bandas ya no se hablan.', 'La ley de las azoteas dice que una con cien noches en silencio es de quien llegue a tocar. Hoy es la noche noventa y nueve.'] },
+    { id: 'teatro', n: 'El Teatro', t: ['El Teatro cerró hace nueve años. Michi, Garra y Copal siguen dando la misma función cada noche, sin público.', 'Si otra banda les gana el escenario, tendrían que aceptar que la función ya se acabó.'] },
+    { id: 'mercado', n: 'El Mercado', t: ['El techo del Mercado es de Firu, Canela y Greta. Bordón tocó ahí años antes, y Firu era su cachorro.', 'Firu está dolido: dice que Bordón lo cambió por una paloma, y que la noche de la tormenta ni lo saludó.'] },
+    { id: 'muelles', n: 'Los Muelles', pronto: 1 }, { id: 'torre', n: 'La Torre del Reloj', pronto: 1 },
+  ];
+  const NIVELES = [
+    { n: 1, b: 0, ej: { m: [[0, 0, 11], [2, 0, 12], [3, 0, 13]], l: [11, 12, 13] },
+      t: 'La noche noventa y nueve', riv: [], truco: 'Tres en línea', di: 'Junta 3 músicos seguidos: acostados, parados o en diagonal. Eso es una serenata.',
+      az: { W: 5, H: 6, bocinas: [], sillas: 1, L: 3, meta: 1, com: 0, pod: 0, mano: 3, dibujos: LAVA }, r: riv(1), premio: 'mono',
+      antes: e('nube lola solovino tita', `
+        ! barco
+        nube: Ya pitó el barco. Son las tres.
+        lola: Qué feo pita.
+        solovino: Mañana son cien noches. ¿Vamos a dejar que nos la quiten?
+        tita: Sin él, todo nos suena flaco.
+        lola: Pues que suene flaco. Pero que suene.`),
+      luego: e('tita lola', `
+        + mapi
+        * Suena chueco, pero suena. Detrás del tubo de la secadora se asoma una mapache chiquita, con un calcetín de gorro.
+        mapi: Ah. Sí hay alguien.`) },
+    { n: 2, b: 0, ej: { m: [[0, 0, 7], [2, 0, 14]], l: [0, 7, 14] },
+      t: 'Voy nomás a la esquina', riv: ['mapi'], truco: 'La esquina cuenta', di: 'Las bocinas ya cuentan como músico tuyo, y también de los demás. Con una esquina te bastan dos.',
+      az: { W: 6, H: 6, bocinas: esq(6, 6), sillas: 2, L: 3, meta: 2, com: 0, pod: 0, mano: 4, dibujos: LAVA }, r: riv(1), premio: 'gorro',
+      antes: e('tita nube solovino mapi', `
+        mapi: Me dijeron que aquí ya nadie tocaba. Esta azotea va a ser mía.
+        tita: Aquí tocamos cinco.
+        mapi: Yo cuento cuatro.
+        nube: El otro dijo que iba nomás a la esquina.
+        ! bocina
+        * Solovino prende la bocina de la esquina. Se oye un zumbidito.
+        solovino: Entonces que cuente la esquina.`),
+      luego: e('lola mapi', `
+        mapi: Eso es trampa.
+        lola: Eso es Bordón.`) },
+    { n: 3, b: 0, ej: { m: [[3, 3, 18], [3, 3, 19], [2, 0, 20]], x: 20 },
+      t: 'Quítate de ahí', riv: ['mapi'], banda: 'Mapi y Rocko', truco: 'Tapar', di: 'Si al otro le falta uno para su línea, pon a tu músico justo ahí.',
+      az: { W: 6, H: 7, bocinas: esq(6, 7), sillas: 2, L: 3, meta: 2, com: 0, pod: 0, mano: 4, dibujos: LAVA, pre: [[1, 18], [1, 19]], tapa: 20 }, r: riv(.9), guia: { tapa: 20, di: ['Les falta uno. Toca esta carta', 'Tápales aquí', 'Otra vez para taparlos'] }, premio: 'mapi',
+      antes: e('tita lola mapi rocko', `
+        * Es la noche cien. Mapi regresa con su hermano Rocko, que trae catarro. Ya pusieron dos músicos junto al tubo de la secadora.
+        lola: Tita, les falta uno.
+        tita: Pues ahí me siento yo.`),
+      luego: e('tita solovino mapi rocko', `
+        * Rocko ya se durmió abrazado al tubo.
+        mapi: No queríamos la azotea. Queríamos el tubo. Sale calientito.
+        tita: ¿Y su mamá?
+        mapi: Se nos perdió en la tormenta. Le pedimos ayuda a un perro grandote, con un barril de metal. Nos pasó por enfrente y ni volteó.
+        solovino: ¿Por dónde iba?
+        mapi: Por el techo del Teatro. Tocando horrible.
+        tita: Él no toca horrible. Y él siempre voltea.
+        * Tita les encarga la azotea. Si Bordón vuelve, que encuentre la luz prendida.`) },
+    { n: 4, b: 1, ej: { m: [[2, 0, 23]], co: 25, x: 25 },
+      t: 'El escenario', riv: ['michi'], truco: 'El comodín', di: 'Cabe en cualquier lugar libre, y ya traes uno. La bocina del centro cuenta para los dos.',
+      az: { W: 7, H: 7, bocinas: [24], sillas: 2, L: 3, meta: 3, com: 2, pod: 0, mano: 5, dibujos: TEA, regalo: [COM] }, r: riv(.5), premio: 'capa',
+      antes: e('tita nube michi', `
+        michi: La función ya empezó. Se entra por taquilla.
+        nube: No hay nadie en las butacas.
+        michi: Vienen tarde.
+        nube: ¿Desde cuándo?
+        michi: Nueve años. Hay tráfico.`),
+      luego: e('tita michi', `
+        tita: ¿Pasó por aquí un perro con una tuba?
+        michi: De eso no hablamos. Pregúntale a Garra, que es quien apaga las luces.`) },
+    { n: 5, b: 1, ej: { m: [[0, 4, 23], [0, 4, 24]], tiro: 24 },
+      t: 'El reflector', riv: ['garra'], truco: 'El poder', di: 'Con la carta dorada quitas a un rival de la azotea. A los que ya están en una serenata no se les puede quitar.',
+      az: { W: 7, H: 8, bocinas: esq(7, 8), sillas: 2, L: 3, meta: 3, com: 2, pod: 2, mano: 5, dibujos: TEA, regalo: [POD], pre: [[1, 23], [1, 24]] }, r: riv(.72), guia: { quita: 24, di: ['Garra puede cerrar por dos lados. Usa tu carta dorada', 'Quita a cualquiera de los dos', 'Otra vez, ¡y va!'] }, premio: 'violin',
+      antes: e('tita lola garra', `
+        garra: Mis dos músicos ya están en su marca. Y de este reflector no me quita nadie.
+        tita: Con permiso.`),
+      luego: e('tita garra', `
+        * Lo que le cayó a Garra no era confeti.
+        garra: Sí vino. Se metió a media función, empapado, gritando un nombre.
+        tita: ¿Qué nombre?
+        garra: «Tita». Todo el rato. «Tita, Tita.» Copal lo corrió.`) },
+    { n: 6, b: 1, ej: { m: [[2, 0, 42], [1, 0, 43], [0, 2, 17], [0, 2, 25], [0, 4, 20], [0, 4, 21], [0, 5, 46], [0, 5, 38]] },
+      t: 'Función completa', riv: ['michi', 'garra', 'copal'], truco: 'Tres rivales a la vez', di: 'Cada gato va por su lado. Cuídate de a quien le falte poco.',
+      az: { W: 8, H: 8, bocinas: esq(8, 8), sillas: 4, L: 3, meta: 3, com: 3, pod: 3, mano: 6, dibujos: TEA }, r: riv(.72), premio: 'copal', linea: 'todos contra todos',
+      antes: e('tita michi garra copal', `
+        copal: Lo corrí porque desafinó en mi tercer acto.
+        tita: Bordón no ha desafinado en su vida.
+        copal: Pues esa noche, cada nota. ¿Quieren el escenario? Gánenselo a los tres, cada quien por lo suyo. Aquí nadie hace coros.`),
+      luego: e('lola nube solovino copal', `
+        * Copal se queda viendo las butacas un rato largo.
+        copal: Fue el único público que tuvimos en nueve años. Y no le ofrecí ni la cortina para secarse.
+        * De su cajita de joyas saca la tapa de una lata de duraznos.
+        copal: Se le cayó en la salida. No pude tirarla.
+        solovino: Es el parche de la tuba.
+        nube: ¿Y a qué suena sin el parche?
+        solovino: No sé. Nunca la oí sin él.
+        ! barco
+        * A lo lejos pita el barco. Son las tres.
+        lola: Qué feo pita.`) },
+    { n: 7, b: 2, ej: { m: [[0, 0, 26], [2, 0, 27], [3, 0, 28], [1, 0, 29]], l: [26, 27, 28, 29] },
+      t: 'Aquí son de cuatro', riv: ['canela'], truco: 'Serenatas de cuatro', di: 'Ahora son 4 seguidos. Arma por dos lados, porque los perros sí tapan.',
+      az: { W: 8, H: 8, bocinas: esq(8, 8), sillas: 2, L: 4, meta: 1, com: 2, pod: 2, mano: 6, dibujos: MER }, r: riv(.5, 1), premio: 'tambor',
+      antes: e('tita solovino canela', `
+        canela: Aquí no pasa nadie que huela a Bordón.
+        solovino: Yo huelo a Bordón desde hace seis años.
+        canela: Pues aquí las serenatas son de cuatro. Las de tres son para cachorros.`),
+      luego: e('tita solovino canela', `
+        canela: Está bien, tocan. Pero ese nombre no se lo digan a Firu.`) },
+    { n: 8, b: 2, ej: { m: [[2, 0, 26], [1, 0, 27], [0, 0, 28], [1, 0, 29]], l: [26, 27, 28, 29], ve: [0, 0, 8, 8] },
+      t: 'Once cuadras', riv: ['canela', 'greta'], par: 'solovino', truco: 'Jugar en pareja', di: 'Solovino pone músicos de tu color. Con una seña le avisas: un ruido, «yo la cierro»; dos, «cuidado»; tres, «ayúdame».',
+      az: { W: 8, H: 9, bocinas: esq(8, 9), sillas: 4, L: 4, meta: 2, com: 3, pod: 3, mano: 6, dibujos: MER }, r: riv(.4, 1), premio: 'paliacate',
+      antes: e('tita solovino greta canela', `
+        greta: Dos contra dos. Que juegue el flaco con la paloma.
+        solovino: Yo no sé jugar en pareja. Corro antes de que avienten la pelota.
+        tita: Si te atoras, ladra tres veces.`),
+      luego: e('tita solovino greta', `
+        solovino: Once cuadras lo seguí. En la diez se paró a rascarse para que lo alcanzara.
+        greta: A Firu le hizo lo mismo. Fueron catorce.`) },
+    { n: 9, b: 2, ej: { m: [[2, 0, 51], [0, 0, 59], [3, 0, 67]], l: [43, 51, 59, 67], ve: [0, 1, 8, 8] },
+      t: 'Las huellas', riv: ['greta'], truco: 'Pisar una huella', di: 'Cada banda ya lleva una serenata. La siguiente puede usar un solo músico de la que ya tienes.',
+      az: { W: 8, H: 9, bocinas: esq(8, 9), sillas: 2, L: 4, meta: 3, com: 3, pod: 3, mano: 6, dibujos: MER, hechas: [[0, [42, 43, 44, 45]], [1, [26, 27, 28, 29]]] }, r: riv(.35, 1), premio: 'platillos',
+      antes: e('tita greta', `
+        * En un rincón del techo hay dos serenatas marcadas en la brea, patita por patita.
+        greta: Esta la tocó Bordón y esta Firu, la última noche que estuvieron juntos. Nadie las ha pisado.
+        tita: ¿Puedo usar una de sus huellas?
+        greta: Una. Para eso se quedaron.`),
+      luego: e('tita greta', `
+        greta: Tócaselo así a Firu. Hablando no te va a hacer caso.`) },
+    { n: 10, b: 2, ej: { m: [[2, 0, 11], [1, 0, 22], [0, 0, 33], [1, 0, 44]], l: [0, 11, 22, 33, 44], ve: [0, 0, 7, 7] },
+      t: 'Somos cuatro', riv: ['firu', 'canela'], par: 'solovino', truco: 'Serenatas de cinco', di: 'Son 5 seguidos. Con una esquina te bastan cuatro. Solovino va contigo.',
+      az: { W: 10, H: 10, bocinas: esq(10, 10), sillas: 4, L: 5, meta: 2, com: 4, pod: 4, mano: 6 }, r: riv(.35, 1), premio: 'firu', linea: '2 contra 2',
+      antes: e('tita nube solovino firu', `
+        firu: Catorce cuadras lo seguí. Y se fue por una paloma.
+        tita: La paloma soy yo.
+        firu: Entonces tócame la de cinco. La suya.
+        nube: Somos cuatro.
+        tita: Con la esquina, cinco.`),
+      luego: e('tita lola solovino nube firu', `
+        firu: Esa noche pasó por aquí. Le ladré su nombre a tres metros. Ni volteó.
+        nube: A los niños tampoco les hizo caso.
+        solovino: Y desafinó toda la noche.
+        lola: Yo le grité que se esperara. Me dijo que sí, y se fue.
+        * Tita se acuerda de la antena de su casa, toda quemada.
+        tita: El rayo.
+        firu: ¿Cuál rayo?
+        tita: No te ignoró, Firu. No te oyó. Ya no oye nada.
+        ! cerca
+        * Firu se sienta. Lleva tres meses enojado con alguien que no lo oyó. Pita el barco, y esta vez se oye más cerca.
+        firu: Y ese barco, que no se calla.`) },
+  ];
+  const PREMIOS = {
+    mono: ['Moño de pinza de ropa', '<path d="M-3-4-17-12V11L-3 4ZM3-4 17-12V11L3 4Z" fill="#f2665f" stroke="#7d0f1a" stroke-width="2" stroke-linejoin="round"/><rect x="-4.500" y="-13" width="9" height="26" rx="2" fill="#e0aa68" stroke="#7a4a1f" stroke-width="2"/><path d="M-5-2H5" stroke="#7a4a1f" stroke-width="2"/>'],
+    gorro: ['Gorro de calcetín', '<path d="M-14 12V4C-14-10-4-16 5-13L16-9C19-4 14 0 10-1 13 3 14 7 14 12Z" fill="#22b286" stroke="#075a44" stroke-width="2" stroke-linejoin="round"/><path d="M-15 8H15V14H-15Z" fill="#fff1d6" stroke="#075a44" stroke-width="2"/><path d="M-10 1 11 1M-5-7 9-6" stroke="#fff1d6" stroke-width="3"/>'],
+    mapi: ['Mapi se queda en la azotea', 'mapi'],
+    capa: ['Capa de telón', '<path d="M-9-15H9L17 13Q12 17 8 13 4 17 0 13-4 17-8 13-12 17-17 13Z" fill="#c62f3f" stroke="#6d0f1a" stroke-width="2" stroke-linejoin="round"/><path d="M-5-13-8 12M0-13V12M5-13 8 12" stroke="#8c1a28" stroke-width="2"/><path d="M-10-16H10V-11H-10Z" fill="#ffd23f" stroke="#8a5a00" stroke-width="2"/>'],
+    violin: ['Violín de utilería', '<g transform="rotate(35)"><path d="M0-4C7-6 9 0 5 3 11 7 8 17 0 17S-11 7-5 3C-9 0-7-6 0-4Z" fill="#c9742c" stroke="#5f2c08" stroke-width="2"/><path d="M0-18V10" stroke="#5f2c08" stroke-width="4"/><path d="M-3 8H3" stroke="#5f2c08" stroke-width="2"/></g><path d="M15-15-13 14" stroke="#fff1d6" stroke-width="2.500"/>'],
+    copal: ['Copal baja del escenario', 'copal'],
+    tambor: ['Tambor de cubeta', '<path d="M-14-8H14L10 15H-10Z" fill="#4f93f0" stroke="#123f8c" stroke-width="2" stroke-linejoin="round"/><ellipse cy="-8" rx="14" ry="5" fill="#fff1d6" stroke="#123f8c" stroke-width="2"/><path d="M-12 3H12" stroke="#cfe1ff" stroke-width="3"/><path d="M-16-18-4-9M16-18 4-9" stroke="#e0aa68" stroke-width="3" stroke-linecap="round"/>'],
+    paliacate: ['Paliacate de Solovino', '<path d="M-17-10Q0-4 17-10L0 16Z" fill="#f2665f" stroke="#7d0f1a" stroke-width="2" stroke-linejoin="round"/><circle cx="-6" cy="-2" r="2" fill="#fff"/><circle cx="6" cy="-2" r="2" fill="#fff"/><circle cy="6" r="2" fill="#fff"/>'],
+    platillos: ['Platillos de tapa de olla', '<g stroke="#4a4f5c" stroke-width="2"><circle cx="7" cy="-5" r="11.500" fill="#aab3c2"/><circle cx="7" cy="-5" r="7" fill="none" stroke="#ffffff99"/><circle cx="-5" cy="5" r="12.500" fill="#d9dfe9"/><circle cx="-5" cy="5" r="8" fill="none" stroke="#fff"/><rect x="-9" y="2" width="8" height="6" rx="2.500" fill="#7a4a1f" stroke="#2a1838"/></g><path d="M-12-13-15-18M-4-15V-20M13 11 17 15" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/>'],
+    firu: ['Firu se une a la gira', 'firu'],
+  };
+  return { GENTE, INICIO, BARRIOS, NIVELES, PREMIOS };
+})();
 const Red = (() => {
   const MENSAJEROS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
   const LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', enc = new TextEncoder(), dec = new TextDecoder();
@@ -1143,12 +1415,15 @@ const Sala = (() => {
     enMano() { const m = this.q.v.mano; return this.oculta ? m.slice(0, -1) : m; }
     soy(p) { return this.solo && p === this.ve; }
     di(p, tu, otro) { return this.soy(p) ? tu : `${esc(this.nom(p))} ${otro}`; }
+    get AN() { return this.v.W || 10; } get AL() { return this.v.H || 10; } get NS() { return this.v.sillas || 4; } get CHICA() { return 52; }
+    aniEn(i) { return this.ani(this.dueno(i)); } previa(i) { return this.ficha(this.ve); }
+    fichaEn(i, seg) { return musico(this.aniEn(i), this.col(this.dueno(i)), seg); }
     pantalla() {
-      for (let p = 0; p < 4; p++) Arte.alista(this.ani(p), this.col(p));
-      app.innerHTML = `<section class="jue"><div class="asi">${[0, 1, 2, 3].map(p => `<div class="chip" id="c${p}"></div>`).join('')}</div>
-        <div class="marco" id="marco"><svg class="az" id="az" viewBox="0 0 400 400" role="img" aria-label="Azotea de 10 por 10"><g id="suelo"></g><g id="luces"></g><g id="gente"></g><g id="sombra"></g><g id="fx"></g></svg><div id="aviso"></div></div>
+      for (let p = 0; p < this.NS; p++) Arte.alista(this.ani(p), this.col(p));
+      app.innerHTML = `<section class="jue"><div class="asi">${[0, 1, 2, 3].slice(0, this.NS).map(p => `<div class="chip" id="c${p}"></div>`).join('')}</div>
+        <div class="marco" id="marco"><svg class="az" id="az" viewBox="0 0 ${this.AN * 40} ${this.AL * 40}" role="img" aria-label="Azotea de ${this.AN} por ${this.AL}"><g id="suelo"></g><g id="luces"></g><g id="gente"></g><g id="sombra"></g><g id="fx"></g></svg><div id="aviso"></div></div>
         <div class="bita" id="bita"></div><div class="msg" id="msg"></div><div id="bajo" style="display:contents"></div></section>`;
-      $('#suelo').innerHTML = this.v.cara.map((f, i) => f < 0 ? this.en(i, Arte.bocina()) : `<g transform="translate(${i % 10 * 40 + 20} ${Math.floor(i / 10) * 40 + 20})">${losa(i % 10 * 3 + Math.floor(i / 10) * 5 + (i * 7 >> 3))}<g transform="scale(.9)">${cosa(f)}</g></g>`).join('');
+      $('#suelo').innerHTML = this.v.cara.map((f, i) => f < 0 ? this.en(i, Arte.bocina()) : `<g transform="translate(${this.pos(i).join(' ')})">${losa(i % this.AN * 3 + Math.floor(i / this.AN) * 5 + (i * 7 >> 3))}<g transform="scale(.9)">${cosa(f)}</g></g>`).join('');
       const m = $('#marco'); let ini = null;
       m.onpointerdown = e => { ini = { x: e.clientX, y: e.clientY, tx: this.cerca && this.cerca.x, ty: this.cerca && this.cerca.y, mov: false }; if (this.cerca && m.setPointerCapture) try { m.setPointerCapture(e.pointerId); } catch (x) {} };
       m.onpointermove = e => { if (!ini || !this.cerca) return; const dx = e.clientX - ini.x, dy = e.clientY - ini.y; if (Math.abs(dx) + Math.abs(dy) > 9) ini.mov = true; if (ini.mov) { this.cerca.x = ini.tx + dx; this.cerca.y = ini.ty + dy; this.acerca(false); } };
@@ -1164,19 +1439,19 @@ const Sala = (() => {
     }
     chips() {
       if (this.muerta) return;
-      const v = this.v; for (let p = 0; p < 4; p++) {
+      const v = this.v; for (let p = 0; p < this.NS; p++) {
         const b = this.ani(p), e = $('#c' + p), to = v.quien === p && !v.fin; e.className = 'chip' + (to ? ' to' : ''); e.style.setProperty('--bc', this.tono(p).c);
         e.innerHTML = `<div class="fi"><div class="ro">${svg(this.ficha(p), 'ca')}</div>${Array.from({ length: v.meta }, (_, i) => nota(i < v.ser[this.eq(p)])).join('')}</div><b>${esc(this.nom(p).replace(/^Jugador (\d)$/, 'J$1'))}</b>${this.globos[p] ? `<div class="globo">${this.globos[p]}</div>` : ''}`;
         e.setAttribute('aria-label', `${this.nom(p)}, ${BD[b].uno}, color ${this.tono(p).n.toLowerCase()}. Serenatas: ${v.ser[this.eq(p)]} de ${v.meta}.${to ? ' Tiene el turno' : ''}`);
       }
     }
-    pos(i) { return [i % 10 * 40 + 20, Math.floor(i / 10) * 40 + 20]; }
+    pos(i) { return [i % this.AN * 40 + 20, Math.floor(i / this.AN) * 40 + 20]; }
     en(i, d, k = '') { const [a, b] = this.pos(i); return `<g transform="translate(${a} ${b})"${k}>${d}</g>`; }
     validas() { const s = this.sel, v = this.q.v; if (!s) return []; if (s.c === PODER) return Motor.blancos(v, this.ve); if (s.c === COMODIN) return v.own.map((o, i) => o < 0 ? i : -1).filter(i => i >= 0); return Motor.libres(v, s.c); }
     azotea() {
       if (this.muerta) return;
       const v = this.v;
-      $('#gente').innerHTML = v.own.map((o, i) => o < 0 || o === LIBRE ? '' : this.en(i, `<g id="m${i}">${this.ficha(this.dueno(i), v.seg[i])}</g>`) + (this.rec.has(i) && i !== this.ult ? this.en(i, '<circle cx="14" cy="-14" r="4.500" fill="#fff" stroke="#2a1838" stroke-width="2"/>') : '')).join('');
+      $('#gente').innerHTML = v.own.map((o, i) => o < 0 || o === LIBRE ? '' : this.en(i, `<g id="m${i}">${this.fichaEn(i, v.seg[i])}</g>`) + (this.rec.has(i) && i !== this.ult ? this.en(i, '<circle cx="14" cy="-14" r="4.500" fill="#fff" stroke="#2a1838" stroke-width="2"/>') : '')).join('');
       $('#gente').insertAdjacentHTML('beforeend', v.lineas.map(l => focos(l.w.map(i => this.pos(i)))).join('')
         + [...this.vacios].filter(i => v.own[i] < 0).map(i => this.en(i, '<rect x="-16" y="-16" width="32" height="32" rx="5" fill="#fff" fill-opacity=".25" stroke="#8a2a3c" stroke-width="2.5" stroke-dasharray="5 4"/>')).join('')
         + (this.ult >= 0 && v.own[this.ult] >= 0 ? this.en(this.ult, `<g class="ult"><rect x="-19" y="-19" width="38" height="38" rx="7" fill="none" stroke="#2a1838" stroke-width="5"/><rect x="-19" y="-19" width="38" height="38" rx="7" fill="none" stroke="#fff" stroke-width="3"/></g>`) : ''));
@@ -1185,9 +1460,9 @@ const Sala = (() => {
       let o = ''; const val = this.sel ? this.validas() : [];
       if (val.length) {
         const ampl = this.sel && this.sel.c >= DIBUJOS;
-        if (!ampl) o += '<rect width="400" height="400" fill="#2a1838" opacity=".55"/>' + val.map(i => this.en(i, losa(i) + `<g transform="scale(.9)">${cosa(v.cara[i])}</g><rect class="late" x="-17" y="-17" width="34" height="34" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/>`)).join('');
-        else if (this.sel.c === PODER) o += '<rect width="400" height="400" fill="#2a1838" opacity=".5"/>' + val.map(i => { const e = $('#m' + i), c = this.tono(this.dueno(i)).c; if (e) e.style.opacity = 0; return this.en(i, losa(i) + `<g class="calca" opacity=".4">${this.ficha(this.dueno(i), v.seg[i])}</g><g transform="scale(.86)">${cosa(v.cara[i])}</g><rect x="-18" y="-18" width="36" height="36" rx="6" fill="none" stroke="${c}" stroke-width="4"/><rect class="late" x="-20" y="-20" width="40" height="40" rx="7" fill="none" stroke="#fff" stroke-width="2.500"/><g transform="translate(12 -12) scale(.42)">${this.ficha(this.dueno(i))}</g>`); }).join('');
-        if (this.prop >= 0) o += this.sel.c === PODER ? this.en(this.prop, '<g fill="none" stroke="#2a1838" stroke-width="8"><rect x="-20" y="-20" width="40" height="40" rx="7"/><path d="M0-28V-16M0 28V16M-28 0H-16M28 0H16"/></g><g fill="none" stroke="#ffc400" stroke-width="4.500"><rect x="-20" y="-20" width="40" height="40" rx="7"/><path d="M0-28V-16M0 28V16M-28 0H-16M28 0H16"/></g>') : this.en(this.prop, `<g class="brinca">${this.ficha(this.ve)}<rect x="-20" y="-20" width="40" height="40" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/></g>`);
+        if (!ampl) o += '<rect width="100%" height="100%" fill="#2a1838" opacity=".55"/>' + val.map(i => this.en(i, losa(i) + `<g transform="scale(.9)">${cosa(v.cara[i])}</g><rect class="late" x="-17" y="-17" width="34" height="34" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/>`)).join('');
+        else if (this.sel.c === PODER) o += '<rect width="100%" height="100%" fill="#2a1838" opacity=".5"/>' + val.map(i => { const e = $('#m' + i), c = this.tono(this.dueno(i)).c; if (e) e.style.opacity = 0; return this.en(i, losa(i) + `<g class="calca" opacity=".4">${this.fichaEn(i, v.seg[i])}</g><g transform="scale(.86)">${cosa(v.cara[i])}</g><rect x="-18" y="-18" width="36" height="36" rx="6" fill="none" stroke="${c}" stroke-width="4"/><rect class="late" x="-20" y="-20" width="40" height="40" rx="7" fill="none" stroke="#fff" stroke-width="2.500"/><g transform="translate(12 -12) scale(.42)">${this.fichaEn(i)}</g>`); }).join('');
+        if (this.prop >= 0) o += this.sel.c === PODER ? this.en(this.prop, '<g fill="none" stroke="#2a1838" stroke-width="8"><rect x="-20" y="-20" width="40" height="40" rx="7"/><path d="M0-28V-16M0 28V16M-28 0H-16M28 0H16"/></g><g fill="none" stroke="#ffc400" stroke-width="4.500"><rect x="-20" y="-20" width="40" height="40" rx="7"/><path d="M0-28V-16M0 28V16M-28 0H-16M28 0H16"/></g>') : this.en(this.prop, `<g class="brinca">${this.previa(this.prop)}<rect x="-20" y="-20" width="40" height="40" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/></g>`);
       }
       $('#sombra').innerHTML = o;
     }
@@ -1202,8 +1477,8 @@ const Sala = (() => {
       if (this.muerta) return; const m = $('#msg'), p = this.juega(), yo = this.mia(), k = yo ? 9 : p; m.className = 'msg' + (yo ? ' mia' : p >= 0 ? ' otro' : '') + (this.tira !== k ? ' voltea' : ''); this.tira = k;
       m.style.setProperty('--bc', p >= 0 ? this.tono(p).c : ''); m.innerHTML = `${p >= 0 && !bot ? svg(this.cara(p)) : ''}<span>${t}</span>${bot}<em id="seg"></em>`; this.segundos();
     }
-    falta(p) { const d = (this.ve - p + 4) % 4; return this.solo && this.ve >= 0 ? d === 1 ? 'Sigues tú.' : d ? `Faltan ${d} turnos para el tuyo.` : '' : ''; }
-    letrero() { if (!this.solo || this.aparta) return; this.aviso('¡Te toca!', this.q.v.turno < 8 ? 'Toca una carta y luego su lugar' : '', '#ffd23f', this.ult < 0 ? 0 : Math.floor(this.ult / 10)); const k = this.nav; this.toque = k; setTimeout(() => this.quitaLetrero(k), 1400 * ritmo); }
+    falta(p) { const d = (this.ve - p + this.NS) % this.NS; return this.solo && this.ve >= 0 ? d === 1 ? 'Sigues tú.' : d ? `Faltan ${d} turnos para el tuyo.` : '' : ''; }
+    letrero() { if (!this.solo || this.aparta) return; this.aviso('¡Te toca!', this.q.v.turno < 8 ? 'Toca una carta y luego su lugar' : '', '#ffd23f', this.ult < 0 ? 0 : Math.floor(this.ult / this.AN)); const k = this.nav; this.toque = k; setTimeout(() => this.quitaLetrero(k), 1400 * ritmo); }
     quitaLetrero(k = this.toque) { if (k && k === this.nav && !this.muerta) this.aviso(); this.toque = 0; }
     abajo() {
       if (this.muerta) return;
@@ -1211,7 +1486,7 @@ const Sala = (() => {
       const mano = yo >= 0 && !this.tapada ? this.enMano() : [], nv = this.manoAntes ? mano.length - 1 : -1, cambio = this.manoAntes && JSON.stringify(mano) !== JSON.stringify(this.manoAntes) && mano.length >= this.manoAntes.length; this.manoAntes = mano.slice();
       const usada = this.v.sena && v.sena[yo] === Math.floor(q.turno / 4), pareja = (yo + 2) % 4, hayS = yo >= 0 && v.modo === 'parejas' && this.cfg.asientos[pareja].bot;
       caja.innerHTML = `<div class="mano${mia ? this.subio !== q.turno ? ' sube' : '' : ' fuera'}">${(mano.length ? mano : yo < 0 || this.tapada ? Array(6).fill(-1) : []).map((c, i) => c < 0 ? '<div class="carta" style="opacity:.35"></div>' : `<button class="carta${this.clase(c)}${Motor.muerta(v, c) ? ' mu' : ''}${this.sel && this.sel.i === i ? ' si' : ''}${cambio && i === nv ? ' nueva' : ''}${this.recien && !this.oculta && i === mano.length - 1 ? ' recien' : ''}" data-m="${i}" aria-label="${c === PODER ? 'Poder: ' : ''}${mayus(this.nomc(c))}">${svg(this.dib(c))}</button>`).join('')}${this.oculta ? '<div class="carta hueca"></div>' : ''}</div>
-        <div class="acc"><div class="mazo" id="mazo" aria-label="Quedan ${q.mazo} cartas en el mazo">${MAZO}<b>${q.mazo}</b></div><div class="mazo meta">Meta: ${v.meta}<br>líneas de ${Motor.MODOS[v.modo].L}</div>${hayS ? `<button class="b sen" id="sen" ${usada ? 'disabled' : ''}>Seña</button>` : ''}${btnInfo('juego')}<button class="red" id="menu" aria-label="Menú">≡</button></div>`;
+        <div class="acc"><div class="mazo" id="mazo" aria-label="Quedan ${q.mazo} cartas en el mazo">${MAZO}<b>${q.mazo}</b></div><div class="mazo meta">Meta: ${v.meta}<br>${v.meta > 1 ? 'líneas' : 'línea'} de ${v.L}</div>${hayS ? `<button class="b sen" id="sen" ${usada ? 'disabled' : ''}>Seña</button>` : ''}${btnInfo('juego')}<button class="red" id="menu" aria-label="Menú">≡</button></div>`;
       if (mia) this.subio = q.turno;
       $$('[data-m]').forEach(b => b.onclick = () => this.carta(+b.dataset.m)); $('#menu').onclick = () => this.menu(); if (hayS) $('#sen').onclick = () => this.senas();
       const s = this.sel, ok = t => `<button class="b sol" id="ok">${t}</button>`, no = '<button class="b hueco" id="no">Alejar</button>';
@@ -1223,27 +1498,27 @@ const Sala = (() => {
       else if (!s) this.mensaje(T(this.solo ? '¡Te toca!' : `Te toca, ${esc(this.nom(yo))}`, 'Toca una carta.'));
       else if (s.c === PODER && !Motor.blancos(q, yo).length) this.mensaje('Todavía no hay a quién quitar. Guarda la carta y juega otra.');
       else if (s.c === PODER) this.mensaje(this.prop >= 0 ? `¿A ${this.animalDe(this.dueno(this.prop), 1)}?` : this.cerca ? 'Toca a quién.' : `${B.tira}. Toca la azotea.`, (this.prop >= 0 ? ok('¡Va!') : '') + (this.cerca ? no : ''));
-      else if (Motor.muerta(q, s.c)) this.mensaje(`${mayus(Arte.nombre(s.c, 1))} ya no tiene lugar.`, ok('Cambiarla gratis'));
+      else if (Motor.muerta(q, s.c)) this.mensaje(`Ya no hay lugar para ${Arte.nombre(s.c, 1)}.`, ok('Cambiarla gratis'));
       else if (s.c === COMODIN) this.mensaje(this.prop >= 0 ? `¿En ${Arte.nombre(v.cara[this.prop], 1)}?` : this.cerca ? 'Toca un lugar libre.' : 'Comodín: toca cualquier parte de la azotea.', (this.prop >= 0 ? ok('Ponerlo') : '') + (this.cerca ? no : ''));
       else { const n = Motor.libres(q, s.c).length; this.mensaje(this.prop >= 0 ? `¿Tu músico en ${Arte.nombre(s.c, 1)}?` : T(mayus(Arte.nombre(s.c, 1)), 'Toca uno de sus dos lugares.'), this.prop >= 0 ? ok('Ponerlo') : ''); if (n === 1 && this.prop < 0) this.mensaje(T(mayus(Arte.nombre(s.c, 1)), 'Le queda un lugar. Tócalo.')); }
       if ($('#ok')) $('#ok').onclick = () => this.confirma(); if ($('#no')) $('#no').onclick = () => { Son.toca(); this.aleja(); this.prop = -1; this.azotea(); this.abajo(); }; if ($('#fin')) $('#fin').onclick = () => this.final();
     }
     carta(i) { const c = this.q.v.mano[i]; this.sinConsejo(); this.quitaLetrero(); Son.toca(); this.aleja(); this.prop = -1; this.sel = this.sel && this.sel.i === i ? null : { t: 'carta', c, i }; this.azotea(); this.abajo(); }
     toca(cx, cy) {
-      this.sinConsejo(); this.quitaLetrero(); if (!this.deja()) return; const r = $('#az').getBoundingClientRect(); if (!r.width) return; const k = 400 / r.width, px = (cx - r.left) * k, py = (cy - r.top) * k;
-      if (px < 0 || py < 0 || px > 400 || py > 400) return; const q = this.q.v, cel = Math.min(9, Math.floor(py / 40)) * 10 + Math.min(9, Math.floor(px / 40));
+      this.sinConsejo(); this.quitaLetrero(); if (!this.deja()) return; const r = $('#az').getBoundingClientRect(); if (!r.width) return; const k = this.AN * 40 / r.width, px = (cx - r.left) * k, py = (cy - r.top) * k;
+      if (px < 0 || py < 0 || px > this.AN * 40 || py > this.AL * 40) return; const q = this.q.v, cel = Math.min(this.AL - 1, Math.floor(py / 40)) * this.AN + Math.min(this.AN - 1, Math.floor(px / 40));
       if (q.own[cel] === LIBRE && !this.cerca && !(this.sel && this.sel.c >= DIBUJOS)) { Son.toca(); return this.mensaje('La esquina ya cuenta para todos.'); }
       if (!this.sel) {
         const i = q.mano.indexOf(q.cara[cel]); if (q.own[cel] < 0 && i >= 0) { this.sel = { t: 'carta', c: q.cara[cel], i }; this.prop = cel; Son.toca(); this.azotea(); this.abajo(); }
         else if (q.own[cel] < 0) this.mensaje(`Es ${Arte.nombre(q.cara[cel], 1)}. No traes esa carta.`); return;
       }
-      if (this.sel.c === PODER && !this.validas().length) return; const libre = this.sel.c >= DIBUJOS, celda = r.width / 10;
-      if (libre && !this.cerca && celda < 52) { const m = $('#marco').getBoundingClientRect(); this.cerca = { x: m.width / 2 - (cx - r.left) * 2, y: m.height / 2 - (cy - r.top) * 2 }; Son.toca(); this.acerca(true); return this.abajo(); }
+      if (this.sel.c === PODER && !this.validas().length) return; const libre = this.sel.c >= DIBUJOS, celda = r.width / this.AN;
+      if (libre && !this.cerca && celda < this.CHICA) { const m = $('#marco').getBoundingClientRect(); this.cerca = { x: m.width / 2 - (cx - r.left) * 2, y: m.height / 2 - (cy - r.top) * 2 }; Son.toca(); this.acerca(true); return this.abajo(); }
       let mejor = -1, d = 1e9; for (const i of this.validas()) { const [a, b] = this.pos(i), e = Math.hypot(a - px, b - py); if (e < d) { d = e; mejor = i; } }
       if (mejor < 0) return; if (libre && d > 30) return this.mensaje(this.sel.c === PODER ? 'Ahí no hay a quién quitar.' : 'Ese lugar está ocupado.');
       if (mejor === this.prop && d < 34) return this.confirma(); this.prop = mejor; Son.toca(); this.azotea(); this.abajo();
     }
-    acerca(suave) { const m = $('#marco'), a = $('#az'), c = this.cerca, w = m.getBoundingClientRect().width; c.x = Math.min(0, Math.max(-w, c.x)); c.y = Math.min(0, Math.max(-w, c.y)); m.classList.add('cerca'); a.style.transition = suave ? '' : 'none'; a.style.transform = `translate(${c.x}px,${c.y}px) scale(2)`; }
+    acerca(suave) { const m = $('#marco'), a = $('#az'), c = this.cerca, { width: w, height: al } = m.getBoundingClientRect(); c.x = Math.min(0, Math.max(-w, c.x)); c.y = Math.min(0, Math.max(-al, c.y)); m.classList.add('cerca'); a.style.transition = suave ? '' : 'none'; a.style.transform = `translate(${c.x}px,${c.y}px) scale(2)`; }
     aleja() { if (this.muerta) return; if (!this.cerca) return; this.cerca = null; $('#marco').classList.remove('cerca'); const a = $('#az'); a.style.transition = ''; a.style.transform = ''; }
     confirma() {
       if (!this.deja()) return; const q = this.q.v, s = this.sel; let a;
@@ -1307,7 +1582,7 @@ const Sala = (() => {
         if (mio) { this.juegue(); this.azotea(); } this.abajo(); if (!mio) await this.vuela(e); Son.poder(b); await this.efecto(p, e.x, () => { this.cambia(e); this.azotea(); }); this.chips(); this.bitacora(); await zz(250);
       } else if (e.t === 'serenata') {
         this.cambia(e); this.azotea(); this.chips(); this.bitacora(); this.levanta(e.w, p); this.notas(e.w);
-        const gana = e.n >= this.v.meta; Son.serenata(b, gana); this.aviso(mio && this.v.modo === 'todos' ? '¡Tu serenata!' : `¡Serenata de ${this.dePareja(this.eq(p))}!`, gana ? this.v.modo === 'parejas' ? 'Con esta ganan' : mio && this.solo ? 'Con esta ganas' : 'Con esta gana' : `Ya ${e.n > 1 ? 'van' : 'va'} ${e.n} de ${this.v.meta}`, this.tono(p).c, e.w.reduce((a, c) => a + Math.floor(c / 10), 0) / e.w.length); await zz(2500); this.aviso();
+        const gana = e.n >= this.v.meta; Son.serenata(b, gana); this.aviso(mio && this.v.modo === 'todos' ? '¡Tu serenata!' : `¡Serenata de ${this.dePareja(this.eq(p))}!`, gana ? this.v.modo === 'parejas' ? 'Con esta ganan' : mio && this.solo ? 'Con esta ganas' : 'Con esta gana' : `Ya ${e.n > 1 ? 'van' : 'va'} ${e.n} de ${this.v.meta}`, this.tono(p).c, e.w.reduce((a, c) => a + Math.floor(c / this.AN), 0) / e.w.length); await zz(2500); this.aviso();
       } else if (e.t === 'sena') {
         this.cambia(e); this.globos[p] = `${Array(e.n).fill(RUIDO[b]).join(' ')}<br>${SENAS[e.n].replace(/[«»]/g, '')}`; Son.voz(b, e.n); this.chips(); this.bitacora(); setTimeout(() => { this.globos[p] = ''; if (!this.muerta) this.chips(); }, 3200 * ritmo); await zz(mio ? 200 : 1100);
       } else if (e.t === 'turno' || e.t === 'empieza') { this.cambia(e); this.chips(); this.bitacora(); this.dicho = ''; if (!this.humanos.includes(p)) this.abajo(); await zz(e.t === 'empieza' ? 500 : 60); }
@@ -1321,21 +1596,21 @@ const Sala = (() => {
       await zz((esp ? 1100 : 750) + (this.solo ? 0 : 750));
     }
     aviso(t, s = '', c = '#fff', fila = -1) { this.nav = (this.nav || 0) + 1;
-      if (this.muerta) return; const a = $('#aviso'); a.className = t ? 'aviso t' : ''; a.style.background = t ? c : ''; a.style.top = fila < 0 ? '' : fila > 4.5 ? '16%' : '84%'; a.innerHTML = t ? `${t}${s ? `<small>${s}</small>` : ''}` : ''; }
+      if (this.muerta) return; const a = $('#aviso'); a.className = t ? 'aviso t' : ''; a.style.background = t ? c : ''; a.style.top = fila < 0 ? '' : fila > this.AL / 2 - .5 ? '16%' : '84%'; a.innerHTML = t ? `${t}${s ? `<small>${s}</small>` : ''}` : ''; }
     async mueve(el, cuadros, ms, op = {}) { if (!el || !el.animate) return zz(ms); try { const a = el.animate(cuadros, { duration: Math.max(1, ms * ritmo), fill: 'forwards', easing: 'ease-in', ...op }); await Promise.race([a.finished, zz(ms + 400)]); } catch (e) {} }
     async vuela(e) {
-      const a = $('#c' + e.p).getBoundingClientRect(), m = $('#az').getBoundingClientRect(), [x, yy] = this.pos(e.x), k = m.width / 400, d = document.createElement('div'); d.className = 'vuela' + this.clase(e.c); d.innerHTML = svg(this.dib(e.c, e.p)); document.body.append(d);
+      const a = $('#c' + e.p).getBoundingClientRect(), m = $('#az').getBoundingClientRect(), [x, yy] = this.pos(e.x), k = m.width / (this.AN * 40), d = document.createElement('div'); d.className = 'vuela' + this.clase(e.c); d.innerHTML = svg(this.dib(e.c, e.p)); document.body.append(d);
       const x0 = a.left + a.width / 2 - 27, y0 = a.bottom - 10, x1 = m.left + x * k - 27, y1 = m.top + yy * k - 27; d.style.left = '0'; d.style.top = '0';
       const xg = Math.min(innerWidth - 50, Math.max(-4, x0)), yg = y0 + 30; await this.mueve(d, [{ transform: `translate(${x0}px,${y0}px) scale(.3)` }, { transform: `translate(${xg}px,${yg}px) scale(1.7)`, offset: .18 }, { transform: `translate(${xg}px,${yg}px) scale(1.7)`, offset: .62 }, { transform: `translate(${x1}px,${y1}px) scale(.7)` }], 950, { easing: 'ease-in-out' }); d.remove();
     }
     levanta(w, p) {
-      if (this.muerta) return; const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), { h, q } = Arte.parados(w), gente = ver => w.forEach(c => { const m = $('#m' + c); if (m) m.style.opacity = ver; }); gente(0);
-      g.innerHTML = `<rect class="oscuro" width="400" height="400" fill="#1d1038" fill-opacity=".62" style="animation-duration:${2400 * ritmo}ms"/>` + w.map(c => this.en(c, this.v.own[c] === LIBRE ? Arte.bocina() : `<rect x="-19" y="-19" width="38" height="38" rx="8" fill="${this.tono(p).cl}" stroke="${this.tono(p).c}" stroke-width="3"/>`)).join('') + q.map(([c, x, yy], i) => this.v.own[c] === LIBRE ? '' : `<g transform="translate(${x} ${yy})"><g class="para" style="animation-delay:${i * 90 * ritmo}ms;animation-duration:${2200 * ritmo}ms">${im(Arte.de('m', this.ani(this.dueno(c)), this.col(p)), h * .947, h, -h * .474, -h * .95)}</g></g>`).join(''); $('#fx').append(g); zz(2450).then(() => { g.remove(); if (!this.muerta) gente(''); });
+      if (this.muerta) return; const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), { h, q } = Arte.parados(w, this.AN, this.AL), gente = ver => w.forEach(c => { const m = $('#m' + c); if (m) m.style.opacity = ver; }); gente(0);
+      g.innerHTML = `<rect class="oscuro" width="100%" height="100%" fill="#1d1038" fill-opacity=".62" style="animation-duration:${2400 * ritmo}ms"/>` + w.map(c => this.en(c, this.v.own[c] === LIBRE ? Arte.bocina() : `<rect x="-19" y="-19" width="38" height="38" rx="8" fill="${this.tono(p).cl}" stroke="${this.tono(p).c}" stroke-width="3"/>`)).join('') + q.map(([c, x, yy], i) => this.v.own[c] === LIBRE ? '' : `<g transform="translate(${x} ${yy})"><g class="para" style="animation-delay:${i * 90 * ritmo}ms;animation-duration:${2200 * ritmo}ms">${im(Arte.de('m', this.aniEn(c), this.col(p)), h * .947, h, -h * .474, -h * .95)}</g></g>`).join(''); $('#fx').append(g); zz(2450).then(() => { g.remove(); if (!this.muerta) gente(''); });
     }
-    async arruga(g, q, lado, a = 1) { const z = document.createElementNS('http://www.w3.org/2000/svg', 'g'); z.innerHTML = Arte.arrugado(this.ani(q), this.col(q)); g.append(z); await this.mueve(z, [{ transform: 'scale(1.1,.95)' }, { transform: 'scale(.95,1) rotate(7deg)', offset: .4 }, { transform: 'scale(.8) rotate(-6deg)' }], 300, { easing: 'ease-out' }); z.innerHTML = Arte.bola(this.ani(q), this.col(q)); if (a) await this.mueve(z, [{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${lado * 45}px,-46px) rotate(${lado * 200}deg) scale(1.15)`, offset: .35 }, { transform: `translate(${lado * 90}px,0) rotate(${lado * 380}deg) scale(.95)`, offset: .65 }, { transform: `translate(${lado * 150}px,18px) rotate(${lado * 620}deg) scale(.8)`, opacity: 1, offset: .9 }, { transform: `translate(${lado * 175}px,22px) rotate(${lado * 700}deg) scale(.7)`, opacity: 0 }], 720, { easing: 'linear' }); return z; }
+    async arruga(g, q, lado, a = 1) { const z = document.createElementNS('http://www.w3.org/2000/svg', 'g'); const ani = this.aniVa ?? this.ani(q); z.innerHTML = Arte.arrugado(ani, this.col(q)); g.append(z); await this.mueve(z, [{ transform: 'scale(1.1,.95)' }, { transform: 'scale(.95,1) rotate(7deg)', offset: .4 }, { transform: 'scale(.8) rotate(-6deg)' }], 300, { easing: 'ease-out' }); z.innerHTML = Arte.bola(ani, this.col(q)); if (a) await this.mueve(z, [{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${lado * 45}px,-46px) rotate(${lado * 200}deg) scale(1.15)`, offset: .35 }, { transform: `translate(${lado * 90}px,0) rotate(${lado * 380}deg) scale(.95)`, offset: .65 }, { transform: `translate(${lado * 150}px,18px) rotate(${lado * 620}deg) scale(.8)`, opacity: 1, offset: .9 }, { transform: `translate(${lado * 175}px,22px) rotate(${lado * 700}deg) scale(.7)`, opacity: 0 }], 720, { easing: 'linear' }); return z; }
     notas(w) { if (this.muerta) return; const fx = $('#fx'); w.forEach((c, i) => { const [x, yy] = this.pos(c), g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.innerHTML = `<g transform="translate(${x} ${yy})"><g class="n">${im('nota', 26)}</g></g>`; fx.append(g); this.mueve($('.n', g), [{ transform: 'translate(0,0)', opacity: 0 }, { transform: 'translate(6px,-22px)', opacity: 1, offset: .3 }, { transform: 'translate(-8px,-64px)', opacity: 0 }], 1500, { delay: i * 130 * ritmo, fill: 'both', easing: 'linear' }).then(() => g.remove()); }); }
     async efecto(p, x, quita) {
-      const b = this.ani(p), yoCara = w => im(Arte.de('c', b, this.col(p)), w), [cx, cy] = this.pos(x), fx = $('#fx'), g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), vb = this.dueno(x), lado = cx > 200 ? -1 : 1; g.setAttribute('transform', `translate(${cx} ${cy})`); fx.append(g);
+      const b = this.ani(p), yoCara = w => im(Arte.de('c', b, this.col(p)), w), [cx, cy] = this.pos(x), fx = $('#fx'), g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), vb = this.dueno(x), lado = cx > this.AN * 20 ? -1 : 1; this.aniVa = this.aniEn(x); g.setAttribute('transform', `translate(${cx} ${cy})`); fx.append(g);
       const E = { easing: 'ease-in' };
       g.innerHTML = '<circle class="late" r="25" fill="none" stroke="#ffc400" stroke-width="5"/>'; await zz(280);
       const capa = h => { const z = document.createElementNS('http://www.w3.org/2000/svg', 'g'); z.innerHTML = h; g.append(z); return z; };
@@ -1462,6 +1737,203 @@ const Sala = (() => {
     },
     sinConsejo() { const a = this.avisando; if (!a) return; this.avisando = null; dedo.quita(); if (Date.now() - a.t > 1100 * ritmo) { const v = mem.lee('vistos') || {}; v[a.k] = 1; mem.pon('vistos', v); } },
   });
+  const sueltaG = n => typeof PAPEL !== 'undefined' && n in PAPEL ? Arte.url(n) : 'gira/' + n + '.webp';
+  const CUADROS = {
+    inicio: [['Hoy no me toques', 'ge_examen'], ['Al soltar', 'ge_rayo'], ['¡Espérate', 'ge_esquina'], ['Tita llega', 'ge_durazno'], ['Bordón no volvió', null]],
+    a1: [['Ya pitó', 'ge_a1']], d1: [['Suena chueco', 'ge_d1']], a2: [['Solovino prende', 'ge_a2']], d2: [['Eso es Bordón', 'ge_d2']], a3: [['Es la noche cien', 'ge_a3']], d3: [['Rocko ya', 'ge_d3']],
+    a4: [['La función', 'ge_a4']], a5: [['Con permiso', 'ge_a5']], d5: [['Lo que le cayó', 'ge_a5'], ['Sí vino', 'ge_d5']], a6: [['Pues esa noche', 'ge_a6']], d6: [['De su cajita', 'ge_d6']],
+    a7: [['Aquí no pasa', 'ge_a7']], d8: [['Once cuadras', 'ge_d8']], a9: [['En un rincón', 'ge_a9']], a10: [['Catorce cuadras', 'ge_a10']], d10: [['Esa noche', 'ge_d10a'], ['A los niños', null], ['Firu se sienta', 'ge_d10b']],
+  };
+  const claveG = E => { if (E === INICIO) return 'inicio'; const L = NIVELES.find(L => L.antes === E || L.luego === E); return L ? (L.antes === E ? 'a' : 'd') + L.n : ''; };
+  const conCuadros = (E, P) => { const C = CUADROS[claveG(E)] || []; let va = null; P.forEach(p => { const c = C.find(([t]) => p.t.startsWith(t)); if (c) va = c[1]; p.cu = va; }); C.forEach(([, n]) => { if (n) new Image().src = sueltaG(n); }); return P; };
+  function cabeG(s, n, P) {
+    const g = s.querySelector('.gglo'), m = document.createElement('div'), alto = q => { const e = s.querySelector(q); return e ? e.offsetHeight : 0; }; m.className = 'gglo'; m.style.cssText = 'position:absolute;visibility:hidden;flex:none;display:flex;width:' + g.clientWidth + 'px';
+    m.innerHTML = P.filter(q => q.cu === n).map(q => q.de ? `<div class="gdi"><b>${GENTE[q.de].n}</b><span>${q.t}</span></div>` : `<div class="gna"><span>${q.t}</span></div>`).join(''); s.append(m);
+    const a = Math.max(0, ...[...m.children].map(e => e.offsetHeight)); m.remove(); if (a) s.style.setProperty('--lcu', Math.max(190, s.clientHeight - alto('.gcab') - alto('.gpie') - a - 46) + 'px');
+  }
+  function ponCuadroG(s, n, P) {
+    if (n && P) cabeG(s, n, P);
+    const q = s.querySelector('.gcua'), ya = q ? q.dataset.q : ''; if ((n || '') === ya) return; if (q) q.remove(); s.classList.remove('concua'); if (!n) return;
+    const d = document.createElement('div'), i = new Image(); d.className = 'gcua'; d.dataset.q = n; i.alt = ''; i.onload = () => { if (d.isConnected) s.classList.add('concua'); }; i.onerror = () => d.remove(); i.src = sueltaG(n); d.append(i); s.insertBefore(d, s.querySelector('.gpie'));
+  }
+  const MAPA = { n: 'gp_mapa', w: 900, h: 1700, x: [19.8, 50.2, 80.2, 80.2, 50.2, 19.8, 16.7, 39.1, 61.8, 84.4], y: [75.5, 72.1, 75.5, 50, 46.6, 50, 24.9, 21.5, 24.9, 21.5] };
+  const mapaG = (a, va, fin) => `<div class="gmapa"><img src="${sueltaG(MAPA.n)}" alt="" onerror="this.closest('.gbar').classList.add('sinmapa')">${NIVELES.map((L, i) => { const ya = L.n <= a.hecho, aqui = L.n === va && !fin; return `<button class="gniv${ya ? ' ya' : aqui ? ' aqui' : ''}${MAPA.x[i] > 60 ? ' izq' : ''}" data-n="${L.n}" style="left:${MAPA.x[i]}%;top:${MAPA.y[i]}%" ${ya || aqui ? '' : 'disabled'} aria-label="Nivel ${L.n}: ${L.t}${ya ? ', ganado' : aqui ? ', te toca' : ', cerrado'}"><i>${L.n}</i>${ya ? `<u>${svg(im('nota', 40))}</u>` : ''}${aqui ? paradoG('tita', 'baila') : ''}<span>${aqui ? L.t : ''}</span></button>`; }).join('')}<h3 class="pronto">Muy pronto: Los Muelles y La Torre del Reloj</h3></div>`;
+  const { GENTE, INICIO, BARRIOS, NIVELES, PREMIOS } = GIRA, nivelG = n => NIVELES[n - 1], ULTIMO = NIVELES.length;
+  const avance = () => Object.assign({ hecho: 0, vio: {}, pierde: {} }, mem.lee('gira')), apuntaG = f => { const a = avance(); f(a); mem.pon('gira', a); return a; }, yaVio = k => apuntaG(a => { a.vio[k] = 1; });
+  const mediaG = () => { const g = mem.lee('gira-partida'); if (!g) return null; if (!nivelG(g.n) || !g.mesa || !g.mesa.s || g.mesa.s.reglas !== Motor.REGLAS) { mem.pon('gira-partida', null); return null; } return g; };
+  const sigueG = () => Math.min(avance().hecho + 1, ULTIMO), rivalesG = L => L.banda || y(L.riv.map(r => GENTE[r].n));
+  const hayG = k => typeof PAPEL !== 'undefined' && (k in PAPEL || SUELTAS.includes(k));
+  const OROG = '#f2b632', ORILLA = 'stroke="#2a1838" stroke-width="1.600" stroke-linejoin="round"', YA_TRAE = {
+    bordon: `<g ${ORILLA}><path d="M14 30V-20" stroke="${OROG}" stroke-width="8" fill="none"/><path d="M-2-40Q16-30 34-40L22-14H10Z" fill="${OROG}"/><ellipse cx="16" cy="-40" rx="19" ry="6" fill="#8a5a00"/><circle cx="-6" cy="22" r="19" fill="${OROG}"/><circle cx="-6" cy="22" r="9" fill="#a46c08"/><circle cx="-11" cy="10" r="4.500" fill="#dfe5ee"/></g>`,
+    mapi: '<g transform="translate(-7 -49)">' + PREMIOS.gorro[1] + '</g>',
+    rocko: `<g ${ORILLA}><path d="M-26-12Q-7 0 13-12L12-3Q-7 8-25-3Z" fill="#f2665f"/><path d="M4-3 14 20 4 23-3 1Z" fill="#f2665f"/></g>`,
+    copal: `<g ${ORILLA}><path d="M-24-6Q-7 6 10-6" fill="none" stroke="${OROG}" stroke-width="5"/><path d="M-7-1-1 6-7 14-13 6Z" fill="#6fd6f3"/></g>`,
+    garra: `<path d="M-30-34H16" stroke="#2a1838" stroke-width="3"/><g ${ORILLA}><rect x="-26" y="-38" width="16" height="11" rx="4" fill="#2a1838"/><rect x="-4" y="-38" width="16" height="11" rx="4" fill="#2a1838"/></g>`,
+    canela: `<g transform="translate(0 8)"><g ${ORILLA}><path d="M-30-46Q-7-60 16-46L14-38Q-7-48-28-38Z" fill="#f2665f"/><path d="M14-44 28-50 25-36Z" fill="#f2665f"/></g><g fill="#fff"><circle cx="-18" cy="-46" r="1.800"/><circle cx="-7" cy="-49" r="1.800"/><circle cx="4" cy="-46" r="1.800"/></g></g>`,
+    greta: `<g ${ORILLA} transform="translate(10 -46)"><g fill="#ff7db8">${[0, 72, 144, 216, 288].map(r => `<circle r="5" cx="0" cy="-7" transform="rotate(${r})"/>`).join('')}</g><circle r="4.500" fill="${OROG}"/></g>`,
+    firu: `<g ${ORILLA}><path d="M-25-42Q-24-58-7-58T11-42Z" fill="#22b286"/><path d="M-26-42H26Q20-36 8-37H-26Z" fill="#0f7a5b"/></g>`,
+  };
+  const cuerpoG = (id, h = 114) => { const g = GENTE[id]; return hayG('gm_' + id) ? im('gm_' + id, h * .947, h, -h * .474, -h * .518) : cuerpo(g.a, g.c, h) + (YA_TRAE[id] || ''); };
+  const paradoG = (id, cl = '') => svg(cuerpoG(id), cl, '-54 -63 108 120'), caraG = id => hayG('gc_' + id) ? svg(im('gc_' + id, 42)) : svg(cuerpoG(id), '', '-37 -66 60 60');
+  const premioG = k => { const d = PREMIOS[k][1]; return GENTE[d] ? paradoG(d) : svg(d); };
+  const picado = (x, yy, n, w, cs) => [...Array(n)].map((_, i) => `<path d="M${x + i * w} ${yy + Math.sin(i * 1.1) * 7}h${w - 8}v${w * .7}l-${(w - 8) / 4} 12-${(w - 8) / 4}-12-${(w - 8) / 4} 12-${(w - 8) / 4}-12Z" fill="${cs[i % cs.length]}"/>`).join('');
+  const DECORA = {
+    lavanderia: `<g stroke="#2a1838" stroke-width="5" stroke-linejoin="round"><path d="M900 992V880Q900 840 940 840H985V888H950V992Z" fill="#c9d0dc"/><path d="M898 930H952M898 960H952" stroke-width="4"/></g><g fill="#fff" opacity=".35"><circle cx="1015" cy="850" r="20"/><circle cx="1046" cy="826" r="28"/><circle cx="1086" cy="792" r="36"/></g>`,
+    teatro: `<path d="M600 1180 780 190H820L1000 1180Z" fill="#ffe48a" opacity=".16"/><g stroke="#5e0c18" stroke-width="5">${[0, 1].map(k => `<g ${k ? 'transform="translate(1600 0) scale(-1 1)"' : ''}><path d="M0 0H640Q640 420 560 620 600 820 590 1010H0Z" fill="#b3263a"/>${[420, 480, 540, 592].map(x => `<path d="M${x} 0Q${x + 8} 420 ${x - 50} 620 ${x - 20} 820 ${x - 26} 1005" fill="none" opacity=".6"/>`).join('')}<path d="M0 600H575L552 650H0Z" fill="${OROG}"/></g>`).join('')}<path d="M0 0H1600V150${[...Array(16)].map((_, i) => `Q${1550 - i * 100} 230 ${1500 - i * 100} 150`).join('')}Z" fill="#d23a4c"/></g>`,
+    mercado: `<g stroke="#2a1838" stroke-width="4">${[...Array(12)].map((_, i) => `<path d="M${390 + i * 70} 720H${460 + i * 70}V850Q${425 + i * 70} 890 ${390 + i * 70} 850Z" fill="${i % 2 ? '#fdf0d8' : '#22b286'}"/>`).join('')}</g><path d="M380 712H1240V728H380Z" fill="#8a5a34"/><g stroke="#5a3616" stroke-width="5">${[[560, '#f2665f'], [700, OROG], [960, '#7bbf4a']].map(([x, c]) => `${[0, 1, 2, 3].map(i => `<circle cx="${x + 20 + i * 28}" cy="922" r="17" fill="${c}"/>`).join('')}<path d="M${x} 925H${x + 124}L${x + 114} 1000H${x + 10}Z" fill="#c8935a"/>`).join('')}</g>${picado(400, 300, 12, 74, ['#ff7db8', '#6fd6f3', OROG, '#22b286', '#a884ee'])}`,
+  };
+  const fondoG = (b, cl = '', caja = '0 0 1600 1180') => `<svg class="${cl}" viewBox="${caja}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${hayG('gf_' + b) ? im('gf_' + b, 1600, 1180, 0, 0) : im('fondo', 1600, 1180, 0, 0) + (DECORA[b] || '')}</svg>`;
+  const suena = {
+    barco(cerca) { const c = Son.despierta(); if (!c) return; try { const t = c.currentTime + .05, g = c.createGain(), q = c.createBiquadFilter(), v = cerca ? .3 : .15, d = cerca ? 2.6 : 2.1; q.type = 'lowpass'; q.frequency.value = cerca ? 620 : 380; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .25); g.gain.setValueAtTime(v, t + d - .6); g.gain.exponentialRampToValueAtTime(.0001, t + d); q.connect(g).connect(c.destination);
+      for (const f of [87, 89.500, 131, 176]) { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f * .94, t); o.frequency.linearRampToValueAtTime(f, t + .3); o.frequency.linearRampToValueAtTime(f * .955, t + d); o.connect(q); o.start(t); o.stop(t + d); } } catch (e) {} },
+    cerca() { suena.barco(true); },
+    rayo() { const c = Son.despierta(); if (!c) return; try { const t = c.currentTime, n = c.sampleRate * 1.6, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), s = c.createBufferSource(), q = c.createBiquadFilter(), g = c.createGain(); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; s.buffer = b; q.type = 'lowpass'; q.frequency.setValueAtTime(5000, t); q.frequency.exponentialRampToValueAtTime(140, t + 1.3); g.gain.value = .5; s.connect(q).connect(g).connect(c.destination); s.start(t); } catch (e) {} },
+    bocina() { const c = Son.despierta(); if (!c) return; try { const t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'square'; o.frequency.value = 120; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .1); g.gain.setValueAtTime(.05, t + 1); g.gain.exponentialRampToValueAtTime(.0001, t + 1.3); o.connect(g).connect(c.destination); o.start(t); o.stop(t + 1.4); } catch (e) {} },
+  };
+  const SE_OYE = { barco: 'Tuuuuuuu', cerca: 'TUUUUUUU', rayo: '¡Crac!', bocina: 'Mmmmmm' };
+  const pasosG = esc_ => { let con = esc_.con.slice(), cielo = esc_.cielo || 'noche', fx = ''; const out = []; for (const r of esc_.t) { const q = r.slice(2); if (r[0] === '!') fx = q; else if (r[0] === '+') con = con.concat(q); else if (r[0] === '-') con = con.filter(c => c !== q); else if (r[0] === '=') cielo = q; else { const m = /^(\w+): ([^]*)$/.exec(r); out.push({ de: r[0] === '*' ? '' : m[1], t: r[0] === '*' ? q : m[2], con, cielo, fx }); fx = ''; } } return out; };
+  function escena(E, b, titulo, luego) {
+    if (par) par.cierra(); par = null; dedo.quita(); enc.innerHTML = ''; const P = conCuadros(E, pasosG(E)); let i = -1, antes = '', cron = 0;
+    app.innerHTML = `<section class="gesc"><div class="gfon">${fondoG(b)}</div><div class="gcie"></div><div class="gcab"><h2>${titulo}</h2><button class="b hueco" id="salta">Saltar</button></div><div class="gglo" role="log" aria-live="polite"></div><div class="ggen"></div><div class="gpie"><button class="red" id="atras" aria-label="Regresar">‹</button><span>Toca para seguir</span><b></b></div><div class="goye" aria-hidden="true"></div></section>`;
+    const s = $('.gesc'), sale = () => { clearTimeout(cron); document.removeEventListener('keydown', tecla); luego(); };
+    const x = (con, q) => { const k = con.length; return k === 1 ? 50 : 50 + (con.indexOf(q) - (k - 1) / 2) * Math.min(30, 72 / (k - 1)); };
+    const pon = (j, suenaYa) => {
+      i = j; const p = P[i], de = Math.max(0, i - 2); s.dataset.cielo = p.cielo; $('#atras').disabled = !i; $('.gpie b').textContent = `${i + 1} de ${P.length}`; $('.gpie span').textContent = i === P.length - 1 ? 'Toca para continuar' : 'Toca para seguir';
+      $('.gglo').innerHTML = P.slice(de, i + 1).map((q, k) => { const ya = de + k < i, xx = q.de ? x(q.con, q.de) : 50; return q.de ? `<div class="gdi${ya ? ' ya' : ''}" style="--x:${xx}%;--c:${COLORES[GENTE[q.de].c].o}"><b>${GENTE[q.de].n}</b><span>${q.t}</span></div>` : `<div class="gna${ya ? ' ya' : ''}"><span>${q.t}</span></div>`; }).join('');
+      ponCuadroG(s, p.cu, P); const k = p.con.join(); if (k !== antes) { antes = k; $('.ggen').dataset.n = p.con.length; $('.ggen').innerHTML = p.con.map(q => `<div class="gp" data-q="${q}" style="left:${x(p.con, q)}%;--t:${GENTE[q].t || 1}">${paradoG(q)}</div>`).join(''); }
+      $$('.gp').forEach(e => e.className = 'gp' + (p.de ? e.dataset.q === p.de ? ' di' : ' ca' : ''));
+      const o = $('.goye'); o.className = 'goye'; s.classList.remove('rayo'); clearTimeout(cron); if (p.fx && suenaYa) { suena[p.fx](); o.textContent = SE_OYE[p.fx]; void o.offsetWidth; o.className = 'goye ' + p.fx; if (p.fx === 'rayo') s.classList.add('rayo'); cron = setTimeout(() => { o.className = 'goye'; }, 2200); }
+    };
+    const sigue = () => { if (i < P.length - 1) { Son.toca(); pon(i + 1, true); } else { Son.toca(); sale(); } };
+    const tecla = e => { if (!s.isConnected) return document.removeEventListener('keydown', tecla); if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); sigue(); } else if (e.key === 'ArrowLeft' && i) pon(i - 1); };
+    s.onclick = e => { if (e.target.closest('#salta')) { Son.toca(); return sale(); } if (e.target.closest('#atras')) { if (i) { Son.toca(); pon(i - 1); } return; } sigue(); };
+    document.addEventListener('keydown', tecla); window.scrollTo(0, 0); pon(0, true);
+  }
+  function nivel(n, otraVez) {
+    const L = nivelG(n), a = avance(), B = BARRIOS[L.b], k = 'a' + n;
+    if (n === 1 && (!a.vio.inicio || otraVez)) { const sigue = () => { yaVio('inicio'); barrio(); }; return escena(INICIO, 'lavanderia', 'Cómo empezó', sigue); } barrio();
+    function barrio() { if (NIVELES.find(x => x.b === L.b).n === n && (!avance().vio['b' + L.b] || otraVez)) return escena({ con: L.b ? ['tita', 'lola', 'solovino', 'nube'] : ['lola', 'solovino', 'nube', 'tita'], t: B.t.map(t => '* ' + t) }, B.id, B.n, () => { yaVio('b' + L.b); antes(); }); antes(); }
+    function antes() { if (!avance().vio[k] || otraVez) return escena(L.antes, B.id, L.t, () => { yaVio(k); ficha(n); }); ficha(n); }
+  }
+  function azMini(L) {
+    const A = L.az, W = A.W, D = A.dibujos || [...Array(48).keys()], e = L.ej, [x0, y0, w, h] = L.ej.ve || [0, 0, W, A.H], en = (c, d) => `<g transform="translate(${c % W * 40 + 20} ${Math.floor(c / W) * 40 + 20})">${d}</g>`, pos = c => [c % W * 40 + 20, Math.floor(c / W) * 40 + 20], ll = e.l || [], huella = (A.hechas || []).flatMap(([t, v]) => v.map(c => [1, t ? 1 : 0, c, 1]));
+    const q = c => Math.hypot(c % W - W / 2, Math.floor(c / W) - A.H / 2);
+    return `<svg style="--r:${w / h}" viewBox="${x0 * 40} ${y0 * 40} ${w * 40} ${h * 40}" aria-hidden="true">${[...Array(W * A.H).keys()].map(c => en(c, A.bocinas.includes(c) ? Arte.bocina() : losa(c * 3 + Math.floor(c / W)) + `<g transform="scale(.9)">${cosa(D[(c * 7 + Math.floor(c / W) * 3) % D.length])}</g>`)).join('')}<rect x="0" y="0" width="${W * 40}" height="${A.H * 40}" fill="#2a1838" opacity=".34"/>${ll.filter(c => A.bocinas.includes(c)).map(c => en(c, Arte.bocina())).join('')}${A.bocinas.length === 1 ? en(A.bocinas[0], Arte.bocina()) : ''}${huella.concat(e.m).map(([a, c, i, o]) => en(i, musico(a, c, o || ll.includes(i)))).join('')}${ll.length ? focos(ll.map(pos)) : ''}${e.co !== undefined ? en(e.co, '<rect x="-18" y="-18" width="36" height="36" rx="5" fill="#ffd0e4"/>' + cosa(COMODIN)) : ''}${[e.x, e.tiro].filter(c => c !== undefined).map(c => en(c, '<rect class="late" x="-20" y="-20" width="40" height="40" rx="6" fill="none" stroke="#ffc400" stroke-width="5"/>')).join('')}${e.tiro !== undefined ? en(e.tiro, `<g transform="translate(0 -30)">${im('p2', 26)}</g>`) : ''}</svg>`;
+  }
+  const metaG = L => L.az.meta === 1 ? `Gana con una serenata de ${L.az.L}.` : `Gana con ${L.az.meta} serenatas de ${L.az.L}.`;
+  function ficha(n) {
+    if (par) par.cierra(); par = null; dedo.quita(); enc.innerHTML = ''; const L = nivelG(n), B = BARRIOS[L.b], yo = ['tita'].concat(L.par || []), riv = L.riv.map(r => caraG(r)).join('');
+    app.innerHTML = `<section class="gfic" data-b="${B.id}"><div class="cab"><button class="red" id="atras" aria-label="Regresar al mapa">‹</button><h2><small>Nivel ${n}</small>${L.t}</h2><button class="red" id="leer" aria-label="Leer otra vez la escena">“</button></div>
+      <div class="gazo">${azMini(L)}</div>
+      <div class="gtru"><h3>${L.truco}</h3><p>${L.di}</p></div>
+      <div class="gver"><div><span>${yo.map(caraG).join('')}</span><b>${L.par ? 'Tú y Solovino' : 'Tú'}</b></div>${riv ? `<i>contra</i><div><span>${L.banda ? caraG('mapi') + caraG('rocko') : riv}</span><b>${rivalesG(L)}</b></div>` : '<i>a solas, sin rivales</i>'}</div>
+      <p class="gmet">${metaG(L)}</p><button class="b sol" id="va">¡A tocar!</button></section>`;
+    $('#atras').onclick = () => { Son.toca(); gira(); }; $('#leer').onclick = () => { Son.toca(); nivel(n, true); }; $('#va').onclick = () => { Son.despierta(); juegaG(n); }; window.scrollTo(0, 0);
+  }
+  function juegaG(n) { if (par) par.cierra(); enc.innerHTML = ''; window.scrollTo(0, 0); par = new Gira({ n, ayuda: n >= 4 && (avance().pierde[n] || 0) >= 2 }); }
+  function retoma() { const g = mediaG(); if (!g) return gira(); try { enc.innerHTML = ''; window.scrollTo(0, 0); par = new Gira({ n: g.n, ayuda: g.ayuda, g }); } catch (e) { mem.pon('gira-partida', null); gira(); } }
+  function despues(n) { const L = nivelG(n), k = 'd' + n; if (avance().vio[k]) return premio(n); escena(L.luego, BARRIOS[L.b].id, L.t, () => { yaVio(k); premio(n, true); }); }
+  const enLinea = () => typeof publicas === 'function';
+  function premio(n, nuevo) {
+    dedo.quita(); enc.innerHTML = ''; const L = nivelG(n), p = PREMIOS[L.premio], fin = n === ULTIMO, otro = BARRIOS[L.b + 1], cambia = !fin && nivelG(n + 1).b !== L.b;
+    app.innerHTML = `<section class="gpre" data-b="${BARRIOS[L.b].id}"><div class="gfon">${fondoG(BARRIOS[L.b].id)}</div><h2><small>Nivel ${n}</small>¡La azotea es suya!</h2><div class="gque"><div class="gluz"></div>${premioG(L.premio)}</div>
+      <div class="gtru"><h3>${p[0]}</h3><p>${fin ? 'Terminaste los tres primeros barrios. La gira sigue en Los Muelles, muy pronto.' : cambia ? `Siguiente parada: ${nivelG(n + 1).b === 1 ? 'El Teatro' : 'El Mercado'}.` : nuevo ? 'Queda guardado en «Lo que has ganado».' : 'Ya lo tenías guardado en «Lo que has ganado».'}</p></div>
+      ${fin ? '' : `<button class="b sol" id="sig">Siguiente: ${nivelG(n + 1).t}</button>`}${L.linea && enLinea() ? `<button class="b${fin ? ' sol' : ''}" id="lin">Probarlo con gente en línea</button>` : ''}<button class="b hueco" id="map">Ver el mapa</button></section>`;
+    if (nuevo) Son.suerte(); if ($('#sig')) $('#sig').onclick = () => { Son.toca(); nivel(n + 1); }; if ($('#lin')) $('#lin').onclick = () => { Son.toca(); publicas(); }; $('#map').onclick = () => { Son.toca(); gira(); }; window.scrollTo(0, 0);
+  }
+  function gira() {
+    if (par) par.cierra(); par = null; dedo.quita(); enc.innerHTML = ''; if (typeof cierraPlaza === 'function') cierraPlaza();
+    const a = avance(), g0 = mediaG(), va = sigueG(), m = g0 && g0.n > a.hecho ? g0 : null, fin = a.hecho >= ULTIMO, falta = a.hecho && !a.vio['d' + a.hecho];
+    const X = [31, 67, 34, 69];
+    app.innerHTML = `<section class="gmap"><div class="cab"><button class="red" id="atras" aria-label="Regresar">‹</button><h2>La gira de azoteas</h2>${btnInfo('gira')}</div><div class="gbar">${window.SIN_MAPA ? '' : mapaG(a, va, fin)}${!window.SIN_MAPA ? '' : BARRIOS.map((B, b) => {
+      if (B.pronto) return `<div class="gblo pronto" data-b="${B.id}">${fondoG(B.id, 'gf', '480 560 640 360')}<h3>${B.n}<small>Muy pronto</small></h3></div>`;
+      const ns = NIVELES.filter(L => L.b === b), abierto = va >= ns[0].n || fin, alto = ns.length * 104 + 84;
+      return `<div class="gblo${abierto ? '' : ' cerrado'}" data-b="${B.id}" style="height:${alto}px">${fondoG(B.id, 'gf', '480 200 640 980')}<h3>${B.n}</h3><svg class="gcam" viewBox="0 0 100 ${alto}" preserveAspectRatio="none" aria-hidden="true"><path d="M${ns.map((L, i) => `${X[i]} ${alto - 62 - i * 104}`).join('L')}" vector-effect="non-scaling-stroke"/></svg>
+        ${ns.map((L, i) => { const ya = L.n <= a.hecho, aqui = L.n === va && !fin; return `<button class="gniv${ya ? ' ya' : aqui ? ' aqui' : ''}${X[i] < 50 ? ' izq' : ''}" data-n="${L.n}" style="left:${X[i]}%;bottom:${62 + i * 104}px" ${ya || aqui ? '' : 'disabled'} aria-label="Nivel ${L.n}: ${L.t}${ya ? ', ganado' : aqui ? ', te toca' : ', cerrado'}"><i>${L.n}</i>${ya ? `<u>${svg(im('nota', 40))}</u>` : ''}${aqui ? paradoG('tita', 'baila') : ''}<span>${ya || aqui ? L.t : ''}</span></button>`; }).join('')}</div>`; }).reverse().join('')}</div>
+      <div class="gabj">${m ? `<button class="b sol" id="sigue">Seguir el nivel ${m.n}</button>` : fin && !falta ? '<button class="b sol" id="sigue">Ver lo que ganaste</button>' : `<button class="b sol" id="sigue">${falta ? `Lo que pasó en «${nivelG(a.hecho).t}»` : `${a.hecho || a.vio.inicio ? 'Seguir' : 'Empezar'}: ${nivelG(va).t}`}</button>`}<div><button class="b hueco" id="banda">La banda</button><button class="b hueco" id="gana">Lo que has ganado</button></div></div></section>`;
+    const suelta = f => { Son.toca(); const g = mediaG(); if (!g) return f(); const h = hoja(`<h2>Tienes el nivel ${g.n} a medias</h2><p>Si juegas otra cosa de la gira, se pierde lo que llevabas ahí.</p>`, '<button class="b" id="si">Seguir el que tenía</button><button class="b cla" id="no">Dejarlo</button>'); $('#si', h.d).onclick = () => { h.quita(); retoma(); }; $('#no', h.d).onclick = () => { h.quita(); mem.pon('gira-partida', null); f(); }; };
+    $('#atras').onclick = () => { Son.toca(); casa(); }; $('#banda').onclick = () => { Son.toca(); laBanda(); }; $('#gana').onclick = () => { Son.toca(); ganado(); };
+    $('#sigue').onclick = () => { Son.despierta(); Son.toca(); if (m) return retoma(); if (falta) return despues(a.hecho); if (fin) return ganado(); suelta(() => nivel(va)); };
+    $$('.gniv').forEach(e => e.onclick = () => { const n = +e.dataset.n; if (g0 && g0.n === n) { Son.toca(); return retoma(); } suelta(() => n > avance().hecho ? nivel(n) : ficha(n)); });
+    const aqui = $('.gniv.aqui') || $(`.gniv[data-n="${a.hecho || 1}"]`), c = $('.gbar'); window.scrollTo(0, 0); if (aqui && c) { const r = aqui.getBoundingClientRect(), R = c.getBoundingClientRect(); c.scrollTop += r.top - R.top - R.height * .55; }
+  }
+  const laBanda = () => hoja(`<h2>La banda</h2><div class="gban">${['tita', 'lola', 'solovino', 'nube', 'bordon'].map(q => `<div>${paradoG(q)}<p><b>${GENTE[q].n}</b><i>${GENTE[q].de}</i>${GENTE[q].es}</p></div>`).join('')}</div>`);
+  const ganado = () => { const h = avance().hecho; hoja(`<h2>Lo que has ganado</h2><div class="ggan">${NIVELES.map(L => `<div class="${L.n <= h ? '' : 'no'}">${L.n <= h ? premioG(L.premio) : '<em>?</em>'}<span>${L.n <= h ? PREMIOS[L.premio][0] : 'Nivel ' + L.n}</span></div>`).join('')}</div>`); };
+  AYUDA.gira = () => { const L = par instanceof Gira ? par.lv : nivelG(sigueG()), en = par instanceof Gira; return en ? `<h2>${L.truco}</h2><p>${L.di}</p><p><b>${metaG(L)}</b> ${L.riv.length ? `Juegas contra ${rivalesG(L)}${L.par ? ' y Solovino va contigo' : ''}.` : ''}</p>${COMO('todos').replace(/Junta 3 en línea, tres veces, y ganas/, metaG(L).replace('.', ''))}${L.par ? mas('Las señas', `<p>Una por ronda, para Solovino. Sí te hace caso.</p><ul>${[1, 2, 3].map(i => `<li><b>${SONES[i]}:</b> ${SENAS[i]}</li>`).join('')}</ul>`) : ''}`
+    : `<h2>La gira de azoteas</h2><ul><li><b>La historia:</b> la banda de Tita busca a Bordón, el perro de la tuba. Cada azotea se gana tocando.</li><li><b>Los niveles:</b> cada uno trae su azotea, sus rivales y un truco nuevo. Si pierdes, lo juegas otra vez sin leer la escena de nuevo.</li><li><b>Tu avance:</b> se guarda solo en este teléfono.</li></ul>${COMO('todos')}`; };
+  class Gira extends Partida {
+    monta(o) {
+      const n = this.nv = o.n, L = this.lv = nivelG(n); this.ayuda = !!o.ayuda; this.humanos = [0]; this.prepara({}); const A = L.az;
+      if (o.g) { this.mesa = Mesa.revive(o.g.mesa, { avisa: m => this.recibe(m), rapido: ritmo }); this.visto = this.mesa.seq; this.desde = {}; this.sigue = true; return; }
+      const par_ = !!L.par, K = A.sillas, quien = par_ ? ['tita', L.riv[0], L.par, L.riv[1]] : ['tita', ...L.riv], az = { ...A, regalo: (A.regalo || []).concat(this.ayuda ? [COMODIN] : []) };
+      this.nace({ modo: par_ ? 'parejas' : 'todos', nivel: L.r, reloj: 0, local: true, abre: 0, azotea: az, anis: quien.map(q => GENTE[q].a), cols: par_ ? [0, GENTE[L.riv[0]].c] : quien.map(q => GENTE[q].c), quien,
+        asientos: Array.from({ length: K }, (_, p) => p ? { nombre: GENTE[quien[p]].n, bot: true } : { nombre: 'Tú' }) }, m => this.recibe(m));
+    }
+    guarda() { mem.pon('gira-partida', this.mesa.s.fin ? null : { n: this.nv, ayuda: this.ayuda, mesa: this.mesa.guarda() }); }
+    get CHICA() { return 44; }
+    aniEn(i) {
+      const own = this.v.own[i], h = this.cfg.azotea.hechas; if (h && h.some(([, w]) => w.includes(i))) return 1; const p = this.dueno(i); if (own !== this.eq(this.ve) || p !== this.ve) return this.ani(p);
+      return this.mio(i);
+    }
+    mio(i) { const t = this.lv.par ? [2, 0, 3] : [2, 0, 1, 3]; return t[(i % this.AN + 2 * Math.floor(i / this.AN)) % t.length]; } previa(i) { return musico(this.mio(i), this.col(this.ve)); }
+    quienG(p) { return p === this.ve ? 'tita' : this.cfg.quien[p]; }
+    ficha(p, seg) { const q = this.quienG(p); return hayG('gc_' + q) ? im((seg ? 'o' : 's') + this.col(p), 48) + im('gc_' + q, 38) : super.ficha(p, seg); }
+    cara(p) { const q = this.quienG(p); return hayG('gc_' + q) ? im('gc_' + q, 42) : super.cara(p); }
+    animalDe(q, este) { return this.soy(q) ? este ? 'este tuyo' : 'uno de los tuyos' : super.animalDe(q, este); }
+    pantalla() {
+      for (let a = 0; a < 4; a++) Arte.alista(a, 0); super.pantalla(); const s = $('.jue'); s.classList.add('gira', 'n' + this.NS); s.dataset.b = BARRIOS[this.lv.b].id; s.style.setProperty('--W', this.AN); s.style.setProperty('--H', this.AL); s.style.setProperty('--ns', this.NS);
+      if (this.NS === 1) $('.asi').insertAdjacentHTML('beforeend', `<h2>Junta ${this.v.L} en línea</h2>`);
+    }
+    abajo() {
+      if (this.muerta) return; super.abajo(); const c = $('#bajo .mano'), b = $('#bajo .acc [data-info]'); if (b) b.dataset.info = 'gira'; if (c) c.style.setProperty('--nm', Math.max(3, c.children.length));
+      if (this.forzada()) { const ok = this.cual(); $$('[data-m]').forEach((e, i) => { e.disabled = i !== ok; e.classList.toggle('luego', i !== ok); }); }
+      if (this.guiando) this.apunta();
+    }
+    forzada() { return !!this.lv.guia && this.q.v.turno === 0 && !this.q.v.fin && !this.ocupada && this.mia(); }
+    cual() { const g = this.lv.guia, m = this.q.v.mano; return m.indexOf(g.tapa !== undefined ? this.q.v.cara[g.tapa] : PODER); }
+    carta(i) { if (this.forzada() && (i !== this.cual() || this.sel)) return; super.carta(i); }
+    toca(x, yy) {
+      if (!this.forzada()) return super.toca(x, yy); if (!this.sel) return; super.toca(x, yy); const g = this.lv.guia; if (this.muerta || g.tapa === undefined || !this.sel || this.prop < 0 || this.prop === g.tapa) return; this.prop = -1; this.azotea(); this.abajo();
+    }
+    celda(x) { const r = $('#az').getBoundingClientRect(), k = r.width / this.AN; return { left: r.left + x % this.AN * k, top: r.top + Math.floor(x / this.AN) * k, width: k, height: k }; }
+    mejor() {
+      const v = this.q.v, g = Motor.lin(v); let r = { n: -1 }; v.mano.forEach((c, i) => { if (this.sel && this.sel.i !== i || c >= DIBUJOS) return; for (const x of Motor.libres(v, c)) for (const k of g.por[x]) { const w = g.lineas[k]; if (w.some(j => v.own[j] > 0 && v.own[j] !== LIBRE)) continue; const n = w.filter(j => v.own[j] === 0 || v.own[j] === LIBRE).length, puedo = w.filter(j => j !== x && v.own[j] < 0 && v.mano.some((d, e) => e !== i && Motor.libres(v, d).includes(j))).length, t = n * 10 + puedo; if (t > r.n) r = { n: t, i, x, ya: n }; } }); return r;
+    }
+    apunta() {
+      if (this.muerta || this.ocupada || !this.mia() || this.cerca || $('.velo') || enc.children.length) return dedo.quita(); const g = this.forzada() && this.lv.guia;
+      const di = g ? g.di : ['Toca esta carta', 'Toca uno de sus dos lugares', 'Tócalo otra vez para ponerlo'], m = g ? { i: this.cual(), x: g.tapa ?? g.quita } : this.mejor(); if (m.i === undefined) return dedo.quita();
+      if (!this.sel) { const c = $(`[data-m="${m.i}"]`); return c ? dedo.pon(!g && m.ya === this.v.L - 1 ? 'Con esta cierras la línea' : di[0], c.getBoundingClientRect()) : dedo.quita(); }
+      if (this.prop >= 0) return dedo.pon(di[2], this.celda(this.prop)); dedo.pon(!g && m.ya ? m.ya === this.v.L - 1 ? 'Aquí cierras la línea' : 'Ponlo junto al tuyo' : di[1], this.celda(m.x));
+    }
+    consejo() {
+      this.sinConsejo(); if (!this.mia() || enc.children.length) return; if (this.forzada()) { this.guiando = true; return this.apunta(); }
+      if (this.nv === 1) { const ya = avance().hecho; this.lento = setTimeout(() => { if (this.mia() && !this.sel) { this.guiando = true; this.apunta(); } }, (ya ? 15000 : 4500) * ritmo); return; }
+      const v = this.q.v, vistos = mem.lee('vistos') || {}, T = Object.fromEntries(AVISOS.map(a => [a[0], a]));
+      const mias = [['comodin', T.comodin[1], T.comodin[2]], ['poder', T.poder[1], T.poder[2]], ['tachada', T.tachada[1], T.tachada[2]], ['esquina', () => { const e = this.esquina(); return e >= 0 && { getBoundingClientRect: () => this.celda(e) }; }, 'La bocina ya cuenta como tuya'], ['sena', () => v.turno > 3 && $('#sen'), 'Hazle una seña a Solovino']];
+      for (const [k, donde, t] of mias) { if (vistos[k]) continue; const e = donde(v, this); if (!e) continue; dedo.pon(t, e.getBoundingClientRect()); this.avisando = { k, t: Date.now() }; return; }
+    }
+    esquina() { const v = this.q.v; for (const w of Motor.lin(v).lineas) { const e = w.find(i => v.own[i] === LIBRE); if (e !== undefined && w.filter(i => v.own[i] === 0).length === v.L - 2 && w.filter(i => v.own[i] === -1).length === 1) return e; } return -1; }
+    sinConsejo() { clearTimeout(this.lento); if (this.avisando) return super.sinConsejo(); if (!this.guiando) dedo.quita(); }
+    manda(a) { this.guiando = false; dedo.quita(); super.manda(a); }
+    letrero() { if (this.forzada()) return; if (this.ayuda && !this.sigue && this.q.v.turno === 0) { this.aviso('Nube te pasó un comodín', 'Nadie pregunta de dónde lo sacó', '#ffd0e4'); const k = this.nav; this.toque = k; setTimeout(() => this.quitaLetrero(k), 2200 * ritmo); return; } if (this.NS > 1 || this.q.v.turno === 0) super.letrero(); }
+    cierra() { clearTimeout(this.lento); dedo.quita(); super.cierra(); }
+    menu() {
+      const h = hoja(`<h2>Nivel ${this.nv}: ${this.lv.t}</h2><p>${metaG(this.lv)} Si sales, la partida se queda guardada.</p>`, `<button class="b" id="son">Sonido: ${Son.mudo ? 'apagado' : 'prendido'}</button><button class="b" id="otra">Empezar de nuevo</button><button class="b" id="map">Ir al mapa</button><button class="b cla" data-x>Seguir jugando</button>`);
+      $('#son', h.d).onclick = e => { e.target.textContent = `Sonido: ${Son.cambia() ? 'apagado' : 'prendido'}`; }; $('#otra', h.d).onclick = () => { h.quita(); mem.pon('gira-partida', null); juegaG(this.nv); }; $('#map', h.d).onclick = () => { h.quita(); this.guarda(); gira(); };
+    }
+    final() {
+      if (this.muerta) return; const f = this.q.v.fin, n = this.nv, gano = f.gana === 0; dedo.quita(); if (!this.contada) { this.contada = true; mem.pon('guia', 1); apuntaG(a => { if (gano) { a.hecho = Math.max(a.hecho, n); a.pierde[n] = 0; } else a.pierde[n] = (a.pierde[n] || 0) + 1; }); }
+      if (gano) { this.cierra(); par = null; return despues(n); }
+      Son.pierde(); const A = avance(), L = this.lv, g = f.gana, q = g < 0 ? [] : L.par ? L.riv : [this.cfg.quien[g]], va = n >= 4 && A.pierde[n] >= 2, d = document.createElement('div'); d.className = 'tapa fin gpie2';
+      d.innerHTML = `<div class="cu">${q.length ? `<svg viewBox="${q.length > 1 ? '-110 -66 220 126' : '-64 -66 128 126'}" aria-hidden="true">${q.map((r, i) => `<g transform="translate(${q.length > 1 ? i * 104 - 52 : 0} 0)"><g class="baila">${cuerpoG(r)}</g></g>`).join('')}</svg>` : svg('<circle r="17" fill="#ffb054"/>')}</div><h2>${q.length ? `Esta noche ganó ${y(q.map(r => GENTE[r].n)).replace(/^(.* [ye] .*)$/, 'la pareja de $1')}` : 'Se hizo de día y nadie ganó'}</h2>
+        <p>${va ? 'Nube te consiguió un comodín para la siguiente.' : L.pierde || L.di}</p><button class="b sol" id="otra">Otra vez</button><div class="bot2"><button class="b hueco" id="map">Ver el mapa</button><button class="b hueco" id="ver">Ver la azotea</button></div>`;
+      enc.append(d); $('#otra', d).onclick = () => { Son.toca(); juegaG(n); }; $('#map', d).onclick = () => { Son.toca(); gira(); }; $('#ver', d).onclick = () => { Son.toca(); d.remove(); this.pinta(); };
+    }
+  }
+  const botonG = () => { const a = avance(), n = sigueG(), fin = a.hecho >= ULTIMO; return `<button class="b dosl ggir" id="gira"><span>La gira de azoteas<small>${fin ? 'Tus diez azoteas' : a.hecho || a.vio.inicio ? `Nivel ${n}: ${nivelG(n).t}` : 'La historia, desde el principio'}</small></span>${svg(cuerpoG('tita'), '', '-40 -62 92 96')}</button>`; };
+  const ponBoton = () => { const t = $('.ini .abajo h2'); if (!t || $('#gira')) return; (t.closest('.conatras') || t).insertAdjacentHTML('afterend', botonG()); $('.ini').classList.add('congira'); $('#gira').onclick = () => { Son.despierta(); Son.toca(); gira(); }; };
+  if (typeof portada === 'function') { const antes = portada; portada = function () { antes(); ponBoton(); }; } else { const antes = inicio; inicio = function () { antes(); ponBoton(); }; }
+  { const antes = Guia.prototype.final; Guia.prototype.final = function () { antes.call(this); const j = $('.guiafin #jugar'); if (!j || avance().hecho) return; j.classList.remove('sol'); j.insertAdjacentHTML('beforebegin', '<button class="b sol" id="agira">Empezar la gira</button>'); $('#agira').onclick = () => { Son.toca(); this.cierra(); par = null; enc.innerHTML = ''; nivel(sigueG()); }; }; }
   let casa = () => inicio();
   window.__azotea = { guia, get par() { return par; }, prep, inicio, mesa, set ritmo(r) { ritmo = r; } };
   const GESTOS = [{ n: 'Risa', t: '¡Ja, ja, ja!', k: 'j' }, { n: 'Aplauso', t: '¡Bravo!', k: 'q' }, { n: 'Sorpresa', t: '¡¿Qué?!', k: 'u' }, { n: 'Enojo', t: '¡Grrr!', k: 'e' }, { n: 'Llanto', t: '¡Buaaa!', k: 't' }, { n: 'Ya casi te gano', t: '¡Ya casi te gano!', k: 'k' }];
@@ -1474,7 +1946,8 @@ const Sala = (() => {
     '<g fill="#6fd6f3" stroke="#0c5a75" stroke-width="1"><path d="M-10 1H-5.500L-6 15Q-9 18-12 15Z"/><path d="M10 1H5.500L6 15Q9 18 12 15Z"/></g>' + gotaG(-16, 12, 20) + gotaG(16, 12, -20),
     '<g transform="translate(12 10)" stroke="#2a1838" stroke-width="1.300" stroke-linejoin="round"><path d="M-6-3H-10Q-10 4-4 4M6-3H10Q10 4 4 4" fill="none" stroke="#a86a00" stroke-width="2.200"/><path d="M-6-7H6Q7 3 0 5-7 3-6-7Z" fill="#ffc400"/><path d="M-1.500 5H1.500V8H4.500V10.500H-4.500V8H-1.500Z" fill="#ffc400"/><path d="M0-5 1-2.500 3.500-2.300 1.500-.7 2.200 1.800 0 .3-2.200 1.800-1.500-.7-3.500-2.300-1-2.500Z" fill="#fff3da" stroke="none"/></g>',
   ];
-  const caraGesto = (a, c, g) => { const k = GESTOS[g].k + a; return k in PAPEL || typeof SUELTAS !== 'undefined' && SUELTAS.includes(k) ? im(Arte.de(GESTOS[g].k, a, c), 42) : cara(a, c) + ADORNOS[g]; };
+  const hayGesto = k => k in PAPEL || typeof SUELTAS !== 'undefined' && SUELTAS.includes(k), caraGesto = (a, c, g) => hayGesto(GESTOS[g].k + a) ? im(Arte.de(GESTOS[g].k, a, c), 46) : cara(a, c) + ADORNOS[g];
+  const listoG = {}; const alistaGestos = L => [0, 1, 2, 3].forEach(p => { const a = L.anis[p], c = L.cols[L.modo === 'parejas' ? p & 1 : p], k = a + '@' + c; if (listoG[k]) return; listoG[k] = 1; GESTOS.forEach(g => { if (!hayGesto(g.k + a)) return; (listoG[g.k + a] = new Image()).src = Arte.url(g.k + a); Arte.alista(a, c, g.k); }); });
   const PAUSA = 3000; let gestoLibre = 0, botTras = 0; const callados = new Set();
   const lugarMio = () => sala && sala.lobby ? sala.lobby.asientos.indexOf(sala.yo.id) : -1;
   function saleGesto(p, g) {
@@ -1487,7 +1960,7 @@ const Sala = (() => {
   function llegoGesto(p, g, id) { if (!callados.has(id)) saleGesto(p, g); }
   function reacciona(g) { const p = lugarMio(); if (p < 0 || Date.now() < gestoLibre) return; gestoLibre = Date.now() + PAUSA * ritmo; if (sala.gesto(g)) saleGesto(p, g); esperaGesto(); }
   function esperaGesto() { const f = gestoLibre - Date.now(), b = $$('[data-rea]'); b.forEach(x => { x.disabled = f > 0; }); clearTimeout(esperaGesto.t); if (f > 0) esperaGesto.t = setTimeout(esperaGesto, f + 20); }
-  const botonRea = (k, t = '') => { const L = sala.lobby, p = lugarMio(), c = L.cols[L.modo === 'parejas' ? p & 1 : p]; return `<button class="${k}" data-rea aria-label="Reacciones">${svg('<path d="M-17-17H17V11H-3L-11 18V11H-17Z" fill="#fff8ea" stroke="#2a1838" stroke-width="2.400" stroke-linejoin="round"/><g transform="translate(0 -3.500) scale(.66)">' + cara(L.anis[p], c) + '</g>')}${t}</button>`; };
+  const botonRea = (k, t = '') => { const L = sala.lobby; alistaGestos(L); const p = lugarMio(), c = L.cols[L.modo === 'parejas' ? p & 1 : p]; return `<button class="${k}" data-rea aria-label="Reacciones">${svg('<path d="M-17-17H17V11H-3L-11 18V11H-17Z" fill="#fff8ea" stroke="#2a1838" stroke-width="2.400" stroke-linejoin="round"/><g transform="translate(0 -3.500) scale(.66)">' + cara(L.anis[p], c) + '</g>')}${t}</button>`; };
   const ponRea = () => { $$('[data-rea]').forEach(b => { b.onclick = panelGestos; }); esperaGesto(); };
   function panelGestos() {
     const L = sala && sala.lobby, yo = lugarMio(); if (yo < 0) return; Son.toca(); const a = L.anis[yo], c = L.cols[L.modo === 'parejas' ? yo & 1 : yo];
