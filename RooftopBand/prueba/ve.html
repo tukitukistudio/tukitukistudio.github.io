@@ -1067,7 +1067,7 @@ const Papel = (() => {
 })();
 const Banda = (() => {
   const LUGARES = [['.ini .cielo>svg.banda', 'portada'], ['.tapa.fin .cu svg', 'fin'], ['#fx .para', 'serenata'], ['.mesa .muestra svg', 'escoge'], ['.mesa .bandita svg', 'sala']], CAPA = ['guitarra', 'tambor', 'trompeta', 'acordeon'];
-  const op = { cuadros: 30, imagen: a => Arte.url('v' + a), color: (d, a, c) => Arte.pinta(d, a, c), musica: () => typeof Musica !== 'undefined' ? Musica.estado : null, max: 8 };
+  const op = { cuadros: 30, imagen: a => Arte.url('v' + a), color: (d, a, c) => Arte.pinta(d, a, c), musica: () => { const e = typeof Musica !== 'undefined' ? Musica.estado : null; return e && e.cx === 'running' ? e : null; }, max: 8 };
   let gl = null, L = null, roto = false, vivos = [], lienzos = [], corre = 0, antes = 0, toca = 0, tx = new Map(), fotos = {}, obs = null, calma = null, F = 0, ulti = 0;
   const quieto = () => roto || (calma && calma.matches);
   const foto = a => fotos[a] || (fotos[a] = new Promise((si, no) => { const i = new Image(); i.onload = () => si(i); i.onerror = no; i.src = op.imagen(a); })), cola = []; let pintando = false;
