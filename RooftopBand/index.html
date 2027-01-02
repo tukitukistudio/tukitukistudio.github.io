@@ -170,6 +170,13 @@ h1{letter-spacing:.005em}
 .falta .bandita{animation:falta .4s}@keyframes falta{25%,75%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
 .fin .tabla svg+svg{margin-left:-14px}
 .llena{gap:12px}.llena .bandita svg{height:84px}@media(max-height:760px){.llena .bandita{display:none}}
+.dedo{position:fixed;z-index:45;pointer-events:none;max-width:min(300px,calc(100vw - 16px))}.dedo>div{position:relative;padding-bottom:12px;animation:dedo .7s ease-in-out infinite alternate}.dedo span{display:block;background:#fff;color:var(--ink);font:800 19px/1.2 Nunito,sans-serif;border-radius:var(--corte);padding:10px 14px;box-shadow:0 3px 0 #0003,0 6px 16px #0008;text-align:center}.dedo i{position:absolute;bottom:0;margin-left:-12px;border:12px solid #0000;border-top-color:#fff;border-bottom:0}.dedo.abajo>div{padding:12px 0 0}.dedo.abajo i{bottom:auto;top:0;border:12px solid #0000;border-bottom-color:#fff;border-top:0}@keyframes dedo{to{transform:translateY(-6px)}}
+.guia .asi{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}.guia .asi h2{font-size:28px}.guia .asi .b{min-height:48px;box-shadow:none}.guia .bita,.guia .msg,.guia .acc{display:none}
+.van{flex:1;min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px}.van div{width:clamp(52px,11dvh,92px);aspect-ratio:1;border:3px dashed #ffffff73;border-radius:12px;display:grid;place-items:center;font:400 30px "Lilita One","Arial Black",sans-serif;color:#ffffff8c}.van .ya{border:0}.van svg{width:100%;height:100%}
+.guia .mano{grid-template-columns:repeat(3,minmax(0,118px));justify-content:center;gap:10px;height:clamp(92px,17dvh,140px);margin-bottom:max(14px,env(safe-area-inset-bottom))}.guia .carta svg{width:min(88%,104px)}.guia .carta.luego{filter:grayscale(.5) brightness(.5);animation:none}.guia .mano .carta:disabled{cursor:default}
+.guiafin .cu svg{transform-origin:50% 100%}
+.pasos{list-style:none;padding:0!important;gap:10px!important}.pasos li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;background:#2a18380f;border-radius:10px;padding:6px 12px 6px 6px}.pasos li>svg{width:132px;height:76px;background:#8a5a34;border-radius:6px}.pasos .ej{max-width:none}.pasos p{font-size:17px;line-height:1.25}.pasos b{display:block;font:400 20px/1.15 "Lilita One","Arial Black",sans-serif}
+.mas{border-top:2px solid #2a18381f}.mas summary{font-weight:800;font-size:18px;min-height:46px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}.mas summary::-webkit-details-marker{display:none}.mas summary::after{content:"+";font-size:26px}.mas[open] summary::after{content:"–"}.mas>div{display:grid;gap:12px;padding-bottom:10px}.hoja:has(.pasos){gap:10px}
 </style>
 </head>
 <body>
@@ -1003,17 +1010,23 @@ const Sala = (() => {
     <ul><li><b>Personaje:</b> ${d === 'sala' ? 'lo escoges al entrar y lo puedes cambiar en la sala.' : d === 'mesa' ? 'toca la ficha junto a tu nombre en «Armen la mesa».' : 'con cada quien en su teléfono, lo escoges al entrar a la sala. En un solo teléfono, toca la ficha junto a tu nombre.'} Se puede repetir: caben dos gatos en la misma azotea.</li>
     <li><b>Color:</b> el juego te da uno libre, que nadie más trae. Si quieres otro, cámbialo ahí mismo antes de empezar. Cada color tiene su propia forma de ficha.</li>
     <li><b>En 2 contra 2:</b> el color es de la pareja y cada quien trae su personaje.</li></ul>`; };
+  const tres = [31, 35, 3], cuadro = (w, h, o) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${o}</svg>`, lug = (x, yy, o) => `<g transform="translate(${x} ${yy})">${o}</g>`;
+  const COMO = modo => `<h2>¿Cómo se juega?</h2><ol class="pasos">
+    <li>${cuadro(132, 76, tres.map((c, i) => lug(26 + i * 40, i === 1 ? 34 : 42, `<rect x="-18" y="-26" width="36" height="52" rx="5" fill="${i === 1 ? '#fffaf0' : '#f5dcb2'}" stroke="${i === 1 ? '#ffb400' : '#b99a68'}" stroke-width="${i === 1 ? 4 : 1.5}"/><g transform="scale(.9)">${cosa(c)}</g>`)).join(''))}<p><b>Toca una carta</b></p></li>
+    <li>${cuadro(132, 76, [31, 7, 35, 12, 35, 23].map((c, i) => lug(26 + i % 3 * 40, 18 + Math.floor(i / 3) * 40, `${losa(i)}<g transform="scale(.9)">${cosa(c)}</g>${c === 35 ? '<rect x="-17" y="-17" width="34" height="34" rx="5" fill="none" stroke="#ffc400" stroke-width="5"/>' : '<rect x="-20" y="-20" width="40" height="40" fill="#2a1838" opacity=".5"/>'}`)).join(''))}<p><b>Ponla en uno de sus dos lugares</b></p></li>
+    <li>${modo === 'parejas' ? mini(5, 0) : mini(3, 0)}<p><b>${modo === 'parejas' ? 'Junten 5 en línea, dos veces, y ganan' : 'Junta 3 en línea, tres veces, y ganas'}</b>${modo ? '' : 'En 2 contra 2 son 5 en línea, dos veces.'}</p></li></ol>`;
+  const mas = (t, h, k = '') => `<details class="mas${k}"><summary>${t}</summary><div>${h}</div></details>`, PRUEBA = '<button class="b cla" data-guia>Practicar un minuto</button>';
   const REGLAS = modo => `
     <h3>Cómo se gana</h3>
-    ${modo !== 'todos' ? `<p><b>2 contra 2:</b> gana la pareja que arme 2 serenatas. Cada serenata son 5 músicos seguidos.</p>${mini(5, 0)}` : ''}
-    ${modo !== 'parejas' ? `<p><b>Todos contra todos:</b> gana quien arme 3 serenatas. Cada serenata son 3 músicos seguidos.</p>${mini(3, 3)}` : ''}
-    <p>Valen acostadas, paradas o en diagonal.</p>
+    ${modo !== 'todos' ? `<p><b>2 contra 2:</b> gana la pareja que haga 2 líneas de 5 músicos seguidos.</p>${mini(5, 0)}` : ''}
+    ${modo !== 'parejas' ? `<p><b>Todos contra todos:</b> gana quien haga 3 líneas de 3 músicos seguidos.</p>${mini(3, 3)}` : ''}
+    <p>Valen acostadas, paradas o en diagonal. A una línea completa le decimos serenata.</p>
     <h3>En tu turno juegas una carta</h3>
     <ul><li><b>Dibujo:</b> pones un músico en uno de los dos lugares de ese dibujo.</li>
     <li><b>Comodín:</b> pones un músico en cualquier lugar libre.</li>
     <li><b>Poder:</b> quitas a un músico rival.</li></ul><p>Después de jugarla robas otra, así siempre traes seis.</p>
     <h3>El mazo</h3><p>Son 104 cartas: 48 dibujos dos veces, 4 comodines y 4 poderes, todo revuelto. El comodín y el poder te pueden salir al repartir o al robar.</p>
-    <h3>Las bocinas</h3><div class="pods"><div>${svg(Arte.bocina())}<p>Las cuatro esquinas suenan para todos. Cuentan como un músico tuyo y también de los demás.</p></div></div>
+    <h3>Las esquinas</h3><div class="pods"><div>${svg(Arte.bocina())}<p>Las cuatro traen bocina y suenan para todos: cuentan como un músico tuyo y también de los demás.</p></div></div>
     <h3>Los poderes</h3><p>Es la misma carta para todos, pero cada animal lo hace a su modo.</p>
     <div class="pods">${[['Gatos', 'le tiran la maceta.'], ['Perros', 'lo corretean hasta que brinca.'], ['Palomas', 'lo bombardean con lo que ya te imaginas.'], ['Mapaches', 'se lo llevan en una bolsa de basura.']].map((p, i) => `<div>${svg(cara(i))}<p><b>${p[0]}:</b> ${p[1]}</p></div>`).join('')}</div>
     ${PERSONAJE()}
@@ -1022,9 +1035,9 @@ const Sala = (() => {
     <li>La tercera vez que se acaba el mazo, amanece: gana quien tenga más serenatas y, si empatan, más músicos.</li></ul>`;
   const BOTS_AYUDA = 'los tranquilos se distraen seguido y no tapan a propósito, los normales ya te tapan y los mañosos casi no se equivocan y van directo a cerrar sus líneas. En 2 contra 2, el bot que va contigo siempre juega como los normales.';
   const AYUDA = {
-    inicio: () => `<h2>¿De qué va?</h2><p>Es de noche y cuatro bandas de animales se pelean la azotea. Pon a tus músicos en línea para armar serenatas y quítale músicos a los demás.</p><p>Siempre juegan cuatro. Di cuántas personas son y los bots ocupan los demás lugares. Todos juegan en este mismo teléfono.</p>${REGLAS()}`,
+    inicio: () => COMO() + PRUEBA + mas('Cuántos juegan', '<p>Siempre juegan cuatro. Di cuántas personas son y los bots ocupan los demás lugares. Todos juegan en este mismo teléfono.</p>') + mas('Ver todas las reglas', REGLAS(), ' reglas'),
     mesa: () => `<h2>Armen la mesa</h2><ul><li><b>Modo:</b> en 2 contra 2 cada pareja comparte color. En todos contra todos, cada quien trae el suyo.</li><li><b>Personaje:</b> toca tu ficha para escoger animal. Se puede repetir.</li><li><b>Color:</b> cada quien ya trae uno libre. Se cambia en el mismo lugar, y si escoges uno ocupado, se intercambian.</li><li><b>Nombres:</b> tócalos para escribir el suyo.</li><li><b>Bots:</b> ${BOTS_AYUDA}</li><li><b>Reloj:</b> con 20 segundos, si se acaba el tiempo un bot juega una carta por ti. No gasta tus comodines ni tus poderes.</li></ul>${prep.h > 1 ? '<p>Como comparten el teléfono, antes de cada turno sale una pantalla que tapa las cartas.</p>' : ''}`,
-    juego: () => `<h2>Cómo se juega</h2><h3>Qué es cada cosa</h3><ul><li><b>Arriba:</b> los cuatro jugadores. El que está prendido tiene el turno. Las notas son sus serenatas.</li><li><b>Azotea:</b> los lugares con orilla morada son los de tus cartas. El punto blanco marca lo que jugaron desde tu turno, la orilla blanca es lo último y las rayitas son un lugar que quedó vacío. Las bocinas de las esquinas ya cuentan para todos.</li><li><b>Letrero:</b> trae el color de quien juega y dice qué hizo. En amarillo te toca a ti.</li><li><b>Abajo:</b> tus cartas, apagadas mientras no te toca. También cuántas quedan en el mazo y la meta. Toca una y se prenden sus dos lugares. Toca uno y confirma. La de orilla blanca es la que te acaba de llegar.</li><li><b>Comodín y poder:</b> brillan cuando te salen. Al usarlos, la azotea se acerca para que le atines. Arrastra para moverte.</li></ul>${par && par.v.modo === 'parejas' && par.humanos.length < 4 ? `<h3>Las señas</h3><p>Una por ronda, para tu pareja. Si es un bot, sí te hace caso.</p><ul>${[1, 2, 3].map(i => `<li><b>${SONES[i]}:</b> ${SENAS[i]}</li>`).join('')}</ul>` : ''}${REGLAS(par && par.v.modo)}`,
+    juego: () => `${COMO(par ? par.v.modo : '')}${mas('Qué es cada cosa en la pantalla', `<ul><li><b>Arriba:</b> los cuatro jugadores. El que está prendido tiene el turno. Las notas son sus líneas completas.</li><li><b>Azotea:</b> los lugares con orilla morada son los de tus cartas. El punto blanco marca lo que jugaron desde tu turno, la orilla blanca es lo último y las rayitas son un lugar que quedó vacío. Las esquinas ya cuentan para todos.</li><li><b>Letrero:</b> trae el color de quien juega y dice qué hizo. En amarillo te toca a ti.</li><li><b>Abajo:</b> tus cartas, apagadas mientras no te toca. También cuántas quedan en el mazo y la meta. Toca una y se prenden sus dos lugares. Toca uno y confirma. La de orilla blanca es la que te acaba de llegar.</li><li><b>Comodín y poder:</b> brillan cuando te salen. Al usarlos, la azotea se acerca para que le atines. Arrastra para moverte.</li></ul>`)}${par && par.v.modo === 'parejas' && par.humanos.length < 4 ? mas('Las señas', `<p>Una por ronda, para tu pareja. Si es un bot, sí te hace caso.</p><ul>${[1, 2, 3].map(i => `<li><b>${SONES[i]}:</b> ${SENAS[i]}</li>`).join('')}</ul>`) : ''}${mas('Ver todas las reglas', REGLAS(par && par.v.modo), ' reglas')}`,
     tapa: () => `<h2>Pasen el teléfono</h2><p>Esta pantalla tapa las cartas. Dale el teléfono a quien dice el nombre y que esa persona toque el botón.</p><p>«Mientras tanto» cuenta lo que pasó desde su último turno.</p>`,
     fin: () => `<h2>Se acabó la partida</h2><ul><li><b>Revancha:</b> otra con la misma mesa. Abre el siguiente jugador y la azotea se revuelve.</li><li><b>Cambiar la mesa:</b> otro modo, otros personajes u otras personas.</li><li><b>Ver la azotea:</b> para revisar cómo quedó.</li></ul>`,
   };
@@ -1067,7 +1080,7 @@ const Sala = (() => {
     const seg = (id, ops, val) => `<div class="seg" id="${id}">${ops.map(([v, t]) => `<button data-v="${v}" aria-pressed="${v === val}">${t}</button>`).join('')}</div>`;
     app.innerHTML = `<section class="mesa"><div class="cab"><button class="red" id="atras" aria-label="Regresar">‹</button><h2>Armen la mesa</h2>${btnInfo('mesa')}</div>
       ${seg('modo', [['parejas', '2 contra 2'], ['todos', 'Todos contra todos']], prep.modo)}
-      <p class="meta">${P ? 'Gana la pareja que arme 2 serenatas de 5 músicos en línea.' : 'Gana quien arme 3 serenatas de 3 músicos en línea.'}</p>
+      <p class="meta">${P ? 'Gana la pareja que junte 5 en línea, dos veces.' : 'Gana quien junte 3 en línea, tres veces.'}</p>
       ${P && prep.h === 2 ? seg('juntos', [[0, 'Van juntos'], [1, 'Van en contra']], prep.par % 2) : ''}
       <div class="eq">${P ? caja([0, 2]) + caja([1, 3]) : [0, 1, 2, 3].map(p => caja([p])).join('')}</div>
       ${P && prep.h > 2 ? '<button class="b hueco" id="rev">Cambiar las parejas</button>' : ''}
@@ -1103,7 +1116,7 @@ const Sala = (() => {
     nace(cfg, avisa) { this.mesa = new Mesa(cfg, { avisa, rapido: ritmo }); this.visto = 0; this.desde = {}; }
     prepara() { this.solo = this.humanos.length === 1; this.ve = this.solo ? this.humanos[0] : -1; this.cola = []; this.sel = null; this.prop = -1; this.cerca = null; this.bita = []; this.rec = new Set(); this.vacios = new Set(); this.ult = -1; this.tira = -2; this.subio = -1; this.globos = {}; this.oculta = false; this.recien = false; this.manoAntes = null; }
     copia(v) { return JSON.parse(JSON.stringify(v)); }
-    cierra() { this.muerta = true; this.mesa.para(); clearInterval(this.tac); }
+    cierra() { this.sinConsejo(); this.muerta = true; this.mesa.para(); clearInterval(this.tac); }
     guarda() { if (this.mesa.s.fin) return mem.pon('partida', null); mem.pon('partida', { humanos: this.humanos, desde: this.desde, mesa: this.mesa.guarda() }); }
     recibe(m) { if (this.muerta || m !== this.mesa) return; this.corre(); this.guarda(); }
     get cfg() { return this.mesa.cfg; }
@@ -1202,11 +1215,11 @@ const Sala = (() => {
       else { const n = Motor.libres(q, s.c).length; this.mensaje(this.prop >= 0 ? `¿Tu músico en ${Arte.nombre(s.c, 1)}?` : T(mayus(Arte.nombre(s.c, 1)), 'Toca uno de sus dos lugares.'), this.prop >= 0 ? ok('Ponerlo') : ''); if (n === 1 && this.prop < 0) this.mensaje(T(mayus(Arte.nombre(s.c, 1)), 'Le queda un lugar. Tócalo.')); }
       if ($('#ok')) $('#ok').onclick = () => this.confirma(); if ($('#no')) $('#no').onclick = () => { Son.toca(); this.aleja(); this.prop = -1; this.azotea(); this.abajo(); }; if ($('#fin')) $('#fin').onclick = () => this.final();
     }
-    carta(i) { const c = this.q.v.mano[i]; this.quitaLetrero(); Son.toca(); this.aleja(); this.prop = -1; this.sel = this.sel && this.sel.i === i ? null : { t: 'carta', c, i }; this.azotea(); this.abajo(); }
+    carta(i) { const c = this.q.v.mano[i]; this.sinConsejo(); this.quitaLetrero(); Son.toca(); this.aleja(); this.prop = -1; this.sel = this.sel && this.sel.i === i ? null : { t: 'carta', c, i }; this.azotea(); this.abajo(); }
     toca(cx, cy) {
-      this.quitaLetrero(); if (!this.deja()) return; const r = $('#az').getBoundingClientRect(); if (!r.width) return; const k = 400 / r.width, px = (cx - r.left) * k, py = (cy - r.top) * k;
+      this.sinConsejo(); this.quitaLetrero(); if (!this.deja()) return; const r = $('#az').getBoundingClientRect(); if (!r.width) return; const k = 400 / r.width, px = (cx - r.left) * k, py = (cy - r.top) * k;
       if (px < 0 || py < 0 || px > 400 || py > 400) return; const q = this.q.v, cel = Math.min(9, Math.floor(py / 40)) * 10 + Math.min(9, Math.floor(px / 40));
-      if (q.own[cel] === LIBRE && !this.cerca && !(this.sel && this.sel.c >= DIBUJOS)) { Son.toca(); return this.mensaje('Esa bocina ya cuenta para todas las bandas.'); }
+      if (q.own[cel] === LIBRE && !this.cerca && !(this.sel && this.sel.c >= DIBUJOS)) { Son.toca(); return this.mensaje('La esquina ya cuenta para todos.'); }
       if (!this.sel) {
         const i = q.mano.indexOf(q.cara[cel]); if (q.own[cel] < 0 && i >= 0) { this.sel = { t: 'carta', c: q.cara[cel], i }; this.prop = cel; Son.toca(); this.azotea(); this.abajo(); }
         else if (q.own[cel] < 0) this.mensaje(`Es ${Arte.nombre(q.cara[cel], 1)}. No traes esa carta.`); return;
@@ -1234,14 +1247,14 @@ const Sala = (() => {
       $('#otra', h.d).onclick = () => { h.quita(); const k = hoja('<h2>¿Dejar esta partida?</h2><p>Se pierde lo que llevan.</p>', '<button class="b" id="si">Sí, empezar otra</button><button class="b cla" data-x>No, seguir</button>'); $('#si', k.d).onclick = () => { mem.pon('partida', null); inicio(); }; };
     }
     async corre() {
-      this.nuevas(); if (this.ocupada || this.tapada && !this.cola.length) return; this.ocupada = true;
+      this.nuevas(); if (this.ocupada || this.tapada && !this.cola.length) return; if (this.cola.length) this.sinConsejo(); this.ocupada = true;
       while (this.cola.length && !this.muerta) { const e = this.cola.shift(); this.visto = e.s; if (document.hidden) this.cambia(e); else await this.muestra(e); this.nuevas(); }
       if (this.muerta) return; this.ocupada = false; this.oculta = false; this.dicho = '';
       this.q = this.mesa.paquete(this.ve); this.v = this.copia(this.q.v); const q = this.q.v;
       if (q.fin) { this.pinta(); this.guarda(); if (!this.vioFin) { this.vioFin = true; await zz(700); if (!this.muerta) this.final(); } return; }
       if (this.sel && q.mano[this.sel.i] !== this.sel.c) { this.sel = null; this.prop = -1; }
       if (!this.solo && this.humanos.includes(q.quien) && q.quien !== this.ve) return this.tapar(q.quien);
-      this.pinta(); if (q.quien === this.ve && this.avisado !== q.turno) { this.avisado = q.turno; this.letrero(); Son.turno(); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} }
+      this.pinta(); if (q.quien === this.ve && this.avisado !== q.turno) { this.avisado = q.turno; this.letrero(); this.consejo(); Son.turno(); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} }
     }
     nuevas() { const ult = this.cola.length ? this.cola[this.cola.length - 1].s : this.visto; for (const e of this.mesa.evs) if (e.s > ult) this.cola.push(e); }
     cambia(e) {
@@ -1287,7 +1300,7 @@ const Sala = (() => {
       } else if (e.t === 'turno' || e.t === 'empieza') { this.cambia(e); this.chips(); this.bitacora(); this.dicho = ''; if (!this.humanos.includes(p)) this.abajo(); await zz(e.t === 'empieza' ? 500 : 60); }
       else { this.cambia(e); this.bitacora(); if (mio && (e.t === 'roba' || e.t === 'cambia')) await this.llego(e); if (e.t === 'baraja') { this.aviso(e.v === 2 ? 'Última vuelta del mazo' : 'Se barajó el mazo', e.v === 2 ? 'Cuando se acabe, amanece' : '', '#fff1d6'); await zz(1100); this.aviso(); } if (e.t === 'tiempo') { this.aviso('¡Se acabó el tiempo!', 'Un bot juega una carta', '#fff1d6'); await zz(1000); this.aviso(); } }
     }
-    juegue() { this.q = this.mesa.paquete(this.ve); this.oculta = this.cola.some(x => x.t === 'roba' && x.p === this.ve); this.recien = false; }
+    juegue() { if (this.mias = (this.mias || 0) + 1, this.mias === 3 && !mem.lee('guia')) mem.pon('guia', 1); this.q = this.mesa.paquete(this.ve); this.oculta = this.cola.some(x => x.t === 'roba' && x.p === this.ve); this.recien = false; }
     async llego(e) {
       this.q = this.mesa.paquete(this.ve); const m = this.q.v.mano, c = m[m.length - 1]; if (c === undefined) return; this.oculta = false; this.recien = true;
       const esp = c >= DIBUJOS, n = this.nomc(c, 1); this.dicho = esp ? `¡Te salió ${c === COMODIN ? 'un comodín' : n}! ${c === COMODIN ? 'Cabe donde sea.' : 'Quita a un rival.'}` : `Te ${/^l[oa]s /.test(n) ? 'llegaron' : 'llegó'} ${n}.`;
@@ -1351,7 +1364,92 @@ const Sala = (() => {
   }
   const PartidaBase = Partida.prototype.pantalla; Partida.prototype.pantalla = function () { PartidaBase.call(this); if (!this.ya) { this.ya = true; setTimeout(() => !this.muerta && this.arrancaMesa(), 0); } };
   window.addEventListener('resize', () => { if (par && !par.ocupada) { par.aleja(); par.bitacora(); } });
-  window.__azotea = { get par() { return par; }, prep, inicio, mesa, set ritmo(r) { ritmo = r; } };
+  const dedo = {
+    d: null, quita() { if (this.d) this.d.remove(); this.d = null; },
+    pon(t, caja) {
+      if (!this.d || !this.d.isConnected) { this.d = document.createElement('div'); this.d.className = 'dedo'; this.d.setAttribute('role', 'status'); this.d.innerHTML = '<div><span></span><i></i></div>'; document.body.append(this.d); }
+      const d = this.d, s = $('span', d); if (s.textContent !== t) s.textContent = t; const w = d.offsetWidth, h = d.offsetHeight, x = caja.left + caja.width / 2, izq = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)), abajo = caja.top - h - 4 < 4;
+      d.classList.toggle('abajo', abajo); d.style.left = izq + 'px'; d.style.top = (abajo ? caja.top + caja.height + 4 : caja.top - h - 4) + 'px'; $('i', d).style.left = Math.max(16, Math.min(w - 16, x - izq)) + 'px';
+    },
+  };
+  const PRACTICA = {
+    titulo: 'Junta 3 en línea', grito: ['¡Tres en línea!', 'A eso le decimos serenata'],
+    pasos: [
+      { c: 31, x: [43, 65], di: ['Toca esta carta', 'Toca uno de sus dos lugares', 'Tócalo otra vez para ponerlo'] },
+      { c: 35, x: [44, 66], di: ['¡Eso! Ahora esta', 'Ponlo junto al tuyo', 'Otra vez para ponerlo'] },
+      { c: 3, x: [45, 67], di: ['Te falta uno', 'Aquí cierras la línea', 'Otra vez para ponerlo'] },
+    ],
+    fin: { h: '¡Ya sabes jugar!', p: 'Gana quien junte 3 en línea tres veces. Los demás van a querer taparte.' },
+  };
+  class MesaGuia {
+    constructor(g, cfg, avisa) {
+      const s = this.s = Motor.nueva('todos', 0); s.meta = 1; s.manos = [g.pasos.map(p => p.c), [], [], []];
+      for (const p of g.pasos) for (const x of p.x) { const j = s.cara.findIndex((c, i) => c === p.c && !(p.x.indexOf(i) >= 0 && p.x.indexOf(i) < p.x.indexOf(x))); [s.cara[j], s.cara[x]] = [s.cara[x], s.cara[j]]; }
+      Object.assign(this, { cfg, avisa, evs: [], seq: 0, puso: Array(100).fill(-1), vence: 0 });
+    }
+    para() {} arranca() {} guarda() { return null; }
+    paquete(p) { return { v: { ...Motor.vista(this.s, p), puso: this.puso.slice() }, evs: this.evs.slice(-24), seq: this.seq, falta: 0, reloj: 0, anis: this.cfg.anis, cols: this.cfg.cols, gente: this.cfg.asientos.map(a => ({ n: a.nombre, b: !!a.bot, a: false })) }; }
+    humano(p, a) {
+      const z = Motor.juega(this.s, p, a); if (z.err) return z.err; if (!this.s.fin) { this.s.manos[p].pop(); this.s.quien = p; }
+      for (const e of z.ev) if (!['roba', 'turno', 'baraja'].includes(e.t)) { if (e.t === 'pon') this.puso[e.x] = e.p; this.evs.push({ ...e, s: ++this.seq }); } this.avisa(this); return '';
+    }
+  }
+  class Guia extends Partida {
+    monta(g) {
+      this.g = g; this.humanos = [0]; this.prepara({}); const a = mem.lee('animal') ?? prep.anis[0], anis = llenaAnis([a, -1, -1, -1]);
+      this.mesa = new MesaGuia(g, { modo: 'todos', reloj: 0, nivel: 0, anis, cols: prep.cols.slice(), asientos: anis.map((x, p) => p ? { nombre: nombreBot(x), bot: true } : { nombre: 'Tú' }) }, m => this.recibe(m)); this.visto = 0; this.desde = {};
+    }
+    guarda() {} letrero() {} consejo() {} bitacora() { this.apunta(); }
+    get k() { return this.g.pasos.length - this.q.v.mano.length; } get paso() { return this.g.pasos[this.k]; }
+    get va() { return this.k ? this.paso.x[this.g.pasos[0].x.indexOf(this.primero)] : -1; }
+    pantalla() {
+      super.pantalla(); const s = $('.jue'); s.classList.add('guia'); $('#marco').insertAdjacentHTML('afterend', '<div class="van" id="van" aria-hidden="true"></div>');
+      $('.asi').innerHTML = `<h2>${this.g.titulo}</h2><button class="b hueco" id="salta">Saltar</button>`; $('#salta').onclick = () => { Son.toca(); this.sale(); };
+    }
+    chips() { if (this.muerta) return; const p = this.ve, n = this.v.own.filter(o => o === this.eq(p)).length; $('#van').innerHTML = this.g.pasos.map((x, i) => `<div class="${i < n ? 'ya' : ''}">${i < n ? svg(this.ficha(p, this.v.fin || this.v.ser[p] ? 1 : 0)) : i + 1}</div>`).join(''); }
+    abajo() { if (this.muerta) return; super.abajo(); $$('[data-m]').forEach((b, i) => { b.disabled = i > 0; b.classList.toggle('luego', i > 0); }); this.apunta(); }
+    azotea() { super.azotea(); if (this.muerta) return; $('#luces').innerHTML = ''; if (!this.sel && !this.ocupada && !this.q.v.fin) $('#sombra').innerHTML = '<rect width="400" height="400" fill="#2a1838" opacity=".45"/>' + this.v.own.map((o, i) => o === this.eq(this.ve) ? this.en(i, this.ficha(this.ve, this.v.seg[i])) : '').join(''); }
+    aviso(t, s, c, f) { t && t !== '¡Te toca!' ? super.aviso(...this.g.grito, c, f) : super.aviso(); }
+    celda(x) { const r = $('#az').getBoundingClientRect(), k = r.width / 10; return { left: r.left + x % 10 * k, top: r.top + Math.floor(x / 10) * k, width: k, height: k }; }
+    apunta() {
+      if (this.muerta || this.ocupada || this.q.v.fin || $('.velo')) return dedo.quita(); const di = this.paso.di;
+      if (!this.sel) { const c = $('[data-m="0"]'); return c ? dedo.pon(di[0], c.getBoundingClientRect()) : dedo.quita(); }
+      if (this.prop >= 0) return dedo.pon(di[2], this.celda(this.prop)); dedo.pon(this.lejos ? 'Ahí se vale, pero pegado al tuyo haces línea' : di[1], this.celda(this.k ? this.va : this.paso.x[0]));
+    }
+    carta(i) { if (i || this.sel || this.ocupada) return; this.lejos = false; super.carta(0); }
+    toca(x, y) { if (!this.sel || this.ocupada) return; const antes = this.prop; super.toca(x, y); if (this.sel && this.k && this.prop >= 0 && this.prop !== this.va) { this.prop = -1; this.lejos = true; this.azotea(); this.abajo(); } else if (this.prop !== antes) this.lejos = false; }
+    manda(a) { if (!this.k) this.primero = a.x; dedo.quita(); super.manda(a); }
+    cierra() { dedo.quita(); super.cierra(); }
+    sale() { mem.pon('guia', 1); this.cierra(); par = null; enc.innerHTML = ''; (this.g.sale || casa)(); }
+    final() {
+      mem.pon('guia', 1); dedo.quita(); if (this.g.acaba) return this.g.acaba(this); const f = this.g.fin, d = document.createElement('div'); d.className = 'tapa fin guiafin';
+      d.innerHTML = `<div class="cu">${svg(this.cuerpo(this.ve), 'baila', '-52 -58 104 114')}</div><h2>${f.h}</h2><p>${f.p}</p><button class="b sol" id="jugar">Jugar contra bots</button><button class="b hueco" id="casa">Ir al inicio</button>`;
+      enc.append(d); $('#casa', d).onclick = () => { Son.toca(); this.sale(); };
+      $('#jugar', d).onclick = () => { Son.toca(); if (mem.lee('partida')) return this.sale(); this.cierra(); enc.innerHTML = ''; Object.assign(prep, { h: 1, par: 0, modo: 'todos', nivel: 0, reloj: 0 }); prep.anis[0] = this.ani(this.ve); par = new Partida(null); };
+    }
+  }
+  const primeraVez = () => !mem.lee('guia');
+  function guia(g = PRACTICA) { if (par) par.cierra(); enc.innerHTML = ''; window.scrollTo(0, 0); par = new Guia(g); }
+  document.addEventListener('click', e => { if (e.target.closest('[data-guia]')) { Son.despierta(); Son.toca(); guia(); } });
+  const esquinaMia = (v, yo) => { const t = equipo(v, yo); for (const w of Motor.geo[v.L].lineas) { const e = w.find(i => v.own[i] === LIBRE); if (e === undefined) continue; if (w.filter(i => v.own[i] === t).length === v.L - 2 && w.filter(i => v.own[i] === -1).length === 1) return e; } return -1; };
+  const AVISOS = [
+    ['meta5', (v, p) => v.modo === 'parejas' && $('#msg'), 'Junten 5 en línea, dos veces, y ganan'],
+    ['meta3', (v, p) => v.modo === 'todos' && $('#msg'), 'Junta 3 en línea, tres veces, y ganas'],
+    ['comodin', (v, p) => p.enCarta(v.mano.indexOf(COMODIN)), 'Comodín: cabe en cualquier lugar libre'],
+    ['poder', (v, p) => Motor.blancos(v, p.ve).length && p.enCarta(v.mano.indexOf(PODER)), 'Con esta quitas a un músico de otro'],
+    ['tachada', (v, p) => p.enCarta(v.mano.findIndex(c => Motor.muerta(v, c))), 'Ya no tiene lugar. Tócala y cámbiala gratis'],
+    ['esquina', (v, p) => { const e = esquinaMia(v, p.ve); return e >= 0 && { getBoundingClientRect: () => { const r = $('#az').getBoundingClientRect(), k = r.width / 10; return { left: r.left + e % 10 * k, top: r.top + Math.floor(e / 10) * k, width: k, height: k }; } }; }, 'La esquina ya cuenta como tuya'],
+  ];
+  Object.assign(Partida.prototype, {
+    enCarta(i) { return i >= 0 && $(`[data-m="${i}"]`); },
+    consejo() {
+      this.sinConsejo(); if (!this.mia() || this.cerca || enc.children.length) return; const v = this.q.v, vistos = mem.lee('vistos') || {};
+      for (const [k, donde, t] of AVISOS) { if (vistos[k]) continue; const e = donde(v, this); if (!e) continue; dedo.pon(t, e.getBoundingClientRect()); this.avisando = { k, t: Date.now() }; return; }
+    },
+    sinConsejo() { const a = this.avisando; if (!a) return; this.avisando = null; dedo.quita(); if (Date.now() - a.t > 1100 * ritmo) { const v = mem.lee('vistos') || {}; v[a.k] = 1; mem.pon('vistos', v); } },
+  });
+  let casa = () => inicio();
+  window.__azotea = { guia, get par() { return par; }, prep, inicio, mesa, set ritmo(r) { ritmo = r; } };
   const TAM = 6, DIA = 864e5; let sala = null, pintado = '', tocado = null, espero = 0;
   const liga = cod => location.origin + location.pathname.replace(/index\.html$/, '') + '#sala-' + cod, codDe = h => { const m = /^#sala-([a-z0-9]{6})$/i.exec(h || ''); if (m) return Red.limpia(m[1]); const p = /^#publica-([0-9a-f]{12})$/.exec(h || ''); return p ? 'plaza-' + p[1] : ''; };
   const primera = () => sala.antes === undefined && Date.now() - espero < 9000;
@@ -1464,14 +1562,14 @@ const Sala = (() => {
     sueltaPar(); try { par = new Casual(g); } catch (e) { mem.pon('casual', null); par = new Casual(null); } if (sala) cambio();
   }
   function limpiaSalas() { try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k.startsWith('azotea-sala-')) { const g = JSON.parse(localStorage.getItem(k)); if (Date.now() - (g.lat || 0) > DIA) localStorage.removeItem(k); } } } catch (e) {} }
-  AYUDA.portada = () => `<h2>¿Cómo van a jugar?</h2><ul><li><b>En este teléfono:</b> de 1 a 4 personas se lo van pasando.</li><li><b>Salas públicas:</b> te sientas a jugar con quien esté en línea, sin conocerse. Nadie escribe nada: cada quien usa un apodo de la lista.</li><li><b>Sala privada:</b> uno crea la sala y manda la liga. Los demás entran desde donde estén, sin cuenta ni instalar nada.</li></ul><h3>Cuántos hay en línea</h3><p>Son las personas que tienen el juego abierto y con internet en ese momento, contándote a ti. Los bots no cuentan.</p><p>En todos los casos, los bots ocupan los lugares que falten.</p>${REGLAS()}`;
+  AYUDA.portada = () => COMO() + PRUEBA + mas('Con quién jugar', `<ul><li><b>En este teléfono:</b> de 1 a 4 personas se lo van pasando.</li><li><b>Salas públicas:</b> te sientas a jugar con quien esté en línea, sin conocerse. Nadie escribe nada: cada quien usa un apodo de la lista.</li><li><b>Sala privada:</b> uno crea la sala y manda la liga. Los demás entran desde donde estén, sin cuenta ni instalar nada.</li></ul><h3>Cuántos hay en línea</h3><p>Son las personas que tienen el juego abierto y con internet en ese momento, contándote a ti. Los bots no cuentan.</p><p>En todos los casos, los bots ocupan los lugares que falten.</p>`) + mas('Ver todas las reglas', REGLAS(), ' reglas');
   AYUDA.entrar = () => `<h2>Para jugar con otros</h2><ul><li><b>Crear sala:</b> te da un código y una liga para mandar.</li><li><b>Entrar:</b> si te dieron el código, escríbelo. Si te mandaron la liga, con abrirla basta.</li><li><b>Personaje:</b> escoge el que quieras, aunque alguien más lo traiga. El juego le da a cada quien su color.</li></ul><p>El nombre es para que los demás sepan quién eres. No se guarda en ningún servidor nuestro.</p>`;
   AYUDA.publicas = () => `<h2>Salas públicas</h2><ul><li><b>Sentarme a jugar:</b> te lleva a una sala donde haya gente esperando. Si no hay, abre una y esperas ahí.</li><li><b>Mientras esperas:</b> puedes jugar una partida casual contra bots. Se guarda sola y la sigues cuando quieras.</li><li><b>Cuando llega alguien:</b> el juego les dice cuántos son y les pregunta si empiezan así, con bots en los demás lugares, o esperan a más gente.</li><li><b>Salas que ya están jugando:</b> puedes entrar en el lugar de un bot.</li></ul><h3>Entre desconocidos</h3><p>Nadie puede escribir mensajes ni su nombre: solo un apodo de la lista y las señas del juego.</p><h3>Cuántos hay en línea</h3><p>Son las personas que tienen el juego abierto y con internet en ese momento. Los bots no cuentan y siempre dicen «bot». El número puede tardar unos segundos en ponerse al día.</p>`;
   AYUDA.publica = () => `<h2>La sala pública</h2><ul><li><b>Lugares:</b> las personas traen su apodo y los bots dicen «bot». Toca un lugar de bot para cambiarte ahí.</li><li><b>¿Empezamos?</b> En cuanto hay dos personas, el juego les pregunta a todas. Si todas dicen que sí, empieza. Si alguien quiere esperar, esperan un rato y vuelve a preguntar; esa segunda vez decide la mayoría.</li><li><b>Si alguien no contesta:</b> la partida empieza de todos modos y un bot le cuida el lugar hasta que vuelva.</li><li><b>Con cuatro personas:</b> empieza sola.</li><li><b>Partida casual:</b> juega contra bots mientras esperas. Si empieza la de la sala, la tuya queda guardada.</li><li><b>Personaje y color:</b> escoge el personaje que quieras. El color te toca uno libre y lo puedes cambiar.</li></ul><h3>Tus cartas</h3><p>El juego no se las enseña a nadie. Como todavía es una prueba sin servidor propio, el teléfono de alguien de la sala reparte y guarda las cartas de todos.</p>`;
   AYUDA.sala = () => `<h2>La sala</h2><ul><li><b>Invitar:</b> manda la liga o dicta el código.</li><li><b>Lugares:</b> toca uno libre para sentarte ahí. En 2 contra 2, los del mismo color van juntos.</li><li><b>Personaje:</b> cada quien escoge el suyo y se puede repetir.</li><li><b>Color:</b> el juego te da uno libre y lo puedes cambiar. Los que traen una cara ya tienen dueño. En 2 contra 2 es de la pareja y cualquiera de los dos lo cambia.</li><li><b>Empezar:</b> lo toca quien lleva la sala. Los lugares vacíos los juega un bot.</li><li><b>Bots:</b> ${BOTS_AYUDA}</li></ul><h3>Si alguien se sale</h3><p>Un bot cuida su lugar y puede volver con la misma liga. Si se va quien creó la sala, otro teléfono sigue la partida.</p><h3>Tus cartas</h3><p>Solo se ven en tu teléfono. El de quien lleva la sala y otro de respaldo también las guardan, para que la partida no se pierda, pero no las enseñan.</p>`;
   donde = () => sala ? 'sala' : par ? 'mesa' : 'las dos';
   const ayudaJuego = AYUDA.juego, ayudaFin = AYUDA.fin;
-  AYUDA.juego = () => !sala || enCasual() ? ayudaJuego() : ayudaJuego().replace('<h3>Los poderes</h3>', `<h3>En línea</h3><ul><li><b>Apartar:</b> mientras juegan los demás puedes dejar lista tu jugada.</li><li><b>Reloj:</b> si se te acaba, un bot juega una carta por ti, sin gastar tus comodines ni tus poderes. Si te pasa dos veces seguidas, cuida tu lugar hasta que vuelvas.</li></ul>${par && par.v.modo === 'parejas' ? `<h3>Las señas</h3><p>Una por ronda, para tu pareja. Los rivales también la oyen.</p><ul>${[1, 2, 3].map(i => `<li><b>${SONES[i]}:</b> ${SENAS[i]}</li>`).join('')}</ul>` : ''}<h3>Los poderes</h3>`);
+  AYUDA.juego = () => !sala || enCasual() ? ayudaJuego() : ayudaJuego().replace('<details class="mas reglas">', x => mas('Jugando en línea', `<ul><li><b>Apartar:</b> mientras juegan los demás puedes dejar lista tu jugada.</li><li><b>Reloj:</b> si se te acaba, un bot juega una carta por ti, sin gastar tus comodines ni tus poderes. Si te pasa dos veces seguidas, cuida tu lugar hasta que vuelvas.</li></ul>`) + x);
   AYUDA.fin = () => enCasual() ? '<h2>Se acabó la casual</h2><ul><li><b>Revancha:</b> otra contra los mismos bots.</li><li><b>Dejar la casual:</b> regresa a donde estabas.</li><li><b>Ver la azotea:</b> para revisar cómo quedó.</li></ul>' : !sala ? ayudaFin() : sala.abierta ? `<h2>Se acabó la partida</h2><ul><li><b>Jugar otra:</b> empieza cuando todos quieran. Si alguien no contesta, regresan a la sala para completar la mesa.</li><li><b>Salir:</b> dejas la sala.</li><li><b>Ver la azotea:</b> para revisar cómo quedó.</li></ul>` : `<h2>Se acabó la partida</h2><ul><li><b>Revancha:</b> empieza cuando todos la pidan. Quien lleva la sala puede empezarla sin esperar.</li><li><b>Cambiar la mesa:</b> regresa a la sala para cambiar lugares, personajes o modo.</li><li><b>Ver la azotea:</b> para revisar cómo quedó.</li></ul>`;
   const cuantos = inicio;
   const conAtras = f => { f(); const b = document.createElement('button'); b.className = 'red'; b.id = 'aport'; b.setAttribute('aria-label', 'Regresar'); b.textContent = '‹'; const t = $('.ini .abajo h2'), d = document.createElement('div'); d.className = 'conatras'; t.before(d); d.append(b, t); b.onclick = () => { Son.toca(); portada(); }; };
@@ -1539,7 +1637,7 @@ const Sala = (() => {
     const seg = (id, ops, val) => `<div class="seg" id="${id}">${ops.map(([v, t]) => `<button data-v="${v}" aria-pressed="${v === val}">${t}</button>`).join('')}</div>`, niv = ['tranquilos', 'normales', 'mañosos'][L.nivel], rel = L.reloj ? L.reloj / 1000 + ' segundos por turno' : 'Sin reloj', y0 = window.scrollY;
     app.innerHTML = `<section class="mesa${jefe ? '' : ' llena'}"><div class="cab"><button class="red" id="atras" aria-label="Salir de la sala">‹</button><h2>${ab ? 'Sala pública' : `Sala <b class="cod1">${s.cod}</b>`}</h2>${btnInfo(ab ? 'publica' : 'sala')}</div>
       ${ab ? '<p class="enlin" data-gente></p>' : '<div class="inv"><button class="b sol" id="manda">Invitar</button><button class="b hueco" id="copia">Copiar liga</button></div>'}
-      ${jefe ? seg('modo', [['parejas', '2 contra 2'], ['todos', 'Todos contra todos']], L.modo) : ''}<p class="meta">${jefe ? '' : `<b>${P ? '2 contra 2' : 'Todos contra todos'}.</b> `}${P ? 'Gana la pareja que arme 2 serenatas de 5 músicos en línea.' : 'Gana quien arme 3 serenatas de 3 músicos en línea.'}</p>
+      ${jefe ? seg('modo', [['parejas', '2 contra 2'], ['todos', 'Todos contra todos']], L.modo) : ''}<p class="meta">${jefe ? '' : `<b>${P ? '2 contra 2' : 'Todos contra todos'}.</b> `}${P ? 'Gana la pareja que junte 5 en línea, dos veces.' : 'Gana quien junte 3 en línea, tres veces.'}</p>
       <div class="eq dos${P ? '' : ' sueltos'}">${P ? caja([0, 2]) + caja([1, 3]) : [0, 1, 2, 3].map(p => caja([p])).join('')}</div>${L.viejos.length ? `<p class="ojo">${esc(y(L.viejos))} ${L.viejos.length > 1 ? 'traen' : 'trae'} la versión anterior. ${L.viejos.length > 1 ? 'Pídeles que recarguen' : 'Pídele que recargue'} la página para que ${L.viejos.length > 1 ? 'entren' : 'entre'}.</p>` : ''}
       ${ab ? `<p class="gran" id="est">${esc(estado())}</p><button class="b sol" id="casual">${cas ? 'Seguir mi partida casual' : 'Jugar una casual mientras espero'}</button>${pre ? '<button class="b hueco" id="preg">Preguntar si ya empezamos</button>' : ''}${otra_ ? `<button class="b hueco" id="pasar">Pasarme a otra sala con ${otra_.n} ${otra_.n > 1 ? 'personas' : 'persona'}</button>` : ''}` : ''}
       ${yo >= 0 ? `<div class="tuyo"><h3>${P ? 'Tu personaje y el color de tu pareja' : 'Tu personaje y tu color'}</h3>${escoge(L.anis[yo], color(yo), du)}</div>` : ''}
@@ -1630,8 +1728,8 @@ const Sala = (() => {
     }
   }
   window.__azotea = Object.defineProperties(window.__azotea, { sala: { get: () => sala }, plaza: { get: () => plaza }, tiempos: { get: () => TP } });
-  limpiaSalas();
-  const arranca = () => { const c = codDe(location.hash); if (sala && c === sala.cod) return; if (sala) { const s = sala; sala = null; s.sal(); raya(''); avisaPlaza(); } if (!c) return portada(); if (c.startsWith('plaza-')) return regresa(c); const g = mem.lee('sala-' + c), n = mem.lee('nombre'); g && g.id && n ? conecta(c, n, false) : entrar(c); };
+  casa = portada; limpiaSalas();
+  const arranca = () => { const c = codDe(location.hash); if (sala && c === sala.cod) return; if (sala) { const s = sala; sala = null; s.sal(); raya(''); avisaPlaza(); } if (!c) return primeraVez() ? guia() : portada(); if (c.startsWith('plaza-')) return regresa(c); const g = mem.lee('sala-' + c), n = mem.lee('nombre'); g && g.id && n ? conecta(c, n, false) : entrar(c); };
   window.addEventListener('hashchange', arranca); arranca();
 }
 </script>
