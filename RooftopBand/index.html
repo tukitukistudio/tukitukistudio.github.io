@@ -1417,7 +1417,8 @@ const Sala = (() => {
       if (this.prop >= 0) return dedo.pon(di[2], this.celda(this.prop)); dedo.pon(this.lejos ? 'Ahí se vale, pero pegado al tuyo haces línea' : di[1], this.celda(this.k ? this.va : this.paso.x[0]));
     }
     carta(i) { if (i || this.sel || this.ocupada) return; this.lejos = false; super.carta(0); }
-    toca(x, y) { if (!this.sel || this.ocupada) return; const antes = this.prop; super.toca(x, y); if (this.sel && this.k && this.prop >= 0 && this.prop !== this.va) { this.prop = -1; this.lejos = true; this.azotea(); this.abajo(); } else if (this.prop !== antes) this.lejos = false; }
+    toca(x, y) { if (!this.sel || this.ocupada) return;
+      const antes = this.prop; super.toca(x, y); if (this.sel && this.k && this.prop >= 0 && this.prop !== this.va) { this.prop = -1; this.lejos = true; this.azotea(); this.abajo(); } else if (this.prop !== antes) this.lejos = false; else if (this.sel && antes >= 0) this.confirma(); }
     manda(a) { if (!this.k) this.primero = a.x; dedo.quita(); super.manda(a); }
     cierra() { dedo.quita(); super.cierra(); }
     sale() { mem.pon('guia', 1); this.cierra(); par = null; enc.innerHTML = ''; (this.g.sale || casa)(); }
