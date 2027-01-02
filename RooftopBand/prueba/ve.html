@@ -2392,5 +2392,33 @@ const Sala = (() => {
   let max = 0; const b = new Float32Array(2048); setInterval(() => { if (!an) return; an.getFloatTimeDomainData(b); let s = 0; for (const x of b) s += x * x; max = Math.max(max * .8, Math.sqrt(s / b.length)); }, 100);
   setInterval(() => { const e = Musica.estado, r = performance.getEntriesByType('resource').filter(x => /mp3/.test(x.name)).length; if (pasado[pasado.length - 1] !== e.lugar) pasado.push(e.lugar);
     d.textContent = [e.lugar, e.tema, e.cx, e.tocando ? 'toca' : e.descansa ? 'descansa' : 'nada', 'suenan ' + e.suenan, 'nivel ' + max.toFixed(3), 'mp3 ' + r, 'abiertos ' + e.abiertos.length, 'abrió ' + t + 'ms', 'errores ' + err + ' ' + nota, pasado.join('>')].join(' | '); }, 400);
-})();</script></body>
+})();</script><script>(() => { const L=window.__mlog=[]; for (const k of ['serenata','fin','crece','tension','gente','silencio']) { const f=Musica[k]; if(!f) continue; let u; Musica[k]=(...a)=>{ const r=f(...a), x=k+'('+a+')='+r; if(x!==u||k==='serenata') L.push(x); u=x; return r; }; }
+let c=''; const d=document.createElement('div'); d.style.cssText='position:fixed;left:0;top:0;z-index:99999;background:#000c;color:#ff8;font:10px monospace;pointer-events:none;max-width:60%'; document.body.append(d);
+setInterval(()=>{ const s=Musica.estado.suenan.map(x=>x[0]+x[1]).join(); if(s!==c){ c=s; L.push('['+s+']'); } d.textContent=L.slice(-14).join(' '); },300); })();</script><script>if(/[?&]solo/.test(location.search)){
+// Solo en la página de prueba: juega mi turno tocando la pantalla, para ver los niveles completos en un navegador de verdad
+(() => { const Q = new URLSearchParams(location.search), mal = Q.has('mal'); let err = 0, toques = 0, esp = 0; addEventListener('error', e => { err++; console.log('ERR ' + e.message); }); addEventListener('unhandledrejection', () => err++);
+  const $ = q => document.querySelector(q), toca = (x, y) => { const e = document.elementFromPoint(x, y); if (!e || !e.closest('#marco')) { err++; window.__tapado = e && (e.className.baseVal ?? e.className); return; } for (const t of ['pointerdown', 'pointerup']) e.dispatchEvent(new PointerEvent(t, { bubbles: true, clientX: x, clientY: y, pointerId: 1 })); toques++; };
+  const celda = (p, x) => { const r = $('#az').getBoundingClientRect(), W = p.v.W || 10, k = r.width / W; return [r.left + (x % W + .5) * k, r.top + (Math.floor(x / W) + .5) * k]; };
+  // ?todo: también lee las escenas y pasa de nivel solo
+  const log = window.__log = []; let niv = 0, ini = 0, tope = +Q.get('hasta') || 10; if (Q.has('todo')) setInterval(() => { const c = q => { const e = $(q); if (e) { e.click(); return 1; } }, p = window.__azotea.par; if (p && !p.muerta && p.nv) { if (p.nv !== niv) { niv = p.nv; ini = Date.now(); } if ($('.tapa.fin #otra')) { log.push('pierde' + niv); c('.tapa.fin #otra'); } return; } if (niv) { log.push(niv + ':' + Math.round((Date.now() - ini) / 1000) + 's'); if (niv >= tope) Q.set('fin', 1); niv = 0; } if (Q.has('fin')) return; c('.gesc') || c('#va') || c('.gpre #sig') || c('.gmap #sigue') || c('#gira'); }, 900);
+  setInterval(() => { const p = window.__azotea.par; document.title = `toques ${toques} errores ${err} ${window.__tapado || ''} turno ${p && p.v ? p.v.turno : '-'} ${(window.__log || []).join(' ')}`; if (!p || p.muerta || p.guiaPropia || !p.mia() || p.ocupada || $('.tapa') || $('.velo') || $('#encima').children.length) { esp = 0; return; } if (esp++ < 2) return; esp = 0;
+    const v = p.q.v, f = p.forzada && p.forzada(); let a = mal ? (c => c < 0 ? { t: 'pasa' } : { t: 'carta', c: v.mano[c], x: Motor.libres(v, v.mano[c])[0] })(v.mano.findIndex(c => c < 48 && Motor.libres(v, c).length)) : Bot.decide(v, 2); if (f) { const g = p.lv.guia, i = p.cual(); a = { t: 'carta', c: v.mano[i], x: g.tapa ?? g.quita }; }
+    if (p.sel && p.prop >= 0) { const o = $('#ok'); return o && o.click(); } if (a.t === 'pasa') return $('#ok') && $('#ok').click();
+    if (!p.sel) { const b = $(`[data-m="${v.mano.indexOf(a.c)}"]`); window.__va = a; b && b.click(); return; } const w = window.__va; if (w.t === 'cambia') return $('#ok') && $('#ok').click(); const [x, y] = celda(p, w.x), m = $('#marco').getBoundingClientRect();
+    if (p.cerca && (x < m.left + 4 || y < m.top + 4 || x > m.right - 4 || y > m.bottom - 4)) { $('#no') && $('#no').click(); return; } toca(x, y);
+  }, 450); })();
+
+}
+if(/[?&]sala/.test(location.search)){
+// Solo en la página de prueba: una sala de mentiras en este navegador, para ver las reacciones sin conexión con otro teléfono
+(() => { const Q = new URLSearchParams(location.search), modo = Q.get('modo') || 'parejas', $ = q => document.querySelector(q), zz = ms => new Promise(r => setTimeout(r, ms)); let err = 0; addEventListener('error', () => err++); addEventListener('unhandledrejection', () => err++);
+  (async () => {
+    localStorage.setItem('azotea-guia', '1'); localStorage.setItem('azotea-nombre', '"Tú"'); localStorage.setItem('azotea-animal', Q.get('ani') || '0'); await zz(300); if ($('#salta')) $('#salta').click(); $('#lejos').click(); await zz(100); $('#crea').click(); let s; while (!(s = __azotea.sala) || !s.c || !s.r) await zz(50);
+    Object.defineProperty(s, 'vivos', { get: () => 1 }); s.r.modo = modo; s.gente.zz1 = { n: 'Marimba', a: 2, visto: Infinity }; s.r.asientos[2] = 'zz1'; s.publica(); let t = 0;
+    setInterval(() => { document.title = 'errores ' + err; if (document.querySelector('.hoja')) return; s.ultLate = Date.now(); s.llega({ k: 'gesto', g: t++ % 6, ver: 2, de: 'zz1' }); }, 4000);
+    if (Q.has('juega')) { s.hace(s.yo.id, { q: 'empieza' }); s.mesa.ausenta(2, true); }
+  })();
+})();
+
+}</script></body>
 </html>
