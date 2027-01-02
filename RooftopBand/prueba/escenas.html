@@ -242,7 +242,7 @@ h1{letter-spacing:.005em}
 <body>
 <main id="app"><p class="carga">Armando la azotea de papel…</p></main>
 <div id="encima"></div>
-<script>(()=>{const Q=new URLSearchParams(location.search),n=+Q.get('n')||1,q=Q.get('q')||'a',S=localStorage,v={};S.setItem('azotea-guia','1');S.removeItem('azotea-gira-partida');
+<script>(()=>{const M={};Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>k in M?M[k]:null,setItem(k,v){M[k]=String(v)},removeItem(k){delete M[k]},key:i=>Object.keys(M)[i]??null,get length(){return Object.keys(M).length}}});const Q=new URLSearchParams(location.search),n=+Q.get('n')||1,q=Q.get('q')||'a',S=localStorage,v={};S.setItem('azotea-guia','1');S.removeItem('azotea-gira-partida');
 if(q!=='inicio'){Object.assign(v,{inicio:1,b0:1});if(n>4||n===4&&q!=='b')v.b1=1;if(n>7||n===7&&q!=='b')v.b2=1;for(let i=1;i<n;i++)v['a'+i]=v['d'+i]=1;if(q==='d'||q==='mapa'||q==='j')v['a'+n]=1;if(q==='mapa')v['d'+n]=1;}
 S.setItem('azotea-gira',JSON.stringify({hecho:q==='d'?n:n-1,vio:v,pierde:{}}));})()</script><script>
 const PAPEL = {
@@ -2259,10 +2259,10 @@ const Sala = (() => {
   const arranca = () => { const c = codDe(location.hash); if (sala && c === sala.cod) return; if (sala) { const s = sala; sala = null; s.sal(); raya(''); avisaPlaza(); } if (!c) return primeraVez() ? guia() : portada(); if (c.startsWith('plaza-')) return regresa(c); const g = mem.lee('sala-' + c), n = mem.lee('nombre'); g && g.id && n ? conecta(c, n, false) : entrar(c); };
   window.addEventListener('hashchange', arranca); arranca();
 }
-</script><script>(()=>{const Q=new URLSearchParams(location.search),n=+Q.get('n')||1,q=Q.get('q')||'a',S=localStorage;let err=0;addEventListener('error',()=>err++);
+</script><script>(()=>{const Q=new URLSearchParams(location.search),n=+Q.get('n')||1,q=Q.get('q')||'a',S=window.localStorage;let err=0;addEventListener('error',()=>err++);
 const k=Q.get('i')|0,$=s=>document.querySelector(s),z=m=>new Promise(r=>setTimeout(r,m));
 (async()=>{await z(500);$('#gira').click();await z(600);let d=0;const t=setInterval(()=>{document.title='errores '+err+' '+d;},300);if(q==='mapa')return;
 if(!$('.gesc')){const b=$('.gmap #sigue');b&&b.click();await z(700);}
-while(d<k&&$('.gesc')){$('.gesc').click();d++;await z(700);}})();})();</script>
+if(Q.has('va')){const b=$('#va');b&&b.click();}while(d<k&&$('.gesc')){$('.gesc').click();d++;await z(700);}})();})();</script>
 </body>
 </html>
