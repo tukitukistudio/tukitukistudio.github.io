@@ -1080,7 +1080,7 @@ const Banda = (() => {
   }
   function prende() {
     if (L) return true; if (roto) return false;
-    try { gl = document.createElement('canvas'); gl.width = gl.height = 16; L = new Papel.Lienzo(gl, PIEZAS); gl.addEventListener('webglcontextlost', e => { e.preventDefault(); L = null; tx.clear(); for (const v of vivos.slice()) quita(v); setTimeout(mira, 1500); }); return true; } catch (e) { roto = true; return false; }
+    try { gl = document.createElement('canvas'); gl.width = gl.height = 16; L = new Papel.Lienzo(gl, PIEZAS); gl.addEventListener('webglcontextlost', e => { e.preventDefault(); L = null; tx.clear(); for (const v of vivos.slice()) quita(v); setTimeout(mira, 1500); }); return true; } catch (e) { window.__por = 'prende '+e.stack; roto = true; return false; }
   }
   function mira() {
     try {
@@ -1090,7 +1090,7 @@ const Banda = (() => {
       for (const v of vivos.slice()) if (!v.i.isConnected || !hay.some(h => h[0] === v.i)) quita(v);
       hay.slice(0, 8).forEach(([i, tipo], k) => { const [, a, c] = /^m(\d)@(\d)/.exec(i.dataset.tinte), v = vivos.find(v => v.i === i); if (v && v.a === +a && v.c === +c) return; if (v) quita(v); if (textura(+a, +c)) pon(i, tipo, +a, +c, k); });
       const sirve = vivos.some(v => v.ve); if (sirve && !corre) { antes = 0; corre = requestAnimationFrame(cuadro); }
-    } catch (e) { apaga(); }
+    } catch (e) { window.__por = (e.stack||e)+''; apaga(); }
   }
   function pon(i, tipo, a, c, k) {
     const svg = i.ownerSVGElement, caja = svg.parentElement, e = i.closest('.para,.baila'), m = Musicos.nuevo(a, a + k * 5 + 1); if (!caja) return; m.avanza(.5 + k * .37, 0); m.f0 = undefined;
@@ -1122,7 +1122,7 @@ const Banda = (() => {
           const X = +i_(v, 'x'), Y = +i_(v, 'y'), A = +i_(v, 'width'), H = +i_(v, 'height'), px = X + A * .4472, py = Y + H * .8686, e = H * c.d / 320 * r; L.pinta(m, tex, (c.a * px + c.e - x0) * r, (c.d * py + c.f - y0) * r, e, 1, false, k); if (!v.ya) { v.ya = true; v.i.style.opacity = 0; } }
         z.x.clearRect(0, 0, w, h); z.x.drawImage(gl, 0, 0, w, h, 0, 0, w, h); }
       if (alguno && !document.hidden) corre = requestAnimationFrame(cuadro);
-    } catch (e) { apaga(); }
+    } catch (e) { window.__por = (e.stack||e)+''; apaga(); }
   }
   const i_ = (v, n) => v.i.getAttribute(n);
   function conecta(o = {}) {
@@ -2772,7 +2772,7 @@ const Sala = (() => {
 const g=t=>{ if(ult){max=Math.max(max,t-ult);n++;} ult=t; requestAnimationFrame(g); }; requestAnimationFrame(g);
 let huecos=0; const h=()=>{ for(const i of document.querySelectorAll('image[data-tinte^="m"]')) if(i.style.opacity==='0'){ const s=i.ownerSVGElement,c=s.nextElementSibling; if(!c||!c.classList.contains('banda-viva')) huecos++; } }; setInterval(h,50);
 const d=document.createElement('div'); d.style.cssText='position:fixed;left:0;top:0;z-index:99999;background:#000c;color:#ff8;font:10px monospace;pointer-events:none;max-width:75%'; document.body.append(d);
-let c=''; setInterval(()=>{ const e=Banda.estado; const s=e.vivos.map(x=>x[0].slice(0,3)+x[1]+x[2]).join(','); if(s!==c){c=s;L.push('['+s+']');} d.textContent='cps '+n+' hueco '+Math.round(max)+'ms largas '+largas+' peor '+Math.round(peor)+' ('+tab.slice(-5)+') roto '+e.roto+' corre '+e.corre+' '+e.tema+' F'+e.F.toFixed(1)+' tx '+e.pintadas.length+' sin '+huecos+' '+L.slice(-5).join(' '); n=0;max=0; },1000); })();</script><script>if(/[?&]solo/.test(location.search)){
+let c=''; setInterval(()=>{ const e=Banda.estado; const s=e.vivos.map(x=>x[0].slice(0,3)+x[1]+x[2]).join(','); if(s!==c){c=s;L.push('['+s+']');} d.textContent='cps '+n+' hueco '+Math.round(max)+'ms largas '+largas+' peor '+Math.round(peor)+' ('+tab.slice(-5)+') roto '+e.roto+' corre '+e.corre+' '+e.tema+' F'+e.F.toFixed(1)+' tx '+e.pintadas.length+' sin '+huecos+' '+(window.__por||'').slice(0,300)+' '+L.slice(-5).join(' '); n=0;max=0; },1000); })();</script><script>if(/[?&]solo/.test(location.search)){
 // Solo en la página de prueba: juega mi turno tocando la pantalla, para ver los niveles completos en un navegador de verdad
 (() => { const Q = new URLSearchParams(location.search), mal = Q.has('mal'); let err = 0, toques = 0, esp = 0; addEventListener('error', e => { err++; console.log('ERR ' + e.message); }); addEventListener('unhandledrejection', () => err++);
   const $ = q => document.querySelector(q), toca = (x, y) => { const e = document.elementFromPoint(x, y); if (!e || !e.closest('#marco')) { err++; window.__tapado = e && (e.className.baseVal ?? e.className); return; } for (const t of ['pointerdown', 'pointerup']) e.dispatchEvent(new PointerEvent(t, { bubbles: true, clientX: x, clientY: y, pointerId: 1 })); toques++; };
