@@ -232,9 +232,9 @@ h1{letter-spacing:.005em}
 @media(min-width:900px) and (min-height:560px){.jue.gira,.jue.gira.n1,.conraya .jue.gira,.conraya .jue.gira.n1{--lado:min(calc((100dvh - 64px)*var(--W)/var(--H)),calc(100vw - 440px))}.gesc .gglo,.gesc .ggen{max-width:760px}}
 @media(orientation:landscape) and (max-height:559px){.jue.gira,.jue.gira.n1,.conraya .jue.gira,.conraya .jue.gira.n1{--lado:min(calc((100dvh - 4px)*var(--W)/var(--H)),50vw)}.gesc{min-height:0}.ggen{height:34dvh}.gcab{padding:4px 12px}.gglo{padding-bottom:16px}}
 @media(prefers-reduced-motion:reduce){.gesc.rayo::after{display:none}.gesc .gcie{animation:none!important}.goye.barco,.goye.cerca,.goye.bocina,.goye.rayo{animation:none;opacity:1}}
-.gcua{display:none}.concua .gcua{display:block;flex:none;width:min(100vw,56dvh,620px);aspect-ratio:1;margin:0 auto;overflow:hidden;border-radius:6px;box-shadow:0 0 0 5px #fff3da,0 0 0 7px #8a5a34,0 -6px 22px #0009;animation:entra .35s ease-out}.gcua img{display:block;width:100%;height:100%}.concua .ggen{display:none}.concua .gglo{padding-bottom:26px}.concua .gdi{left:0;transform:none;align-self:center}.concua .gdi:not(.ya)::after{left:50%}.concua .gfon svg{filter:blur(5px) brightness(.55)}.concua .gcie{display:none}
+.gcua{display:none}.concua .gcua{display:block;flex:none;width:min(100vw,56dvh,620px,var(--lcu,620px));aspect-ratio:1;margin:0 auto;overflow:hidden;border-radius:6px;box-shadow:0 0 0 5px #fff3da,0 0 0 7px #8a5a34,0 -6px 22px #0009;animation:entra .35s ease-out}.gcua img{display:block;width:100%;height:100%}.concua .ggen{display:none}.concua .gglo{padding-bottom:26px}.concua .gdi{left:0;transform:none;align-self:center}.concua .gdi:not(.ya)::after{left:50%}.concua .gfon svg{filter:blur(5px) brightness(.55)}.concua .gcie{display:none}
 @media(orientation:landscape) and (max-height:559px){.concua{display:grid;grid-template:auto minmax(0,1fr) auto/auto minmax(0,1fr)}.concua .gcab{grid-area:1/2}.concua .gglo{grid-area:2/2}.concua .gpie{grid-area:3/2}.concua .gcua{grid-area:1/1/4/2;width:calc(100dvh - 20px);margin:10px 4px 10px 14px}}
-.gmapa{position:relative}.gmapa>img{display:block;width:100%;height:auto;aspect-ratio:900/1700}.gmapa .gniv{transform:translate(-50%,-50%);width:clamp(50px,13.5cqw,76px);height:clamp(50px,13.5cqw,76px)}.gbar{container-type:inline-size}.gmapa .gniv i{width:100%;height:100%;font-size:clamp(23px,6.4cqw,34px)}.gmapa .gniv span{top:calc(100% + 3px)}.gmapa .gniv>svg{left:72%;bottom:28%}.gmapa .gniv.izq>svg{right:72%}
+.gmapa{position:relative}.gmapa>img{display:block;width:100%;height:auto;aspect-ratio:900/1700}.gmapa .gniv{transform:translate(-50%,-50%);width:clamp(50px,13.5cqw,76px);height:clamp(50px,13.5cqw,76px)}.gbar{container-type:inline-size;overflow-x:hidden}.gmapa .gniv[data-n="1"] span,.gmapa .gniv[data-n="6"] span,.gmapa .gniv[data-n="7"] span{left:-7cqw;transform:none}.gmapa .gniv.izq span{left:auto;right:-7cqw;transform:none}.gmapa .gniv>svg{width:clamp(58px,17cqw,82px);height:clamp(64px,18.9cqw,91px)}.gmapa .gniv i{width:100%;height:100%;font-size:clamp(23px,6.4cqw,34px)}.gmapa .gniv span{top:calc(100% + 3px)}.gmapa .gniv>svg{left:72%;bottom:28%}.gmapa .gniv.izq>svg{right:72%}
 .gmapa .pronto{position:absolute;left:50%;top:11.8%;transform:translateX(-50%);white-space:nowrap;margin:0;font-size:clamp(14px,4cqw,20px);background:var(--h_fibra),var(--crema);color:var(--ink);padding:5px 12px 6px;border-radius:var(--corte);box-shadow:var(--hoja)}
 .sinmapa .gmapa{aspect-ratio:900/1700;background:linear-gradient(#1d1446,#54308c 55%,#8c3a5e)}.sinmapa .gmapa>img{display:none}
 </style>
@@ -1748,7 +1748,13 @@ const Sala = (() => {
   };
   const claveG = E => { if (E === INICIO) return 'inicio'; const L = NIVELES.find(L => L.antes === E || L.luego === E); return L ? (L.antes === E ? 'a' : 'd') + L.n : ''; };
   const conCuadros = (E, P) => { const C = CUADROS[claveG(E)] || []; let va = null; P.forEach(p => { const c = C.find(([t]) => p.t.startsWith(t)); if (c) va = c[1]; p.cu = va; }); C.forEach(([, n]) => { if (n) new Image().src = sueltaG(n); }); return P; };
-  function ponCuadroG(s, n) {
+  function cabeG(s, n, P) {
+    const g = s.querySelector('.gglo'), m = document.createElement('div'), alto = q => { const e = s.querySelector(q); return e ? e.offsetHeight : 0; }; m.className = 'gglo'; m.style.cssText = 'position:absolute;visibility:hidden;flex:none;display:flex;width:' + g.clientWidth + 'px';
+    m.innerHTML = P.filter(q => q.cu === n).map(q => q.de ? `<div class="gdi"><b>${GENTE[q.de].n}</b><span>${q.t}</span></div>` : `<div class="gna"><span>${q.t}</span></div>`).join(''); s.append(m);
+    const a = Math.max(0, ...[...m.children].map(e => e.offsetHeight)); m.remove(); if (a) s.style.setProperty('--lcu', Math.max(190, s.clientHeight - alto('.gcab') - alto('.gpie') - a - 46) + 'px');
+  }
+  function ponCuadroG(s, n, P) {
+    if (n && P) cabeG(s, n, P);
     const q = s.querySelector('.gcua'), ya = q ? q.dataset.q : ''; if ((n || '') === ya) return; if (q) q.remove(); s.classList.remove('concua'); if (!n) return;
     const d = document.createElement('div'), i = new Image(); d.className = 'gcua'; d.dataset.q = n; i.alt = ''; i.onload = () => { if (d.isConnected) s.classList.add('concua'); }; i.onerror = () => d.remove(); i.src = sueltaG(n); d.append(i); s.insertBefore(d, s.querySelector('.gpie'));
   }
@@ -1794,9 +1800,9 @@ const Sala = (() => {
     const s = $('.gesc'), sale = () => { clearTimeout(cron); document.removeEventListener('keydown', tecla); luego(); };
     const x = (con, q) => { const k = con.length; return k === 1 ? 50 : 50 + (con.indexOf(q) - (k - 1) / 2) * Math.min(30, 72 / (k - 1)); };
     const pon = (j, suenaYa) => {
-      i = j; const p = P[i], de = Math.max(0, i - 2); s.dataset.cielo = p.cielo; ponCuadroG(s, p.cu); $('#atras').disabled = !i; $('.gpie b').textContent = `${i + 1} de ${P.length}`; $('.gpie span').textContent = i === P.length - 1 ? 'Toca para continuar' : 'Toca para seguir';
+      i = j; const p = P[i], de = Math.max(0, i - 2); s.dataset.cielo = p.cielo; $('#atras').disabled = !i; $('.gpie b').textContent = `${i + 1} de ${P.length}`; $('.gpie span').textContent = i === P.length - 1 ? 'Toca para continuar' : 'Toca para seguir';
       $('.gglo').innerHTML = P.slice(de, i + 1).map((q, k) => { const ya = de + k < i, xx = q.de ? x(q.con, q.de) : 50; return q.de ? `<div class="gdi${ya ? ' ya' : ''}" style="--x:${xx}%;--c:${COLORES[GENTE[q.de].c].o}"><b>${GENTE[q.de].n}</b><span>${q.t}</span></div>` : `<div class="gna${ya ? ' ya' : ''}"><span>${q.t}</span></div>`; }).join('');
-      const k = p.con.join(); if (k !== antes) { antes = k; $('.ggen').dataset.n = p.con.length; $('.ggen').innerHTML = p.con.map(q => `<div class="gp" data-q="${q}" style="left:${x(p.con, q)}%;--t:${GENTE[q].t || 1}">${paradoG(q)}</div>`).join(''); }
+      ponCuadroG(s, p.cu, P); const k = p.con.join(); if (k !== antes) { antes = k; $('.ggen').dataset.n = p.con.length; $('.ggen').innerHTML = p.con.map(q => `<div class="gp" data-q="${q}" style="left:${x(p.con, q)}%;--t:${GENTE[q].t || 1}">${paradoG(q)}</div>`).join(''); }
       $$('.gp').forEach(e => e.className = 'gp' + (p.de ? e.dataset.q === p.de ? ' di' : ' ca' : ''));
       const o = $('.goye'); o.className = 'goye'; s.classList.remove('rayo'); clearTimeout(cron); if (p.fx && suenaYa) { suena[p.fx](); o.textContent = SE_OYE[p.fx]; void o.offsetWidth; o.className = 'goye ' + p.fx; if (p.fx === 'rayo') s.classList.add('rayo'); cron = setTimeout(() => { o.className = 'goye'; }, 2200); }
     };
