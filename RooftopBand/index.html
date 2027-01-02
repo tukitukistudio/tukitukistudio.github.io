@@ -572,7 +572,8 @@ const Bot = (() => {
   const CUIDA = 110;
   const PESOS = { c: .62, o: OFF, t: null, com: 260, pod: CUIDA, gana: 8, abre: .35, qt: 1 };
   const MANA = { todos: { ...PESOS, c: .3, o: [.8, 3, 35, 80, 7000], t: [.5, 0, .7, 3.5, 12], gana: 4.5 }, parejas: { ...PESOS, c: 1, o: [.8, 9, 50, 145, 7000], t: [.3, 2.2, 15, 97, 5000], com: 600, pod: 50, gana: 9, abre: .15, qt: .4 } };
-  const NIVEL = [{ s: 1.5, m: .4, k: 0, z: { todos: .7, parejas: .3 } }, { s: .45, m: .05, k: 1, z: {} }, { s: .08, m: 0, k: 1, z: {}, w: MANA }];
+  const NIVEL = [{ s: 1.5, m: .4, k: 0, z: { todos: .9, parejas: .6 } }, { s: .45, m: .05, k: 1, z: {} }, { s: .08, m: 0, k: 1, z: {}, w: MANA }];
+  const SUAVE = [0, { todos: .93, parejas: .67 }, { todos: .96, parejas: .74 }, { todos: .98, parejas: .8 }], suave = n => SUAVE[n] ? { ...NIVEL[0], z: SUAVE[n] } : 0;
   const gauss = r => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(6.283185 * r());
   function valorPon(v, x, t, can, n) {
     let val = 0; const g = lin(v), w = n.w, k5 = 5 - v.L;
@@ -637,7 +638,7 @@ const Bot = (() => {
     if (suya.length && !com && !v.mano.includes(PODER) && !suya.some(x => can[x])) return r() < .7 ? 2 : 0;
     return 0;
   }
-  return { decide, sena, amenazas, NIVEL };
+  return { decide, sena, amenazas, NIVEL, suave };
 })();
 const Son = (() => {
   let cx = null, mudo = false; try { mudo = localStorage.getItem('azotea-mudo') === '1'; } catch (e) {}
@@ -1145,7 +1146,7 @@ const Mesa = (() => {
       if (!ahorra && !this.cfg.asientos[p].ausente) { const n = Bot.sena(v, this.r); if (n) this.anota(Motor.juega(this.s, p, { t: 'sena', n }).ev); }
       this.aplica(p, Bot.decide(v, this.nivelDe(p, ahorra), ahorra, this.r, this.pista(p)));
     }
-    nivelDe(p, cubre) { const n = this.cfg.nivel, A = this.cfg.asientos; return cubre || A[p].ausente ? Math.max(1, n) : this.s.modo === 'parejas' && A[p].bot && !A[(p + 2) % 4].bot ? 1 : n; }
+    nivelDe(p, cubre) { const n = this.cfg.nivel, A = this.cfg.asientos; return cubre || A[p].ausente ? Math.max(1, n) : this.s.modo === 'parejas' && A[p].bot && !A[(p + 2) % 4].bot ? 1 : n === 0 && this.cfg.suave ? Bot.suave(this.cfg.suave) : n; }
     pista(p) {
       if (this.s.modo !== 'parejas') return 0; const q = (p + 2) % 4; let n = 0;
       for (const e of this.evs) { if (e.t === 'sena' && e.p === q) n = e.n; else if (e.t === 'turno' && e.p === p && e.s !== this.turnoDe(p)) n = 0; } return n;
@@ -1837,7 +1838,7 @@ const Sala = (() => {
         const nivel = prep.nivel, modo = prep.modo; this.nace({ modo, nivel, reloj: prep.reloj, local: true, anis, cols: prep.cols.slice(), asientos, abre: Math.floor(Math.random() * 4) }, avisa);
       }
     }
-    nace(cfg, avisa) { this.mesa = new Mesa(cfg, { avisa, rapido: ritmo }); this.visto = 0; this.desde = {}; }
+    nace(cfg, avisa) { if (cfg.nivel === 0) cfg.suave = Math.max(0, 3 - (mem.lee('suaves') | 0)); else delete cfg.suave; this.mesa = new Mesa(cfg, { avisa, rapido: ritmo }); this.visto = 0; this.desde = {}; }
     prepara() { this.solo = this.humanos.length === 1; this.ve = this.solo ? this.humanos[0] : -1; this.cola = []; this.sel = null; this.prop = -1; this.cerca = null; this.bita = []; this.rec = new Set(); this.vacios = new Set(); this.ult = -1; this.tira = -2; this.subio = -1; this.globos = {}; this.oculta = false; this.recien = false; this.manoAntes = null; }
     copia(v) { return JSON.parse(JSON.stringify(v)); }
     cierra() { this.sinConsejo(); this.muerta = true; this.mesa.para(); clearInterval(this.tac); }
@@ -2078,6 +2079,7 @@ const Sala = (() => {
       enc.append(d); $('#soy', d).onclick = () => { d.remove(); Son.toca(); this.tapada = false; this.ve = p; { const pu = hechos.filter(e => e.t === 'pon' && this.v.own[e.x] >= 0).map(e => e.x); this.rec = new Set(pu); this.ult = pu.length ? pu[pu.length - 1] : -1; this.vacios = new Set(hechos.filter(e => e.t === 'quita' && this.v.own[e.x] < 0).map(e => e.x)); } this.q = this.mesa.paquete(p); this.v = this.copia(this.q.v); this.avisado = -1; this.mesa.arranca(); this.corre(); };
     }
     final() {
+      { const u = this.mesa.cfg && this.mesa.cfg.suave; if (u) mem.pon('suaves', Math.max(4 - u, mem.lee('suaves') | 0)); }
       const f = this.q.v.fin, v = this.q.v, gente = t => [0, 1, 2, 3].filter(p => this.eq(p) === t), miG = f.gana >= 0 && gente(f.gana).some(p => this.humanos.includes(p)), n = [...v.ser.keys()].sort((a, c) => (c === f.gana) - (a === f.gana) || v.ser[c] - v.ser[a]);
       const quienes = t => esc(y(gente(t).map(p => this.soy(p) ? 'tú' : this.nom(p)))), tit = f.gana < 0 ? 'Empate: nadie gana' : this.solo ? (miG ? '¡Ganaste' + (v.modo === 'parejas' ? ` con ${esc(this.nom((this.ve + 2) % 4))}!` : '!') : `Ganó la banda de ${quienes(f.gana)}`) : `¡${gente(f.gana).length > 1 ? 'Ganan' : 'Gana'} ${quienes(f.gana)}!`;
       if (f.motivo === 'amanece' || this.solo && !miG) Son.pierde();
